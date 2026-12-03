@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BETA · hundekraft workshop</title>
+<style>
+:root{--ink:#252926;--paper:#f6f5ef;--line:#c2c7bb;--orange:#e8692e;--muted:#5f655d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid var(--line)}
+.wordmark{font-weight:700;letter-spacing:-.01em}
+.beta{font:700 11px/1 "SFMono-Regular",Consolas,monospace;letter-spacing:.12em;background:var(--orange);color:#fff;padding:5px 7px;border-radius:3px}
+main{max-width:420px;margin:12vh auto 0;padding:0 16px}
+h1{font-size:26px;line-height:1.2;margin:0 0 10px}
+p{margin:0 0 16px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.row{display:flex;gap:8px}
+input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--ink);border-radius:3px;background:#fff;color:var(--ink)}
+button{font:inherit;font-weight:600;padding:10px 16px;border:0;border-radius:3px;background:var(--ink);color:var(--paper);cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+#status{min-height:1.5em;margin-top:12px;font-size:14px}
+#status.error{color:#9b3026;font-weight:500}
+.back{margin-top:32px;font-size:13px;color:var(--muted)}
+.back a{color:inherit}
+</style>
+</head>
+<body>
+<header><span class="wordmark">hundekraft</span><span class="beta">BETA</span></header>
+<main>
+<h1>Beta workshop</h1>
+<p>This page is for beta testers. Enter the password you were given.</p>
+<form id="login">
+<label for="password">Password</label>
+<div class="row"><input id="password" type="password" autocomplete="current-password" required autofocus><button id="open" type="submit">Open</button></div>
+<p id="status" role="status"></p>
+</form>
+<p class="back">Looking for the regular workshop? <a href="../">Go to the stable workshop</a>.</p>
+</main>
+<script src="sw.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const say = (text, error = false) => { $('status').textContent = text; $('status').classList.toggle('error', error); };
+  const store = {
+    get(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { sessionStorage.setItem(k, v); } catch { /* the visit only lasts this page */ } },
+    drop(k) { try { sessionStorage.removeItem(k); } catch { /* nothing kept */ } },
+  };
+  if (!('serviceWorker' in navigator) || !window.crypto?.subtle) {
+    say("This browser can't open the beta. Use a current Chrome, Edge or Safari, and not a private window.", true);
+    $('open').disabled = true; return;
+  }
+  navigator.serviceWorker.addEventListener('message', e => {
+    if (e.data?.type === 'beta-key?' && e.ports[0]) e.ports[0].postMessage({key: store.get('beta:key')});
+  });
+  navigator.serviceWorker.startMessages();
+  let site;
+  async function siteFile() {
+    if (!site) {
+      const response = await fetch('site.bin', {cache: 'no-cache'});
+      if (!response.ok) throw Error('The beta is not available right now. Try again later.');
+      site = new Uint8Array(await response.arrayBuffer());
+    }
+    return site;
+  }
+  // hand the key to the service worker, then load the page again through it
+  async function unlock(b64) {
+    let registration;
+    try { registration = await navigator.serviceWorker.register('sw.js', {scope: './'}); }
+    catch { throw Error("This browser can't open the beta. Use a current Chrome, Edge or Safari, and not a private window."); }
+    const worker = await navigator.serviceWorker.ready.then(r => r.active);
+    const answer = await new Promise((resolve, reject) => {
+      const channel = new MessageChannel(), timer = setTimeout(() => reject(Error('The page did not respond. Reload and try again.')), 20000);
+      channel.port1.onmessage = e => { clearTimeout(timer); resolve(e.data); };
+      worker.postMessage({type: 'key', key: b64}, [channel.port2]);
+    });
+    if (!answer?.ok) throw Error('Could not open the beta. Reload and try again.');
+    const tries = Number(store.get('beta:tries') || 0) + 1;
+    if (tries > 3) { store.drop('beta:tries'); throw Error('Could not open the beta. Close this tab and open the link again.'); }
+    store.set('beta:tries', String(tries));
+    registration.update?.().catch(() => {});
+    location.reload();
+  }
+  $('login').addEventListener('submit', async e => {
+    e.preventDefault();
+    $('open').disabled = true; say('Checking…');
+    try {
+      const bytes = await siteFile(), {iterations, salt} = hkHeader(bytes);
+      const raw = await hkDerive($('password').value, salt, iterations);
+      try { await hkOpenSite(bytes, raw); } catch { throw Object.assign(Error('Wrong password. Try again.'), {wrong: true}); }
+      store.set('beta:key', hkB64(raw)); store.drop('beta:tries');
+      say('Opening…');
+      await unlock(hkB64(raw));
+    } catch (error) {
+      say(error.message || 'Something went wrong. Reload and try again.', true);
+      if (error.wrong) { $('password').select(); }
+      $('open').disabled = false;
+    }
+  });
+  // already unlocked in this tab: go straight on
+  const saved = store.get('beta:key');
+  if (saved) {
+    say('Opening…'); $('open').disabled = true;
+    siteFile().then(bytes => hkOpenSite(bytes, hkUnB64(saved))).then(() => unlock(saved)).catch(error => {
+      store.drop('beta:key'); say(error.message && !/decrypt|operation/i.test(error.message) ? error.message : 'Enter the password again.', !!error.message); $('open').disabled = false;
+    });
+  }
+})();
+</script>
+</body>
+</html>
