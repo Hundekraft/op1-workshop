@@ -7,7 +7,7 @@
 // Every other file is a blob x/<random hex>: IV (12) + AES-GCM ciphertext, additional data its site path.
 // The key is PBKDF2-SHA256(password, salt, iterations) -> 256 bits. The pages keep it in sessionStorage ('beta:key',
 // base64) for the visit; this worker holds it in memory and asks an open page again after a restart.
-const HK_BUILD = "077bdf551430ff10";
+const HK_BUILD = "0007fbc06d34b595";
 const HK_PLAIN = new Set(['sw.js', 'site.bin']);           // served as they are (index.html: see fetch below)
 const hkText = new TextEncoder();
 const hkB64 = bytes => btoa(String.fromCharCode(...bytes));
