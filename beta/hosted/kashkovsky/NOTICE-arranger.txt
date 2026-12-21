@@ -1,0 +1,16 @@
+arranger - a pattern and song sequencer for the Teenage Engineering OP-1, as a Hundekraft (kennel) feature plugin
+by Denys Kashkovskyi (https://github.com/Kashkovsky/arranger)
+
+The repository is licensed under the GNU General Public License version 3 (its LICENSE file, the same text as
+LICENSE-GPL-3.0.txt here). It is built with Hundekraft's kennel SDK, which is GPL-3.0-or-later with the additional
+permission below, and the repository's NOTICE file carries that SDK's notice and permission. It is distributed
+WITHOUT ANY WARRANTY; see the licence for details.
+
+ADDITIONAL PERMISSION (GPL-3.0 section 7), from the SDK's NOTICE
+As an additional permission, you may combine this program, or a work based on it, with the Teenage Engineering OP-1
+firmware (original or patched) and convey the resulting combination, provided that the parts of the combination
+that are this program or based on it are conveyed under the terms of the GPL with this additional permission. The
+OP-1 firmware itself is not covered by this license.
+
+The complete corresponding source of arranger.knl (release v0.7.0) is the repository at commit
+f5107d2cc318264e1cc2d8b6ed70f3ca0ee97f1c: the arranger/ folder, built with the Makefile there (make sdk toolchain knl).

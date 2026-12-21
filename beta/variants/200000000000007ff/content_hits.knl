@@ -1,0 +1,921 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="160" viewBox="0 0 320 160">
+<path fill="#0C0913" d="M0 0 L320 0 L320 160 L0 160 Z"/>
+<path fill="#493453" d="M18.45 34.64 L18.42 34.82 L18.32 34.96 L18.17 35.06 L18 35.1 L17.83 35.06 L17.68 34.96 L17.58 34.82 L17.55 34.64 L17.58 34.46 L17.68 34.32 L17.83 34.22 L18 34.18 L18.17 34.22 L18.32 34.32 L18.42 34.46 Z"/>
+<path fill="#67445A" d="M71.45 28.52 L71.42 28.7 L71.32 28.84 L71.17 28.94 L71 28.98 L70.83 28.94 L70.68 28.84 L70.58 28.7 L70.55 28.52 L70.58 28.34 L70.68 28.2 L70.83 28.1 L71 28.06 L71.17 28.1 L71.32 28.2 L71.42 28.34 Z"/>
+<path fill="#574775" d="M104.45 40.76 L104.42 40.94 L104.32 41.08 L104.17 41.18 L104 41.22 L103.83 41.18 L103.68 41.08 L103.58 40.94 L103.55 40.76 L103.58 40.58 L103.68 40.44 L103.83 40.34 L104 40.3 L104.17 40.34 L104.32 40.44 L104.42 40.58 Z"/>
+<path fill="#3B556B" d="M167.45 27.5 L167.42 27.68 L167.32 27.82 L167.17 27.92 L167 27.96 L166.83 27.92 L166.68 27.82 L166.58 27.68 L166.55 27.5 L166.58 27.32 L166.68 27.18 L166.83 27.08 L167 27.04 L167.17 27.08 L167.32 27.18 L167.42 27.32 Z"/>
+<path fill="#3C5756" d="M248.45 35.66 L248.42 35.84 L248.32 35.98 L248.17 36.08 L248 36.12 L247.83 36.08 L247.68 35.98 L247.58 35.84 L247.55 35.66 L247.58 35.48 L247.68 35.34 L247.83 35.24 L248 35.2 L248.17 35.24 L248.32 35.34 L248.42 35.48 Z"/>
+<path fill="#605037" d="M302.45 27.5 L302.42 27.68 L302.32 27.82 L302.17 27.92 L302 27.96 L301.83 27.92 L301.68 27.82 L301.58 27.68 L301.55 27.5 L301.58 27.32 L301.68 27.18 L301.83 27.08 L302 27.04 L302.17 27.08 L302.32 27.18 L302.42 27.32 Z"/>
+<path fill="#443B65" d="M286.45 49.94 L286.42 50.12 L286.32 50.26 L286.17 50.36 L286 50.4 L285.83 50.36 L285.68 50.26 L285.58 50.12 L285.55 49.94 L285.58 49.76 L285.68 49.62 L285.83 49.52 L286 49.48 L286.17 49.52 L286.32 49.62 L286.42 49.76 Z"/>
+<line x1="8" y1="46.41" x2="311" y2="46.41" stroke="#352444" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="8" y1="51.7" x2="311" y2="51.7" stroke="#352444" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="8" y1="59.11" x2="311" y2="59.11" stroke="#352444" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="8" y1="68.64" x2="311" y2="68.64" stroke="#352444" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="8" y1="81.35" x2="311" y2="81.35" stroke="#352444" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="118" y1="31.58" x2="8" y2="52.76" stroke="#3C284F" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="130" y1="31.58" x2="8.21" y2="64.41" stroke="#3C284F" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="141.76" y1="31.58" x2="8" y2="90.88" stroke="#3C284F" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="150.4" y1="31.58" x2="80" y2="90.88" stroke="#3C284F" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="160" y1="31.58" x2="160" y2="90.88" stroke="#3C284F" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="169.6" y1="31.58" x2="240" y2="90.88" stroke="#3C284F" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="178.12" y1="31.58" x2="311" y2="90.88" stroke="#3C284F" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="190" y1="31.58" x2="307.86" y2="63.35" stroke="#3C284F" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="202" y1="31.58" x2="306.5" y2="51.7" stroke="#3C284F" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="8" y1="90.88" x2="311" y2="90.88" stroke="#8D2B68" stroke-width="0.5" stroke-linecap="round"/>
+<path fill="#07070D" d="M0 94.82 L320 94.82 L320 160 L0 160 Z"/>
+<path fill="#7B310D" d="M9 9.14 L11 9.14 L11 11.18 L9 11.18 Z"/>
+<path fill="#7B310D" d="M13 9.14 L15 9.14 L15 11.18 L13 11.18 Z"/>
+<path fill="#7B310D" d="M9 11.18 L11 11.18 L11 13.22 L9 13.22 Z"/>
+<path fill="#7B310D" d="M13 11.18 L15 11.18 L15 13.22 L13 13.22 Z"/>
+<path fill="#7B310D" d="M9 13.22 L11 13.22 L11 15.26 L9 15.26 Z"/>
+<path fill="#7B310D" d="M13 13.22 L15 13.22 L15 15.26 L13 15.26 Z"/>
+<path fill="#7B310D" d="M9 15.26 L11 15.26 L11 17.3 L9 17.3 Z"/>
+<path fill="#7B310D" d="M11 15.26 L13 15.26 L13 17.3 L11 17.3 Z"/>
+<path fill="#7B310D" d="M13 15.26 L15 15.26 L15 17.3 L13 17.3 Z"/>
+<path fill="#7B310D" d="M9 17.3 L11 17.3 L11 19.34 L9 19.34 Z"/>
+<path fill="#7B310D" d="M13 17.3 L15 17.3 L15 19.34 L13 19.34 Z"/>
+<path fill="#7B310D" d="M9 19.34 L11 19.34 L11 21.38 L9 21.38 Z"/>
+<path fill="#7B310D" d="M13 19.34 L15 19.34 L15 21.38 L13 21.38 Z"/>
+<path fill="#7B310D" d="M9 21.38 L11 21.38 L11 23.42 L9 23.42 Z"/>
+<path fill="#7B310D" d="M13 21.38 L15 21.38 L15 23.42 L13 23.42 Z"/>
+<path fill="#7B310D" d="M17 9.14 L19 9.14 L19 11.18 L17 11.18 Z"/>
+<path fill="#7B310D" d="M19 9.14 L21 9.14 L21 11.18 L19 11.18 Z"/>
+<path fill="#7B310D" d="M21 9.14 L23 9.14 L23 11.18 L21 11.18 Z"/>
+<path fill="#7B310D" d="M19 11.18 L21 11.18 L21 13.22 L19 13.22 Z"/>
+<path fill="#7B310D" d="M19 13.22 L21 13.22 L21 15.26 L19 15.26 Z"/>
+<path fill="#7B310D" d="M19 15.26 L21 15.26 L21 17.3 L19 17.3 Z"/>
+<path fill="#7B310D" d="M19 17.3 L21 17.3 L21 19.34 L19 19.34 Z"/>
+<path fill="#7B310D" d="M19 19.34 L21 19.34 L21 21.38 L19 21.38 Z"/>
+<path fill="#7B310D" d="M17 21.38 L19 21.38 L19 23.42 L17 23.42 Z"/>
+<path fill="#7B310D" d="M19 21.38 L21 21.38 L21 23.42 L19 23.42 Z"/>
+<path fill="#7B310D" d="M21 21.38 L23 21.38 L23 23.42 L21 23.42 Z"/>
+<path fill="#7B310D" d="M25 9.14 L27 9.14 L27 11.18 L25 11.18 Z"/>
+<path fill="#7B310D" d="M27 9.14 L29 9.14 L29 11.18 L27 11.18 Z"/>
+<path fill="#7B310D" d="M29 9.14 L31 9.14 L31 11.18 L29 11.18 Z"/>
+<path fill="#7B310D" d="M31 9.14 L33 9.14 L33 11.18 L31 11.18 Z"/>
+<path fill="#7B310D" d="M33 9.14 L35 9.14 L35 11.18 L33 11.18 Z"/>
+<path fill="#7B310D" d="M29 11.18 L31 11.18 L31 13.22 L29 13.22 Z"/>
+<path fill="#7B310D" d="M29 13.22 L31 13.22 L31 15.26 L29 15.26 Z"/>
+<path fill="#7B310D" d="M29 15.26 L31 15.26 L31 17.3 L29 17.3 Z"/>
+<path fill="#7B310D" d="M29 17.3 L31 17.3 L31 19.34 L29 19.34 Z"/>
+<path fill="#7B310D" d="M29 19.34 L31 19.34 L31 21.38 L29 21.38 Z"/>
+<path fill="#7B310D" d="M29 21.38 L31 21.38 L31 23.42 L29 23.42 Z"/>
+<path fill="#7B310D" d="M37 9.14 L39 9.14 L39 11.18 L37 11.18 Z"/>
+<path fill="#7B310D" d="M39 9.14 L41 9.14 L41 11.18 L39 11.18 Z"/>
+<path fill="#7B310D" d="M41 9.14 L43 9.14 L43 11.18 L41 11.18 Z"/>
+<path fill="#7B310D" d="M43 9.14 L45 9.14 L45 11.18 L43 11.18 Z"/>
+<path fill="#7B310D" d="M37 11.18 L39 11.18 L39 13.22 L37 13.22 Z"/>
+<path fill="#7B310D" d="M37 13.22 L39 13.22 L39 15.26 L37 15.26 Z"/>
+<path fill="#7B310D" d="M37 15.26 L39 15.26 L39 17.3 L37 17.3 Z"/>
+<path fill="#7B310D" d="M39 15.26 L41 15.26 L41 17.3 L39 17.3 Z"/>
+<path fill="#7B310D" d="M41 15.26 L43 15.26 L43 17.3 L41 17.3 Z"/>
+<path fill="#7B310D" d="M43 15.26 L45 15.26 L45 17.3 L43 17.3 Z"/>
+<path fill="#7B310D" d="M43 17.3 L45 17.3 L45 19.34 L43 19.34 Z"/>
+<path fill="#7B310D" d="M43 19.34 L45 19.34 L45 21.38 L43 21.38 Z"/>
+<path fill="#7B310D" d="M37 21.38 L39 21.38 L39 23.42 L37 23.42 Z"/>
+<path fill="#7B310D" d="M39 21.38 L41 21.38 L41 23.42 L39 23.42 Z"/>
+<path fill="#7B310D" d="M41 21.38 L43 21.38 L43 23.42 L41 23.42 Z"/>
+<path fill="#7B310D" d="M43 21.38 L45 21.38 L45 23.42 L43 23.42 Z"/>
+<path fill="#FFBD38" d="M8 7.1 L10 7.1 L10 9.14 L8 9.14 Z"/>
+<path fill="#FFBD38" d="M12 7.1 L14 7.1 L14 9.14 L12 9.14 Z"/>
+<path fill="#FFBD38" d="M8 9.14 L10 9.14 L10 11.18 L8 11.18 Z"/>
+<path fill="#FFBD38" d="M12 9.14 L14 9.14 L14 11.18 L12 11.18 Z"/>
+<path fill="#FFBD38" d="M8 11.18 L10 11.18 L10 13.22 L8 13.22 Z"/>
+<path fill="#FFBD38" d="M12 11.18 L14 11.18 L14 13.22 L12 13.22 Z"/>
+<path fill="#FFBD38" d="M8 13.22 L10 13.22 L10 15.26 L8 15.26 Z"/>
+<path fill="#FFBD38" d="M10 13.22 L12 13.22 L12 15.26 L10 15.26 Z"/>
+<path fill="#FFBD38" d="M12 13.22 L14 13.22 L14 15.26 L12 15.26 Z"/>
+<path fill="#FFBD38" d="M8 15.26 L10 15.26 L10 17.3 L8 17.3 Z"/>
+<path fill="#FFBD38" d="M12 15.26 L14 15.26 L14 17.3 L12 17.3 Z"/>
+<path fill="#FFBD38" d="M8 17.3 L10 17.3 L10 19.34 L8 19.34 Z"/>
+<path fill="#FFBD38" d="M12 17.3 L14 17.3 L14 19.34 L12 19.34 Z"/>
+<path fill="#FFBD38" d="M8 19.34 L10 19.34 L10 21.38 L8 21.38 Z"/>
+<path fill="#FFBD38" d="M12 19.34 L14 19.34 L14 21.38 L12 21.38 Z"/>
+<path fill="#FFBD38" d="M16 7.1 L18 7.1 L18 9.14 L16 9.14 Z"/>
+<path fill="#FFBD38" d="M18 7.1 L20 7.1 L20 9.14 L18 9.14 Z"/>
+<path fill="#FFBD38" d="M20 7.1 L22 7.1 L22 9.14 L20 9.14 Z"/>
+<path fill="#FFBD38" d="M18 9.14 L20 9.14 L20 11.18 L18 11.18 Z"/>
+<path fill="#FFBD38" d="M18 11.18 L20 11.18 L20 13.22 L18 13.22 Z"/>
+<path fill="#FFBD38" d="M18 13.22 L20 13.22 L20 15.26 L18 15.26 Z"/>
+<path fill="#FFBD38" d="M18 15.26 L20 15.26 L20 17.3 L18 17.3 Z"/>
+<path fill="#FFBD38" d="M18 17.3 L20 17.3 L20 19.34 L18 19.34 Z"/>
+<path fill="#FFBD38" d="M16 19.34 L18 19.34 L18 21.38 L16 21.38 Z"/>
+<path fill="#FFBD38" d="M18 19.34 L20 19.34 L20 21.38 L18 21.38 Z"/>
+<path fill="#FFBD38" d="M20 19.34 L22 19.34 L22 21.38 L20 21.38 Z"/>
+<path fill="#FFBD38" d="M24 7.1 L26 7.1 L26 9.14 L24 9.14 Z"/>
+<path fill="#FFBD38" d="M26 7.1 L28 7.1 L28 9.14 L26 9.14 Z"/>
+<path fill="#FFBD38" d="M28 7.1 L30 7.1 L30 9.14 L28 9.14 Z"/>
+<path fill="#FFBD38" d="M30 7.1 L32 7.1 L32 9.14 L30 9.14 Z"/>
+<path fill="#FFBD38" d="M32 7.1 L34 7.1 L34 9.14 L32 9.14 Z"/>
+<path fill="#FFBD38" d="M28 9.14 L30 9.14 L30 11.18 L28 11.18 Z"/>
+<path fill="#FFBD38" d="M28 11.18 L30 11.18 L30 13.22 L28 13.22 Z"/>
+<path fill="#FFBD38" d="M28 13.22 L30 13.22 L30 15.26 L28 15.26 Z"/>
+<path fill="#FFBD38" d="M28 15.26 L30 15.26 L30 17.3 L28 17.3 Z"/>
+<path fill="#FFBD38" d="M28 17.3 L30 17.3 L30 19.34 L28 19.34 Z"/>
+<path fill="#FFBD38" d="M28 19.34 L30 19.34 L30 21.38 L28 21.38 Z"/>
+<path fill="#FFBD38" d="M36 7.1 L38 7.1 L38 9.14 L36 9.14 Z"/>
+<path fill="#FFBD38" d="M38 7.1 L40 7.1 L40 9.14 L38 9.14 Z"/>
+<path fill="#FFBD38" d="M40 7.1 L42 7.1 L42 9.14 L40 9.14 Z"/>
+<path fill="#FFBD38" d="M42 7.1 L44 7.1 L44 9.14 L42 9.14 Z"/>
+<path fill="#FFBD38" d="M36 9.14 L38 9.14 L38 11.18 L36 11.18 Z"/>
+<path fill="#FFBD38" d="M36 11.18 L38 11.18 L38 13.22 L36 13.22 Z"/>
+<path fill="#FFBD38" d="M36 13.22 L38 13.22 L38 15.26 L36 15.26 Z"/>
+<path fill="#FFBD38" d="M38 13.22 L40 13.22 L40 15.26 L38 15.26 Z"/>
+<path fill="#FFBD38" d="M40 13.22 L42 13.22 L42 15.26 L40 15.26 Z"/>
+<path fill="#FFBD38" d="M42 13.22 L44 13.22 L44 15.26 L42 15.26 Z"/>
+<path fill="#FFBD38" d="M42 15.26 L44 15.26 L44 17.3 L42 17.3 Z"/>
+<path fill="#FFBD38" d="M42 17.3 L44 17.3 L44 19.34 L42 19.34 Z"/>
+<path fill="#FFBD38" d="M36 19.34 L38 19.34 L38 21.38 L36 21.38 Z"/>
+<path fill="#FFBD38" d="M38 19.34 L40 19.34 L40 21.38 L38 21.38 Z"/>
+<path fill="#FFBD38" d="M40 19.34 L42 19.34 L42 21.38 L40 21.38 Z"/>
+<path fill="#FFBD38" d="M42 19.34 L44 19.34 L44 21.38 L42 21.38 Z"/>
+<g id="fighteropponent">
+<path fill="#C88460" d="M201 56 L207 56 L207 59 L201 59 Z"/>
+<path fill="#C3863D" d="M219 29 L234 29 L234 32 L219 32 Z"/>
+<path fill="#C3863D" d="M216 32 L219 32 L219 35 L216 35 Z"/>
+<path fill="#FFE175" d="M219 32 L228 32 L228 35 L219 35 Z"/>
+<path fill="#C3863D" d="M228 32 L237 32 L237 35 L228 35 Z"/>
+<path fill="#C3863D" d="M213 35 L216 35 L216 38 L213 38 Z"/>
+<path fill="#FFE175" d="M216 35 L222 35 L222 38 L216 38 Z"/>
+<path fill="#C3863D" d="M222 35 L225 35 L225 38 L222 38 Z"/>
+<path fill="#FFD29E" d="M225 35 L231 35 L231 38 L225 38 Z"/>
+<path fill="#C88460" d="M231 35 L234 35 L234 38 L231 38 Z"/>
+<path fill="#141018" d="M234 35 L237 35 L237 38 L234 38 Z"/>
+<path fill="#141018" d="M213 38 L216 38 L216 41 L213 41 Z"/>
+<path fill="#C3863D" d="M216 38 L219 38 L219 41 L216 41 Z"/>
+<path fill="#FFD29E" d="M219 38 L225 38 L225 41 L219 41 Z"/>
+<path fill="#C88460" d="M225 38 L234 38 L234 41 L225 41 Z"/>
+<path fill="#141018" d="M234 38 L237 38 L237 41 L234 41 Z"/>
+<path fill="#C88460" d="M216 41 L219 41 L219 44 L216 44 Z"/>
+<path fill="#FFD29E" d="M219 41 L228 41 L228 44 L219 44 Z"/>
+<path fill="#C88460" d="M228 41 L231 41 L231 44 L228 44 Z"/>
+<path fill="#141018" d="M231 41 L234 41 L234 44 L231 44 Z"/>
+<path fill="#C88460" d="M216 44 L222 44 L222 47 L216 47 Z"/>
+<path fill="#FFD29E" d="M222 44 L228 44 L228 47 L222 47 Z"/>
+<path fill="#141018" d="M228 44 L231 44 L231 47 L228 47 Z"/>
+<path fill="#84283D" d="M213 47 L216 47 L216 50 L213 50 Z"/>
+<path fill="#ED5446" d="M216 47 L225 47 L225 50 L216 50 Z"/>
+<path fill="#C88460" d="M225 47 L231 47 L231 50 L225 50 Z"/>
+<path fill="#FFD29E" d="M201 50 L207 50 L207 53 L201 53 Z"/>
+<path fill="#80323B" d="M207 50 L210 50 L210 53 L207 53 Z"/>
+<path fill="#84283D" d="M210 50 L213 50 L213 53 L210 53 Z"/>
+<path fill="#ED5446" d="M213 50 L228 50 L228 53 L213 53 Z"/>
+<path fill="#84283D" d="M228 50 L234 50 L234 53 L228 53 Z"/>
+<path fill="#FFD29E" d="M198 53 L207 53 L207 56 L198 56 Z"/>
+<path fill="#80323B" d="M207 53 L210 53 L210 56 L207 56 Z"/>
+<path fill="#84283D" d="M210 53 L213 53 L213 56 L210 56 Z"/>
+<path fill="#ED5446" d="M213 53 L231 53 L231 56 L213 56 Z"/>
+<path fill="#84283D" d="M231 53 L237 53 L237 56 L231 56 Z"/>
+<path fill="#84283D" d="M207 56 L210 56 L210 59 L207 59 Z"/>
+<path fill="#ED5446" d="M210 56 L228 56 L228 59 L210 59 Z"/>
+<path fill="#84283D" d="M228 56 L234 56 L234 59 L228 59 Z"/>
+<path fill="#84283D" d="M210 59 L213 59 L213 62 L210 62 Z"/>
+<path fill="#ED5446" d="M213 59 L228 59 L228 62 L213 62 Z"/>
+<path fill="#84283D" d="M228 59 L231 59 L231 62 L228 62 Z"/>
+<path fill="#141018" d="M210 62 L216 62 L216 65 L210 65 Z"/>
+<path fill="#463542" d="M216 62 L225 62 L225 65 L216 65 Z"/>
+<path fill="#141018" d="M225 62 L228 62 L228 65 L225 65 Z"/>
+<path fill="#84283D" d="M207 65 L210 65 L210 68 L207 68 Z"/>
+<path fill="#ED5446" d="M210 65 L228 65 L228 68 L210 68 Z"/>
+<path fill="#84283D" d="M228 65 L231 65 L231 68 L228 68 Z"/>
+<path fill="#84283D" d="M204 68 L207 68 L207 71 L204 71 Z"/>
+<path fill="#ED5446" d="M207 68 L216 68 L216 71 L207 71 Z"/>
+<path fill="#84283D" d="M219 68 L222 68 L222 71 L219 71 Z"/>
+<path fill="#ED5446" d="M222 68 L231 68 L231 71 L222 71 Z"/>
+<path fill="#84283D" d="M231 68 L234 68 L234 71 L231 71 Z"/>
+<path fill="#84283D" d="M201 71 L204 71 L204 74 L201 74 Z"/>
+<path fill="#ED5446" d="M204 71 L213 71 L213 74 L204 74 Z"/>
+<path fill="#84283D" d="M222 71 L225 71 L225 74 L222 74 Z"/>
+<path fill="#ED5446" d="M225 71 L234 71 L234 74 L225 74 Z"/>
+<path fill="#84283D" d="M234 71 L237 71 L237 74 L234 74 Z"/>
+<path fill="#84283D" d="M201 74 L204 74 L204 77 L201 77 Z"/>
+<path fill="#ED5446" d="M204 74 L210 74 L210 77 L204 77 Z"/>
+<path fill="#84283D" d="M225 74 L228 74 L228 77 L225 77 Z"/>
+<path fill="#ED5446" d="M228 74 L234 74 L234 77 L228 77 Z"/>
+<path fill="#84283D" d="M234 74 L237 74 L237 77 L234 77 Z"/>
+<path fill="#C88460" d="M198 77 L201 77 L201 80 L198 80 Z"/>
+<path fill="#FFD29E" d="M201 77 L207 77 L207 80 L201 80 Z"/>
+<path fill="#C88460" d="M225 77 L228 77 L228 80 L225 80 Z"/>
+<path fill="#FFD29E" d="M228 77 L234 77 L234 80 L228 80 Z"/>
+<path fill="#C88460" d="M234 77 L237 77 L237 80 L234 80 Z"/>
+</g>
+<path id="sprite000" fill="#2C2330" d="M169 32 L184 32 L184 35 L169 35 Z"/>
+<path id="sprite001" fill="#2C2330" d="M166 35 L169 35 L169 38 L166 38 Z"/>
+<path id="sprite002" fill="#625061" d="M169 35 L184 35 L184 38 L169 38 Z"/>
+<path id="sprite003" fill="#2C2330" d="M184 35 L187 35 L187 38 L184 38 Z"/>
+<path id="sprite004" fill="#2C2330" d="M166 38 L169 38 L169 41 L166 41 Z"/>
+<path id="sprite005" fill="#EEB180" d="M169 38 L184 38 L184 41 L169 41 Z"/>
+<path id="sprite006" fill="#2C2330" d="M184 38 L187 38 L187 41 L184 41 Z"/>
+<path id="sprite007" fill="#EEB180" d="M169 41 L175 41 L175 44 L169 44 Z"/>
+<path id="sprite008" fill="#D74546" d="M175 41 L181 41 L181 44 L175 44 Z"/>
+<path id="sprite009" fill="#EEB180" d="M181 41 L184 41 L184 44 L181 44 Z"/>
+<path id="sprite010" fill="#EEB180" d="M172 44 L181 44 L181 47 L172 47 Z"/>
+<path id="sprite011" fill="#E5E8DD" d="M169 47 L181 47 L181 50 L169 50 Z"/>
+<path id="sprite012" fill="#E5E8DD" d="M160 50 L169 50 L169 53 L160 53 Z"/>
+<path id="sprite013" fill="#E5E8DD" d="M172 50 L178 50 L178 53 L172 53 Z"/>
+<path id="sprite014" fill="#D74546" d="M178 50 L187 50 L187 53 L178 53 Z"/>
+<path id="sprite015" fill="#E5E8DD" d="M163 53 L187 53 L187 56 L163 56 Z"/>
+<path id="sprite016" fill="#D74546" d="M187 53 L196 53 L196 56 L187 56 Z"/>
+<path id="sprite017" fill="#EEB180" d="M196 53 L202 53 L202 56 L196 56 Z"/>
+<path id="sprite018" fill="#E5E8DD" d="M166 56 L181 56 L181 59 L166 59 Z"/>
+<path id="sprite019" fill="#D74546" d="M181 56 L196 56 L196 59 L181 59 Z"/>
+<path id="sprite020" fill="#EEB180" d="M196 56 L202 56 L202 59 L196 59 Z"/>
+<path id="sprite021" fill="#2C2330" d="M169 59 L181 59 L181 62 L169 62 Z"/>
+<path id="sprite022" fill="#E5E8DD" d="M166 62 L184 62 L184 65 L166 65 Z"/>
+<path id="sprite023" fill="#E5E8DD" d="M163 65 L172 65 L172 68 L163 68 Z"/>
+<path id="sprite024" fill="#E5E8DD" d="M175 65 L187 65 L187 68 L175 68 Z"/>
+<path id="sprite025" fill="#E5E8DD" d="M160 68 L169 68 L169 71 L160 71 Z"/>
+<path id="sprite026" fill="#E5E8DD" d="M178 68 L187 68 L187 71 L178 71 Z"/>
+<path id="sprite027" fill="#E5E8DD" d="M160 71 L166 71 L166 74 L160 74 Z"/>
+<path id="sprite028" fill="#E5E8DD" d="M181 71 L190 71 L190 74 L181 74 Z"/>
+<path id="sprite029" fill="#EEB180" d="M160 74 L166 74 L166 77 L160 77 Z"/>
+<path id="sprite030" fill="#EEB180" d="M184 74 L190 74 L190 77 L184 77 Z"/>
+<path id="sprite031" fill="#2C2330" d="M169 32 L184 32 L184 35 L169 35 Z"/>
+<path id="sprite032" fill="#2C2330" d="M166 35 L169 35 L169 38 L166 38 Z"/>
+<path id="sprite033" fill="#625061" d="M169 35 L184 35 L184 38 L169 38 Z"/>
+<path id="sprite034" fill="#2C2330" d="M184 35 L187 35 L187 38 L184 38 Z"/>
+<path id="sprite035" fill="#2C2330" d="M166 38 L169 38 L169 41 L166 41 Z"/>
+<path id="sprite036" fill="#EEB180" d="M169 38 L184 38 L184 41 L169 41 Z"/>
+<path id="sprite037" fill="#2C2330" d="M184 38 L187 38 L187 41 L184 41 Z"/>
+<path id="sprite038" fill="#EEB180" d="M169 41 L175 41 L175 44 L169 44 Z"/>
+<path id="sprite039" fill="#D74546" d="M175 41 L181 41 L181 44 L175 44 Z"/>
+<path id="sprite040" fill="#EEB180" d="M181 41 L184 41 L184 44 L181 44 Z"/>
+<path id="sprite041" fill="#EEB180" d="M172 44 L181 44 L181 47 L172 47 Z"/>
+<path id="sprite042" fill="#E5E8DD" d="M169 47 L181 47 L181 50 L169 50 Z"/>
+<path id="sprite043" fill="#D74546" d="M181 47 L190 47 L190 50 L181 50 Z"/>
+<path id="sprite044" fill="#EEB180" d="M190 47 L196 47 L196 50 L190 50 Z"/>
+<path id="sprite045" fill="#E5E8DD" d="M166 50 L181 50 L181 53 L166 53 Z"/>
+<path id="sprite046" fill="#D74546" d="M181 50 L190 50 L190 53 L181 53 Z"/>
+<path id="sprite047" fill="#EEB180" d="M190 50 L196 50 L196 53 L190 53 Z"/>
+<path id="sprite048" fill="#E5E8DD" d="M163 53 L181 53 L181 56 L163 56 Z"/>
+<path id="sprite049" fill="#2C2330" d="M181 53 L187 53 L187 56 L181 56 Z"/>
+<path id="sprite050" fill="#E5E8DD" d="M166 56 L184 56 L184 59 L166 59 Z"/>
+<path id="sprite051" fill="#2C2330" d="M169 59 L181 59 L181 62 L169 62 Z"/>
+<path id="sprite052" fill="#E5E8DD" d="M166 62 L184 62 L184 65 L166 65 Z"/>
+<path id="sprite053" fill="#E5E8DD" d="M163 65 L172 65 L172 68 L163 68 Z"/>
+<path id="sprite054" fill="#E5E8DD" d="M175 65 L187 65 L187 68 L175 68 Z"/>
+<path id="sprite055" fill="#E5E8DD" d="M160 68 L169 68 L169 71 L160 71 Z"/>
+<path id="sprite056" fill="#E5E8DD" d="M178 68 L187 68 L187 71 L178 71 Z"/>
+<path id="sprite057" fill="#E5E8DD" d="M160 71 L166 71 L166 74 L160 74 Z"/>
+<path id="sprite058" fill="#E5E8DD" d="M181 71 L190 71 L190 74 L181 74 Z"/>
+<path id="sprite059" fill="#EEB180" d="M160 74 L166 74 L166 77 L160 77 Z"/>
+<path id="sprite060" fill="#EEB180" d="M184 74 L190 74 L190 77 L184 77 Z"/>
+<path id="sprite061" fill="#2C2330" d="M169 32 L184 32 L184 35 L169 35 Z"/>
+<path id="sprite062" fill="#2C2330" d="M166 35 L169 35 L169 38 L166 38 Z"/>
+<path id="sprite063" fill="#625061" d="M169 35 L184 35 L184 38 L169 38 Z"/>
+<path id="sprite064" fill="#2C2330" d="M184 35 L187 35 L187 38 L184 38 Z"/>
+<path id="sprite065" fill="#2C2330" d="M166 38 L169 38 L169 41 L166 41 Z"/>
+<path id="sprite066" fill="#EEB180" d="M169 38 L184 38 L184 41 L169 41 Z"/>
+<path id="sprite067" fill="#2C2330" d="M184 38 L187 38 L187 41 L184 41 Z"/>
+<path id="sprite068" fill="#EEB180" d="M169 41 L175 41 L175 44 L169 44 Z"/>
+<path id="sprite069" fill="#D74546" d="M175 41 L181 41 L181 44 L175 44 Z"/>
+<path id="sprite070" fill="#EEB180" d="M181 41 L184 41 L184 44 L181 44 Z"/>
+<path id="sprite071" fill="#EEB180" d="M172 44 L181 44 L181 47 L172 47 Z"/>
+<path id="sprite072" fill="#E5E8DD" d="M169 47 L178 47 L178 50 L169 50 Z"/>
+<path id="sprite073" fill="#D74546" d="M178 47 L187 47 L187 50 L178 50 Z"/>
+<path id="sprite074" fill="#E5E8DD" d="M166 50 L184 50 L184 53 L166 53 Z"/>
+<path id="sprite075" fill="#D74546" d="M184 50 L190 50 L190 53 L184 53 Z"/>
+<path id="sprite076" fill="#EEB180" d="M190 50 L196 50 L196 53 L190 53 Z"/>
+<path id="sprite077" fill="#E5E8DD" d="M163 53 L187 53 L187 56 L163 56 Z"/>
+<path id="sprite078" fill="#D74546" d="M187 53 L193 53 L193 56 L187 56 Z"/>
+<path id="sprite079" fill="#EEB180" d="M193 53 L196 53 L196 56 L193 56 Z"/>
+<path id="sprite080" fill="#E5E8DD" d="M166 56 L181 56 L181 59 L166 59 Z"/>
+<path id="sprite081" fill="#2C2330" d="M181 56 L184 56 L184 59 L181 59 Z"/>
+<path id="sprite082" fill="#2C2330" d="M169 59 L181 59 L181 62 L169 62 Z"/>
+<path id="sprite083" fill="#E5E8DD" d="M166 62 L184 62 L184 65 L166 65 Z"/>
+<path id="sprite084" fill="#E5E8DD" d="M163 65 L172 65 L172 68 L163 68 Z"/>
+<path id="sprite085" fill="#E5E8DD" d="M175 65 L187 65 L187 68 L175 68 Z"/>
+<path id="sprite086" fill="#E5E8DD" d="M160 68 L169 68 L169 71 L160 71 Z"/>
+<path id="sprite087" fill="#E5E8DD" d="M178 68 L187 68 L187 71 L178 71 Z"/>
+<path id="sprite088" fill="#E5E8DD" d="M160 71 L166 71 L166 74 L160 74 Z"/>
+<path id="sprite089" fill="#E5E8DD" d="M181 71 L190 71 L190 74 L181 74 Z"/>
+<path id="sprite090" fill="#EEB180" d="M160 74 L166 74 L166 77 L160 77 Z"/>
+<path id="sprite091" fill="#EEB180" d="M184 74 L190 74 L190 77 L184 77 Z"/>
+<path id="sprite092" fill="#D74546" d="M170 39 L186 39 L186 42 L170 42 Z"/>
+<path id="sprite093" fill="#D74546" d="M167 39 L170 39 L170 45 L167 45 Z"/>
+<path id="sprite094" fill="#F2CA64" d="M169 33 L185 33 L185 39 L169 39 Z"/>
+<path id="sprite095" fill="#F2CA64" d="M172 30 L182 30 L182 33 L172 33 Z"/>
+<path id="sprite096" fill="#E1EEF1" d="M171 39 L184 39 L184 43 L171 43 Z"/>
+<path id="sprite097" fill="#F9D776" d="M172 33 L184 33 L184 37 L172 37 Z"/>
+<path id="sprite098" fill="#BFC0E1" d="M167 31 L187 31 L187 38 L167 38 Z"/>
+<path id="sprite099" fill="#BFC0E1" d="M164 38 L169 38 L169 44 L164 44 Z"/>
+<path id="sprite100" fill="#D0E88D" d="M167 32 L187 32 L187 37 L167 37 Z"/>
+<path id="sprite101" fill="#D0E88D" d="M164 37 L189 37 L189 39 L164 39 Z"/>
+<path id="sprite102" fill="#D28CF9" d="M170 39 L186 39 L186 44 L170 44 Z"/>
+<path id="sprite103" fill="#D28CF9" d="M167 43 L171 43 L171 48 L167 48 Z"/>
+<path id="sprite104" fill="#70F5DC" d="M170 38 L177 38 L177 42 L170 42 Z"/>
+<path id="sprite105" fill="#70F5DC" d="M180 38 L187 38 L187 42 L180 42 Z"/>
+<path id="sprite106" fill="#D9D8AB" d="M169 31 L187 31 L187 40 L169 40 Z"/>
+<path id="sprite107" fill="#D9D8AB" d="M185 31 L189 31 L189 46 L185 46 Z"/>
+<path id="sprite108" fill="#8EC8F4" d="M170 32 L185 32 L185 36 L170 36 Z"/>
+<path id="sprite109" fill="#8EC8F4" d="M166 34 L170 34 L170 44 L166 44 Z"/>
+<path id="sprite110" fill="#FFA742" d="M171 30 L175 30 L175 38 L171 38 Z"/>
+<path id="sprite111" fill="#FFA742" d="M175 33 L181 33 L181 37 L175 37 Z"/>
+<path id="sprite112" fill="#F3EA52" d="M167 36 L187 36 L187 39 L167 39 Z"/>
+<path id="sprite113" fill="#F3EA52" d="M165 39 L169 39 L169 44 L165 44 Z"/>
+<path id="sprite114" fill="#F588DE" d="M167 34 L172 34 L172 45 L167 45 Z"/>
+<path id="sprite115" fill="#F588DE" d="M183 34 L188 34 L188 44 L183 44 Z"/>
+<path id="sprite116" fill="#96DCFF" d="M171 33 L185 33 L185 36 L171 36 Z"/>
+<path id="sprite117" fill="#96DCFF" d="M185 36 L188 36 L188 42 L185 42 Z"/>
+<path id="sprite118" fill="#E274AA" d="M170 39 L187 39 L187 42 L170 42 Z"/>
+<path id="sprite119" fill="#E274AA" d="M169 42 L173 42 L173 46 L169 46 Z"/>
+<path id="sprite120" fill="#F5AA48" d="M169 32 L185 32 L185 39 L169 39 Z"/>
+<path id="sprite121" fill="#F5AA48" d="M167 36 L171 36 L171 42 L167 42 Z"/>
+<path id="sprite122" fill="#FCE391" d="M169 31 L172 31 L172 37 L169 37 Z"/>
+<path id="sprite123" fill="#FCE391" d="M175 29 L178 29 L178 37 L175 37 Z"/>
+<path id="sprite124" fill="#FCE391" d="M181 31 L185 31 L185 37 L181 37 Z"/>
+<path fill="#F7A244" d="M207 46 L211 50 L217 46 L216 53 L222 55 L215 58 L216 64 L210 61 L205 64 L206 58 L200 55 L206 53 Z"/>
+<path fill="#FFF5BB" d="M210 51 L213 54 L217 55 L213 57 L210 60 L209 57 L205 55 L209 54 Z"/>
+<g id="sampleopponent">
+<path fill="#222338" d="M232 37 L236 37 L236 45 L250 45 L250 49 L254 49 L254 67 L248 67 L248 77 L253 77 L253 82 L244 82 L244 76 L231 76 L231 82 L222 82 L222 77 L227 77 L227 67 L221 67 L221 59 L215 59 L215 53 L221 53 L221 49 L224 49 L224 45 L232 45 Z"/>
+<path fill="#748097" d="M232 39 L235 39 L235 47 L232 47 Z"/>
+<path fill="#748097" d="M224 47 L249 47 L249 65 L224 65 Z"/>
+<path fill="#748097" d="M229 66 L244 66 L244 75 L229 75 Z"/>
+<path fill="#748097" d="M218 54 L223 54 L223 60 L218 60 Z"/>
+<path fill="#748097" d="M249 56 L253 56 L253 64 L249 64 Z"/>
+<path fill="#748097" d="M224 77 L232 77 L232 80 L224 80 Z"/>
+<path fill="#748097" d="M243 77 L251 77 L251 80 L243 80 Z"/>
+<path fill="#100F1C" d="M226 50 L246 50 L246 61 L226 61 Z"/>
+<path fill="#100F1C" d="M231 68 L242 68 L242 73 L231 73 Z"/>
+<path id="robotaccent" fill="#70E2FF" d="M226 53 L232 53 L232 57 L226 57 Z"/>
+<path id="roboteye" fill="#70E2FF" d="M237 53 L242 53 L242 57 L237 57 Z"/>
+<path id="robotled" fill="#70E2FF" d="M232 70 L241 70 L241 72 L232 72 Z"/>
+<path id="robotantenna" fill="#70E2FF" d="M232 39 L235 39 L235 42 L232 42 Z"/>
+</g>
+<g id="flukekeys">
+<path fill="#FFF0CF" d="M111.38 8.12 L118.32 8.12 L118.32 30 L111.38 30 Z"/>
+<path d="M111.38 8.12 L118.32 8.12 L118.32 30 L111.38 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#FFF0CF" d="M118.32 8.12 L125.27 8.12 L125.27 30 L118.32 30 Z"/>
+<path d="M118.32 8.12 L125.27 8.12 L125.27 30 L118.32 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#FFF0CF" d="M125.27 8.12 L132.21 8.12 L132.21 30 L125.27 30 Z"/>
+<path d="M125.27 8.12 L132.21 8.12 L132.21 30 L125.27 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#FFF0CF" d="M132.21 8.12 L139.16 8.12 L139.16 30 L132.21 30 Z"/>
+<path d="M132.21 8.12 L139.16 8.12 L139.16 30 L132.21 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#FFF0CF" d="M139.16 8.12 L146.1 8.12 L146.1 30 L139.16 30 Z"/>
+<path d="M139.16 8.12 L146.1 8.12 L146.1 30 L139.16 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#FFF0CF" d="M146.1 8.12 L153.05 8.12 L153.05 30 L146.1 30 Z"/>
+<path d="M146.1 8.12 L153.05 8.12 L153.05 30 L146.1 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#FFF0CF" d="M153.05 8.12 L160 8.12 L160 30 L153.05 30 Z"/>
+<path d="M153.05 8.12 L160 8.12 L160 30 L153.05 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#FFF0CF" d="M160 8.12 L166.94 8.12 L166.94 30 L160 30 Z"/>
+<path d="M160 8.12 L166.94 8.12 L166.94 30 L160 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#FFF0CF" d="M166.94 8.12 L173.89 8.12 L173.89 30 L166.94 30 Z"/>
+<path d="M166.94 8.12 L173.89 8.12 L173.89 30 L166.94 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#FFF0CF" d="M173.89 8.12 L180.83 8.12 L180.83 30 L173.89 30 Z"/>
+<path d="M173.89 8.12 L180.83 8.12 L180.83 30 L173.89 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#FFF0CF" d="M180.83 8.12 L187.78 8.12 L187.78 30 L180.83 30 Z"/>
+<path d="M180.83 8.12 L187.78 8.12 L187.78 30 L180.83 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#FFF0CF" d="M187.78 8.12 L194.72 8.12 L194.72 30 L187.78 30 Z"/>
+<path d="M187.78 8.12 L194.72 8.12 L194.72 30 L187.78 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#FFF0CF" d="M194.72 8.12 L201.67 8.12 L201.67 30 L194.72 30 Z"/>
+<path d="M194.72 8.12 L201.67 8.12 L201.67 30 L194.72 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#FFF0CF" d="M201.67 8.12 L208.62 8.12 L208.62 30 L201.67 30 Z"/>
+<path d="M201.67 8.12 L208.62 8.12 L208.62 30 L201.67 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="pad00">
+<path fill="#08CC83" d="M111.38 8.12 L118.32 8.12 L118.32 30 L111.38 30 Z"/>
+<path d="M111.38 8.12 L118.32 8.12 L118.32 30 L111.38 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="pad02">
+<path fill="#08CC83" d="M118.32 8.12 L125.27 8.12 L125.27 30 L118.32 30 Z"/>
+<path d="M118.32 8.12 L125.27 8.12 L125.27 30 L118.32 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="pad04">
+<path fill="#08CC83" d="M125.27 8.12 L132.21 8.12 L132.21 30 L125.27 30 Z"/>
+<path d="M125.27 8.12 L132.21 8.12 L132.21 30 L125.27 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="pad06">
+<path fill="#08CC83" d="M132.21 8.12 L139.16 8.12 L139.16 30 L132.21 30 Z"/>
+<path d="M132.21 8.12 L139.16 8.12 L139.16 30 L132.21 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="pad07">
+<path fill="#08CC83" d="M139.16 8.12 L146.1 8.12 L146.1 30 L139.16 30 Z"/>
+<path d="M139.16 8.12 L146.1 8.12 L146.1 30 L139.16 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="pad09">
+<path fill="#08CC83" d="M146.1 8.12 L153.05 8.12 L153.05 30 L146.1 30 Z"/>
+<path d="M146.1 8.12 L153.05 8.12 L153.05 30 L146.1 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="pad11">
+<path fill="#08CC83" d="M153.05 8.12 L160 8.12 L160 30 L153.05 30 Z"/>
+<path d="M153.05 8.12 L160 8.12 L160 30 L153.05 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="pad12">
+<path fill="#08CC83" d="M160 8.12 L166.94 8.12 L166.94 30 L160 30 Z"/>
+<path d="M160 8.12 L166.94 8.12 L166.94 30 L160 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="pad14">
+<path fill="#08CC83" d="M166.94 8.12 L173.89 8.12 L173.89 30 L166.94 30 Z"/>
+<path d="M166.94 8.12 L173.89 8.12 L173.89 30 L166.94 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="pad16">
+<path fill="#08CC83" d="M173.89 8.12 L180.83 8.12 L180.83 30 L173.89 30 Z"/>
+<path d="M173.89 8.12 L180.83 8.12 L180.83 30 L173.89 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="pad18">
+<path fill="#08CC83" d="M180.83 8.12 L187.78 8.12 L187.78 30 L180.83 30 Z"/>
+<path d="M180.83 8.12 L187.78 8.12 L187.78 30 L180.83 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="pad19">
+<path fill="#08CC83" d="M187.78 8.12 L194.72 8.12 L194.72 30 L187.78 30 Z"/>
+<path d="M187.78 8.12 L194.72 8.12 L194.72 30 L187.78 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="pad21">
+<path fill="#08CC83" d="M194.72 8.12 L201.67 8.12 L201.67 30 L194.72 30 Z"/>
+<path d="M194.72 8.12 L201.67 8.12 L201.67 30 L194.72 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="pad23">
+<path fill="#08CC83" d="M201.67 8.12 L208.62 8.12 L208.62 30 L201.67 30 Z"/>
+<path d="M201.67 8.12 L208.62 8.12 L208.62 30 L201.67 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path fill="#101010" d="M115.39 8.12 L121.26 8.12 L121.26 20.62 L115.39 20.62 Z"/>
+<path d="M115.39 8.12 L121.26 8.12 L121.26 20.62 L115.39 20.62 Z" fill="none" stroke="#FFFFFF" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#101010" d="M122.33 8.12 L128.2 8.12 L128.2 20.62 L122.33 20.62 Z"/>
+<path d="M122.33 8.12 L128.2 8.12 L128.2 20.62 L122.33 20.62 Z" fill="none" stroke="#FFFFFF" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#101010" d="M129.28 8.12 L135.15 8.12 L135.15 20.62 L129.28 20.62 Z"/>
+<path d="M129.28 8.12 L135.15 8.12 L135.15 20.62 L129.28 20.62 Z" fill="none" stroke="#FFFFFF" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#101010" d="M143.17 8.12 L149.04 8.12 L149.04 20.62 L143.17 20.62 Z"/>
+<path d="M143.17 8.12 L149.04 8.12 L149.04 20.62 L143.17 20.62 Z" fill="none" stroke="#FFFFFF" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#101010" d="M150.12 8.12 L155.98 8.12 L155.98 20.62 L150.12 20.62 Z"/>
+<path d="M150.12 8.12 L155.98 8.12 L155.98 20.62 L150.12 20.62 Z" fill="none" stroke="#FFFFFF" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#101010" d="M164.01 8.12 L169.88 8.12 L169.88 20.62 L164.01 20.62 Z"/>
+<path d="M164.01 8.12 L169.88 8.12 L169.88 20.62 L164.01 20.62 Z" fill="none" stroke="#FFFFFF" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#101010" d="M170.95 8.12 L176.82 8.12 L176.82 20.62 L170.95 20.62 Z"/>
+<path d="M170.95 8.12 L176.82 8.12 L176.82 20.62 L170.95 20.62 Z" fill="none" stroke="#FFFFFF" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#101010" d="M177.9 8.12 L183.77 8.12 L183.77 20.62 L177.9 20.62 Z"/>
+<path d="M177.9 8.12 L183.77 8.12 L183.77 20.62 L177.9 20.62 Z" fill="none" stroke="#FFFFFF" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#101010" d="M191.79 8.12 L197.66 8.12 L197.66 20.62 L191.79 20.62 Z"/>
+<path d="M191.79 8.12 L197.66 8.12 L197.66 20.62 L191.79 20.62 Z" fill="none" stroke="#FFFFFF" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#101010" d="M198.74 8.12 L204.6 8.12 L204.6 20.62 L198.74 20.62 Z"/>
+<path d="M198.74 8.12 L204.6 8.12 L204.6 20.62 L198.74 20.62 Z" fill="none" stroke="#FFFFFF" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="pad01">
+<path fill="#08CC83" d="M115.39 8.12 L121.26 8.12 L121.26 20.62 L115.39 20.62 Z"/>
+<path d="M115.39 8.12 L121.26 8.12 L121.26 20.62 L115.39 20.62 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="pad03">
+<path fill="#08CC83" d="M122.33 8.12 L128.2 8.12 L128.2 20.62 L122.33 20.62 Z"/>
+<path d="M122.33 8.12 L128.2 8.12 L128.2 20.62 L122.33 20.62 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="pad05">
+<path fill="#08CC83" d="M129.28 8.12 L135.15 8.12 L135.15 20.62 L129.28 20.62 Z"/>
+<path d="M129.28 8.12 L135.15 8.12 L135.15 20.62 L129.28 20.62 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="pad08">
+<path fill="#08CC83" d="M143.17 8.12 L149.04 8.12 L149.04 20.62 L143.17 20.62 Z"/>
+<path d="M143.17 8.12 L149.04 8.12 L149.04 20.62 L143.17 20.62 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="pad10">
+<path fill="#08CC83" d="M150.12 8.12 L155.98 8.12 L155.98 20.62 L150.12 20.62 Z"/>
+<path d="M150.12 8.12 L155.98 8.12 L155.98 20.62 L150.12 20.62 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="pad13">
+<path fill="#08CC83" d="M164.01 8.12 L169.88 8.12 L169.88 20.62 L164.01 20.62 Z"/>
+<path d="M164.01 8.12 L169.88 8.12 L169.88 20.62 L164.01 20.62 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="pad15">
+<path fill="#08CC83" d="M170.95 8.12 L176.82 8.12 L176.82 20.62 L170.95 20.62 Z"/>
+<path d="M170.95 8.12 L176.82 8.12 L176.82 20.62 L170.95 20.62 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="pad17">
+<path fill="#08CC83" d="M177.9 8.12 L183.77 8.12 L183.77 20.62 L177.9 20.62 Z"/>
+<path d="M177.9 8.12 L183.77 8.12 L183.77 20.62 L177.9 20.62 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="pad20">
+<path fill="#08CC83" d="M191.79 8.12 L197.66 8.12 L197.66 20.62 L191.79 20.62 Z"/>
+<path d="M191.79 8.12 L197.66 8.12 L197.66 20.62 L191.79 20.62 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="pad22">
+<path fill="#08CC83" d="M198.74 8.12 L204.6 8.12 L204.6 20.62 L198.74 20.62 Z"/>
+<path d="M198.74 8.12 L204.6 8.12 L204.6 20.62 L198.74 20.62 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="red0">
+<path fill="#FF423F" d="M111.38 8.12 L118.32 8.12 L118.32 30 L111.38 30 Z"/>
+<path d="M111.38 8.12 L118.32 8.12 L118.32 30 L111.38 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="red2">
+<path fill="#FF423F" d="M118.32 8.12 L125.27 8.12 L125.27 30 L118.32 30 Z"/>
+<path d="M118.32 8.12 L125.27 8.12 L125.27 30 L118.32 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="red4">
+<path fill="#FF423F" d="M125.27 8.12 L132.21 8.12 L132.21 30 L125.27 30 Z"/>
+<path d="M125.27 8.12 L132.21 8.12 L132.21 30 L125.27 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="red6">
+<path fill="#FF423F" d="M132.21 8.12 L139.16 8.12 L139.16 30 L132.21 30 Z"/>
+<path d="M132.21 8.12 L139.16 8.12 L139.16 30 L132.21 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="red7">
+<path fill="#FF423F" d="M139.16 8.12 L146.1 8.12 L146.1 30 L139.16 30 Z"/>
+<path d="M139.16 8.12 L146.1 8.12 L146.1 30 L139.16 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="red9">
+<path fill="#FF423F" d="M146.1 8.12 L153.05 8.12 L153.05 30 L146.1 30 Z"/>
+<path d="M146.1 8.12 L153.05 8.12 L153.05 30 L146.1 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="red11">
+<path fill="#FF423F" d="M153.05 8.12 L160 8.12 L160 30 L153.05 30 Z"/>
+<path d="M153.05 8.12 L160 8.12 L160 30 L153.05 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="red12">
+<path fill="#FF423F" d="M160 8.12 L166.94 8.12 L166.94 30 L160 30 Z"/>
+<path d="M160 8.12 L166.94 8.12 L166.94 30 L160 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="red14">
+<path fill="#FF423F" d="M166.94 8.12 L173.89 8.12 L173.89 30 L166.94 30 Z"/>
+<path d="M166.94 8.12 L173.89 8.12 L173.89 30 L166.94 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="red16">
+<path fill="#FF423F" d="M173.89 8.12 L180.83 8.12 L180.83 30 L173.89 30 Z"/>
+<path d="M173.89 8.12 L180.83 8.12 L180.83 30 L173.89 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="red18">
+<path fill="#FF423F" d="M180.83 8.12 L187.78 8.12 L187.78 30 L180.83 30 Z"/>
+<path d="M180.83 8.12 L187.78 8.12 L187.78 30 L180.83 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="red19">
+<path fill="#FF423F" d="M187.78 8.12 L194.72 8.12 L194.72 30 L187.78 30 Z"/>
+<path d="M187.78 8.12 L194.72 8.12 L194.72 30 L187.78 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="red21">
+<path fill="#FF423F" d="M194.72 8.12 L201.67 8.12 L201.67 30 L194.72 30 Z"/>
+<path d="M194.72 8.12 L201.67 8.12 L201.67 30 L194.72 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="red23">
+<path fill="#FF423F" d="M201.67 8.12 L208.62 8.12 L208.62 30 L201.67 30 Z"/>
+<path d="M201.67 8.12 L208.62 8.12 L208.62 30 L201.67 30 Z" fill="none" stroke="#101010" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="red1">
+<path fill="#FF423F" d="M115.39 8.12 L121.26 8.12 L121.26 20.62 L115.39 20.62 Z"/>
+<path d="M115.39 8.12 L121.26 8.12 L121.26 20.62 L115.39 20.62 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="red3">
+<path fill="#FF423F" d="M122.33 8.12 L128.2 8.12 L128.2 20.62 L122.33 20.62 Z"/>
+<path d="M122.33 8.12 L128.2 8.12 L128.2 20.62 L122.33 20.62 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="red5">
+<path fill="#FF423F" d="M129.28 8.12 L135.15 8.12 L135.15 20.62 L129.28 20.62 Z"/>
+<path d="M129.28 8.12 L135.15 8.12 L135.15 20.62 L129.28 20.62 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="red8">
+<path fill="#FF423F" d="M143.17 8.12 L149.04 8.12 L149.04 20.62 L143.17 20.62 Z"/>
+<path d="M143.17 8.12 L149.04 8.12 L149.04 20.62 L143.17 20.62 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="red10">
+<path fill="#FF423F" d="M150.12 8.12 L155.98 8.12 L155.98 20.62 L150.12 20.62 Z"/>
+<path d="M150.12 8.12 L155.98 8.12 L155.98 20.62 L150.12 20.62 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="red13">
+<path fill="#FF423F" d="M164.01 8.12 L169.88 8.12 L169.88 20.62 L164.01 20.62 Z"/>
+<path d="M164.01 8.12 L169.88 8.12 L169.88 20.62 L164.01 20.62 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="red15">
+<path fill="#FF423F" d="M170.95 8.12 L176.82 8.12 L176.82 20.62 L170.95 20.62 Z"/>
+<path d="M170.95 8.12 L176.82 8.12 L176.82 20.62 L170.95 20.62 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="red17">
+<path fill="#FF423F" d="M177.9 8.12 L183.77 8.12 L183.77 20.62 L177.9 20.62 Z"/>
+<path d="M177.9 8.12 L183.77 8.12 L183.77 20.62 L177.9 20.62 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="red20">
+<path fill="#FF423F" d="M191.79 8.12 L197.66 8.12 L197.66 20.62 L191.79 20.62 Z"/>
+<path d="M191.79 8.12 L197.66 8.12 L197.66 20.62 L191.79 20.62 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="red22">
+<path fill="#FF423F" d="M198.74 8.12 L204.6 8.12 L204.6 20.62 L198.74 20.62 Z"/>
+<path d="M198.74 8.12 L204.6 8.12 L204.6 20.62 L198.74 20.62 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</svg>
+   KNPL  `· âRso  hits                                \Y  \Y  ¬Š  ä      ä  è6   ä     @Ñ   Ò  H«  h   d´    ¨´ (      ¶ª  ÿÿÿÿÐµ  ` 2ëLá  áèé è UDì[=‘Gá  2áÀ×‚Æ ŒlCá  áèèóP{22`‚h	2	dúoB@    2™å å xh2 `0,[ZJá¦ ›
+á¬0b %‘Já£
+á´·Qb 2(2© 5P•!áN Àg ã.,0`AT‚Æ€HAAá  áÒPælwJá¦0M0'0
+áœ%«R z˜@˜ CN¶;2A2lËZZhD²àX˜C	šl´/@á   á˜ÒÙ/øo®/wP2#á¤ Ø@’ä	 Cá  ‘ä
+ BOá(êQVPÓ¨1·s±‘å ^0±æ Ãdùc±æ R¨Q•3±“¨Já¦ó°
+áQOb Cá  áèè‚Î Ê8“  3P2 `›f/ …³/Já€ÿ
+áØQ‘Já  
+álô‘ Já  
+áhô™Jáß
+á˜N“ˆ` yøJá 
+á&ŠZ™Aá  á˜ôë/  Já€ÿ
+áØQ‘Já  
+áhô™ yJá 
+á&ŠZ™ JáÞ
+á@L‘ ` Já‹
+áÈe‘‰`÷Jáß
+á˜N@á  ‘ á˜ôìJáÿ
+áôwP™@C     ü(2g†o ã*+ 2(™)D'ÿã¸ÿ #    b`©ä ¨å @C ¨a
+	2Já  
+áLÐŠZW™‡  F0`d¢¬b ÉcáOT†l `'¼ ¢­†l'¼R ¨ä â¬ øc80b î/  ôgMá  ¦oáDõ``,á¤E00 ã]#d``.æ e[öfl'´ ëgIá æn0902	áôhbh²à l2 `*á€ ²à –&m'`« Jáª
+á¬Q‘Já 
+á%™ éyçJá 
+á&ŠZ™ ß@ÝM0 á¤È@Fá  Já  áDõ
+á)õPªZ 2™  `›Já€ÿ
+áP‘å  á €B æ  Jáª
+á¬R‘Iá  	á5õiZ’\B0
+™OP O2@áª á´­2Á¨€¤€Î C¨  °±ŠZ©°·P©ð·€©pæ Ð©Já€ÿ
+áª^•‘€Æ¢q±pæ -UNKáªá¬‚ÎÂ‘   ã@*V00±‚ÎÂõ°  D0¢d ãV$ á¤M0È@†Q2ä   `&m'« ‘"á€ 0 ãK) `õ/`…OÓ/20
+0B#`R¡
+Bá áô,B0ÿâ¸ý{`’¡
+8Q¬Añ    #áh J™êŠå #ái äŠå #át ÞŠå #ás ØBá áôH` Ô    2A‘yÎ@á  á& 2 `HZ›B0ÿâ}ýJ2#áh Šå !lµË/á    2A‘yÛJá 
+á&ŠZ`›Ó/ âÖ(x	2802`Bh@”J”B
+Hæÿÿ`úoBö‚Æ€8RAáÝOá¨ÙJáŸP
+áPü8R 8 Já  
+áä0ó“@áªª á«ª€ÀƒÆ€QÀ†2À˜ƒÆ€QÄ?€‹À 8‚Æø…É\ LIá  	á¤ÖPLá  Má  Já  “RÙ^áôæá å
+áÀÒ`d`)á} ²à`@      ™	†æP %lBl³ ‡æP ‘ä ÷h‘@ô    ˜ Y ‚Æ€ƒ›‚ÆÀƒæ €æ ä/0Já€ÿ
+áØ‚ÎÀR‘  zAá á&	2‘Z™JáÞ
+á@L‘	 Já‹
+áÈe‘Š`ø2`	— Äg@á  ¦o á\YMáßÿã§üá˜NLá  )‘álô !“-0Já£@á  
+á°º‰` á˜ôb  ‘(“Lá  Má‘ápôáüL2%DRh²à Z ‘’@á   á$à±Já  @á   áp	
+á˜ô`²Ô¼fl'„   ãKá   è á åDá  Má  ,áô Oá£80á¼Òáôæ#[á€µ 20Dd%l‘0g Já£(æÿÿ00
+ál¹b ’c
+ì `’c(“Dd%løáMá£Aá  ádYá€µ0e Oá  áüäAá  8“átY0e Eá  áøä2Má  áèäDá  e2Ká£“á´Ð„lál¹²  20	‘c (’e$döJá  
+áäøc“z‘B`æP 2J‘B `æP Aá  Já£á„Y0
+á€µb Já  
+áää“Já  øc
+áä“Já  
+á ä`“Má  Já  
+áäá„äLá  +á` Eád “á$äÝZ`$ád áre' °æ G0°æ EN0Oá£á€µad0g N0(“¡d0g i‘2 “A `ˆæP B `æP %lkd$l. ápa°µQ`0´æ  ãÿ'0‚e:2Q`0²æ  ã (`±æ `1·I`€e	°æ u±½>2‡mG0°æ ½ `(“%lk “d$lÔJá  øc
+áä“ælw `'£ÿâþ `S/Oá  áüä `8“// `m/  ÿâÞþÅJáßg
+á˜N‘Má  Já  
+álôá˜ô¦o“è  ¨  (‘ @á   á˜ôÿã¾þJá  
+áhô`›fl'… Já¥
+áØb (“è/  Jáª
+á¬Q‘Já 
+á%‚Î Â™   yJá 
+á&ŠZ™ Iá 	áôbh²à    ` ` gIá 0¦o	áô `bh²à 	
+dfl' ` Jáª
+á¬Q‘Já 
+á%™ñyïJá 
+á&ŠZ™ç!á¤È@Aá  áDõP ão fl '  ëLá€ÿ è áØ'‘Má€ÿáD?822.‘¸`
+ `†lw'«  ãæ&2øcð°B%F0`d’¬b ÉcáOTõ ¹`
+.	?“`“†lw'« 0ÿã{ú       (‘(
+`Ñ/‚ÎÊ?“  `“è/ÿãJû ô       ‘8Ûí/  ë8000)fgænMá  `á(õŽ@j™VTIC  `&m'«  öC–U.›`ö/ÿãû ñ  JáÝ
+áxP™@C èðaNN0F0d`dÿãrÿ Ýi™ŽW.›âéaXô¬1¡Káªá´­¤\B0OPn0 O¥dK0ˆQ(R2(2Ah²à¨ZšZP• –ØagàaW°« ãº`	qå ÈB`hNTd"á `hOT"áÿQTVpæ D000ÿãü`™/ ã)& 2D“F0 d¢¬b ÉcáOTŠ    `b­b  ƒh™J(›`/Já 
+áÜ‘ £Já 
+áØ‘`dT“‘0Aá  @á   á\YáYÿã©ù`a/ñ«ÈBXNz`dT"áÿXOQTVð·µ/°« ãW20€g(	l,Má ¸há0D²à I0yg‚Æ€R2•^¡ 	lhA0 ã.°·“/€`ù@á   á  p±@áÿ á  °±ð«XMXOð·ê/²hQ	ææ/ãJáª è 
+á¬S‘AáªJá¡á0­S0
+áÀ¹ 0Lá b 00á% `Má   ›áDõ``/á¤E00 ã
+d``-æ }[öK`){'Já 
+á&šZ™ Iá Oáª	áôHá°ÿá0­á   `D!áH eh²àPZR‘BCá‘á¤øfl0w'£ R¡øJ’2dZÛ\k0Dá  =Oá‚Ð%RKáª(2
+`	`á´­`Çh£àp 22Ah²à	…ZšZP•G”8 …lQV@á   á¼Û0ES@áª á´­Pd(2Ãh¢à
+0	2Bho²à ZH” —d` ›flw0'£ Îö/  ãIá  è 0	áô`bh²à dÆlwJáª`
+á¬'‘0£ Iáª	á¬J‘H‘Iá 	á%™ `Ælw0'£ xøIá 	á&AZ™ ðî’\B0Báª8Oá´­P‘	*2ãDáUþáLRSQ á
+Ù}`lUÕ+á¤C0ø@Fá  $N"á áDõ0Pò°0 ã/2Já  
+á)õ`Lá  ŠZ›M0á5õ‚Æ$€ŒZP› ãÏ p±(`>21±` d``lß[>ù       ™óG0 ãÔ î ™U0 OP ã®q¡å`2¡°@‚V2±ß/`1±Fá  áDõ`$á¤ db`¦Qy0¡x@ Hø0 ã•ô/ã(2 è !2] `†mw'£ ÿãËø ÷  Já€ÿ
+áØS‘Já€ÿ
+áD‘{ê¸`
+ç ã!$2Û\øc{00²BOµF0 e’¬b ÉcáOT¬0¢¹`
+¨Iá  	áä8P	‘Já  
+áõ	 Ì	Â“  Ñ°‘°Q°“kDZZ‘g• ¿B‡‡`ÇQ‡70&áÿ·Q^MšZ“`¥/ áÿøJT€j“N0F0ádÀdÿãÓü0ï±­ò¡f0eñ¼I\A0OPBáª Oá´­ÐP Rs±282Ah²à"2¸Z¢ZP• –JáÝ
+áxP™82%á@ Ì5J1±   bvå Ä(
+0 ã‚`	1¡YW0PC 7EuU³]Ø"áÿ	på ­Cùc2&áÿ`²à	 ‚ÆØeË@PÄ@Ä pæ ð ‚ÎÄq¡  ÿãÇù`6/øg!á øVd’/ |`x/0X/MTU Ux­C&á?ð5hwå 00 ã(PùaÄ@`Ä M0ˆ@÷U8Vpæ Ì/_0XC FM£2E"á 0`j\Já  
+á”ÐšZ‘é@H•AP áÿE á Ð	Ä@—ª/#á a á ¡2Já  
+á¤ÐšZ‘é@i]j•QPÄ@(—•/$2`E2h”\P•MO!áÿ(PÄ@`Ä —ƒ/EC#áV ë@qå 'áÿTPÄ@`YMÄ YOVpæ m/bh‹/0 ãT(wå ‚Æ-ŒS`!áÿ9T°Q `0	Ä@_M!áÿ_OTÇWwæ L/0 ã °Q!áÿ á üë/#áÿ `š/M:Uwå 00` ãz­C3`ùaPÄ@`™@Ä ÉC˜@yTVpæ $/på `"á Ä P"áÿ	úcªhN]0RhO"áÿÄ@Ä pæ 
+/	`0 ãK`Ò/!áHé@på P!áÿÄ@`Ä pæ ô.  ã è ‚`j`´z`)Z`Æq`Q¦mw'£ Aá  @á  áY á\Yÿãýõ`Já T
+áØ“Aá  @á  á4_ á\YÿãìõJá  
+áÜ“ ãC ã¿!Já 
+á$™ ÏJáª
+á¬R‘Iá€ÿ	á8	‘zÃ@á  á&2‘Z™ º	¸¦mwH`'£ÿâ\üMá  áDõ``,á¤0E0 ã~db`.æ e[ö@á   á Ñÿã£õ _Lá `á$ ›Aá  @á  áY á\Yÿã‘õ`Já T
+áØ“Aá  @á  á4_ á\Yÿã€õJá  
+áÜ“@á   áÐKÿãsõJá–
+á8Ýb (2EˆN2¡l `Bh²à ’Bá  F0Já–M0 dáX_
+áÐûb ð¢y`
+·¢"N2¡l `Bh²à ’Bá  F0Já–áP` dM0
+áÐûb ð¢z`
+·¢	°¡ Já¥
+áãb LKá  Gá  FáºOáœEá  át×á Yá·á`”á  " Já ÿ
+áè¶`0b  `0±ð°‚ÎÂ(‘  `g Já ÿ80
+ál¹0b 2“      2‘Ü `0±ð°‚ÎÂ(‘  `g 80è/¦mw'£ âPMá GáÝKá›Fá  á&á¬Ùápëá¤`	 BáÝÇeálÛl"00c 2Bó    !`ä ìR‘B    "áh P™ `(›BáÝÇeálÛlà ™ œ¦mw'£ âY å !ái èå "át âå !ás Üå   (›Ø/Aá  @á  áY á\Yÿãô`Já T
+áØ“Aá  @á  á4_ á\YÿãnôJá  
+áÜ“¦mw'£ Má  áDõ``,á¤E00 ã$d``.æ e[ö¦mw'£ ¦mw0'£ âM¦mw@á   áD_'£ÿâ9ô°¡ äJá¥
+áãb Þ.Jáº
+á·‘'Já ÿ`0
+áè¶b  `0±ð°Aá  Jáœ
+á`” ÌÄ(‘  á„_b Já ÿ80
+ál¹0b ¹Já  
+á  “³. `0±ð°Aá  Jáœ ÌÄ(‘  á„_
+á`”b 80ç/  ã è 8010 ã5 2øc0³Bè"~2‡mG0’¬b ‚Î Ê5¯  ÈcàOT 2Há á  D'¹hJá€ÿ
+áØM
+P‘ý&Ká€ÿ0¿áD‘M0ò$
+`e0ò°xT‚Æ† \@0BáÕ áÚV0OPA 2)á` +áp <±Z8Dx2t³sZ `@h²à – ` :Z@åèÿ–Jû<÷på4  ãKHá á  ò D°³ò³5ç   `0æ 0æ 0æ  ãÃ 20ä  .<¬e4æ 0ä  -øc0æ øc2 Ãcüc­/`M0ìOÈC%UøN0æ Ÿ$ücDáÿ %U`0æ 4æ  ã— 20ä  •$e00ä ¬e 4æ Õ0ä  ¾#øc0æ õI Já 
+áÜ0æ ‘ ðJá 
+áØ‘`T0æ Já  °£‚`
+áä	‘Ù `ÿã×õ°£`Já  Ä 
+áäxg‘9“Já  
+áüäR‘BøI‘æP Já  
+áøäR‘B‡#8ˆ#	`‘æP  2Já  Má  
+á(Ñáèä‚^ hiA      ä ›ä ˆæ P™ˆæ øo@îJá  
+áä0ä ‘“Já  
+áääR‘B K‘æP  ƒJá£00
+áÈ´b 0£8hp£€¥på4  ãf`	ž7ä ‡©@áit áed0² a°æ$ a`0 ã52Iá  	áÄÐ‘^R‘P™Cª%(áp -áµÿ0Z
+lh[(šP˜Cü0a` ãïøg8Ä Žu0š$ `f2(›¤lh0Q` ã	€e šQ`0 ãÙ/080H`
+lXhEîU2¡hqZúo‘Z2)[²àPÐ˜š ` ›0ä  ‡#V2p`mJ0ÿãBòp£€Qpå4  ãù ã{0`ÿã5òp£€O,á` 4[D0 ãÀn2Já  80
+áÑ` ác m(šP˜CüQ`0 ã€e(›Q`0 ã´€e¨æ  `¨æ p£€(V2m) Iá  2å 	á¬Û `‘^‘ÿãýñ7ä ‡YAá  `áÄ`ÿãòñp£€±@á   á¬`0`ÿãçñp£€³Já  
+á¸`J0X`ÿãÜñJáÝ
+áxV™vC°CøN O2@á   áôÐ 2Oá  6±áÀØhÃZM2lpå4 ñ¼ ã}‚Î Î2¡  €`	ÛVM4Ebh `(á` 0ZZP•2’^’^)áÿ?Q^i0f2}N¤l`0Q` ã<€e šQ`0 ã50I`
+d(0Z`î2 h0Zùo[F2 m	l²àà˜ š$2iqZ2¡ `¡Z›UŠ#Há  áÐØ¨^‘‚Î Âð   ÿãiñq£E08d‚N0eÿã`ñl!hM#l'l•7ä ‡0ä € a`h`Aá  áì`ÿãHñæm¦mw'£ -€+'.`pä7 hNT.Já  
+á ä3ä ‘Iá  2ä 	áäÆ#Má  Há  “
+“á„äá$ä``Âh²à 
+i0ˆ@T   KA    ˆæP AA
+ ˆæP 	dH. `ð/Já€ÿ
+áØ Ì	ÂP‘  ~2hýk Ì-Êñ°  ‡mJá€ÿ0¿
+áD‘¸`
+øc )-Aá  áÀ`}/†EÃpå0 €"HM(áp YaÄ €*á±ÿ0Z±æ  ÄBJ0@0ÈQ2 ` ›f2¤l`0Q` ã\€e šQ`0 ã,40 0H`
+dY`î2¢h²Zùo
+Z22[²à À˜š ` ›°å   É#,áp )á±ÿ4[LZQ2P™ 	lüIá  	áÙ` ašH˜Cü `›‘/U0på7  ã0 ã• ãM "V2Iá  	áé` áo mšH˜Cü `›8‘ó.Ec]³"Uý"h¨.EïXapæ !áÿpå5 TÂ`Ã n0 á ‚P¥d‚Æª‰%2`0Q` ãÝ€e šQ`0 ã­40 0H`
+dY`î'2 h0Z*áp ²Züo [L0)R 2)á±ÿJZQ2l²à à˜š'2i0Z ` Z›°å   #Q2	lP™ üIá  	áá` ašH˜Cü `›{/på0 €XHMàeÄ ˆ€B€äBD~0ef2¤l`0Q` ãˆ€e šQ`0 ãX40 0H`
+dY`î2¢h²Zùo
+Z22[²à À˜š ` ›V.a`0 ãf2Iá  	áÄÐ‘^R‘P™Câ"n2
+lm(šP˜Cü0a` ã$øg8Ä Žu0 `f2(›¤lh0Q` ã?€e šQ`0 ã/080H`
+lXhEîU2¡hqZúo‘Z2)[²àPÐ˜š `N0 ›ex`ÿã~ï(.õHA,"­b 0æ 0ä  ;,øc;,8~,›, `æP —,MÓ`~0§dpå6 Ä ád Ã  á @‚P‚ÆŠ‰'2`0Q` ãï€e šQ`0 ã¿40 0H`
+dY`î2¡hqZf2møoZH09R2	l²àÀ˜ š2 i0Z `ˆZ›°å   X"@0d2dQ™ü(a› `æ ‘ª-MùUÓ`~0§dpå3 Ä ád Ã  á @‚P‚ÆŠ‰'2`0Q` ãž€e šQ`0 ãn40 0H`
+dY`î2¡hqZf2møoZH09R2	l²àÀ˜ š2 i0Z `ˆZ›°å   "@0d2dQ™ü¯/E0ÿãÈî Ê‘M0Æ0¯++áp *áµÿóZ`“Zv,0£ ãç   Ka+  "­b  0>+(áp ha*á±ÿ0Z°æ  J0@0ÈQ´.!áÿPHMàeÄ ˆ€B€äB§é/dhaí.U 0på7  ã¢2BIá  @á  U	áàØ á`Ùˆ‘\•‚~0§d'2`0Q` ã€e šQ`0 ãã40 0H`
+dY`î2¡hqZf2møoZH09R2	l²àÀ˜ š2 i0Z `ˆZ›°å   Ž@0d2dQ™üIá  	áå` ašH˜Cüµ-€0!áÿHP‚Æ¹!áþÄ„ˆÔBU(áp ha*á±ÿ0Z°æ  J0@0ÈQ\-`på1 Ä !á PhN 2"hIá  	áÑD‘^Q‘H™C@V2	lmšH˜Cü{-	h0¯ñ¼üc@*V2Iá  	áé` áo mšH˜Cüh-0 ã0(`ÿãåíp£€›N0eH`ÿãÝí#l'lh,dhaf+€Ä ˆç~0ef2¤l`0Q` ãi€e šQ`0 ã940 0H`
+dY`î2¢h²Zùo
+Z22[²à À˜š ` ›8‘<,på3  ãt2AáMJáoÉ~0§d’^B0O€ÀƒÆ€QÀ†À˜ƒÆ€QÄ?€‹À 9<N'2`0Q` ã'€e šQ`0 ã÷40 0H`
+dY`î2¡hqZf2møoZH09R2	l²àÀ˜ š2 i0Z `ˆZ›î+‘8,¥*på5  ã/
+Q` O!áðHT2¥+!á P O2Ÿ+Aá  H`áÀ`á+qå2  `Ä !ád Ã ~0!áÿ ãª§d 0'2`0Q` ãÌ€e šQ`0 ãœ40 0H`
+dY`î2¡hqZf2møoZH09R2	l²àÀ˜ š2 i0Z `ˆZ›°å   @0d2dQ™üIá  	áÝ` ašH˜Cün,V2mæ,V2mð/(áp ha*á±ÿ0Z°æ  J0@0ÈQ/)áp -áµÿqZi[]*n2m%-~0e`,V2mA,V2m®-	hñ¼Ü+V2mB,Já€ÿ
+áØP‘hò¼Ñ+V2mx.  Já 
+á$™82Já 
+á&ŠZ™€CøN  `   Jáª
+á¬‘9`T Já€ÿ
+áØQ‘Já  
+áhô™ yJá 
+á&ŠZ™ JáÞ
+á@L‘ ` Já‹
+áÈe‘‰`÷Jáß
+á˜N@á  ‘ á˜ô    0á üÄB‚Æ¹2Iá  	á€àx'áÿ^‘@ RyTHNÈ@PxN"NÐ@ùcAá
+(O8 8`àO8 2`‚ÎÆ´¢  ‚ÎÂr£  õ¢6£ä 
+ò¡ä ‚Æ§…Ò@bMÑ@ä :
+×SaMæ 7¢ä h‚Rÿ`:
+a:r¢	ä 
+2×@/Mùoç dæ  áÿÄ@"á €Ä ‚ÆüPûN¢CRT‚á €¢RÄ@C  È@xMä% Rð@xMPä& æ% Rð@xMPæ& ø@ (M È@ä# xMˆRê@zMJP#áÿæ# HR"á €ÄBä$ Ä
+!Rè@xM Pæ$ RÄ@Ä ÛÊ/a/²£Â@RNÑ@1M{/ù@)MÈ@ xM ã(2 è ))02æ 3å 6ä 4å (ä'  * h `2å 4å ^*á ”ZDâoÒD
+l²à @´ — læm&lw'£ ‚Æ„ò±ŠR
+2Oá á0 O^‹¡s²Ú `(æ' Ô/  /ä* !",ä) 4³DY•"á  ¨Ã xMAP`†O á 0ÄB á ÐÄ á xPHN2Há  á€à#áÿYTˆ^‘P BN@NRÈ@HNPáeÂPOPAá¨á]€ÀƒÆ€QÀ†À˜ƒÆ€Q`Ä?€”O‹À 8&
+€NÕe6Nð@ö¡®S2!á PPNO^J Ð@PPN0² 2¢`D2²X¨      á¨R#áÿha0Ä@Ì œ©  !á PhN2!áÿX©HT hÀ`DÃ Já  !á 
+á˜ÚP^XN‘ 2Já  
+ádÚ4Ü©\•øi‚ÎÔò²  H0HT(ä  dúaD24Uú  I0¤B`¨ 4`ž€0Ä@Ä ‰0È@8M°³`©‚ÎÂò°  Ë 3±  p½±½ ãøi Q@0Ì Hò   h ©I0Ã #áÿÄ!00 ã 2ÃZK02øaÄ@`Ì 1£   2Iá  	á,ÛQ\
+•Iá  	á¬ÚA\0®,ä( !R´² \H0)O	•+å1 ,ä+ ,å0 sD—)á@ L
+A2Ä0á` ñ¡*å. iS4@0Z42Pp³!á ð¢—^w¯©0)å,  L06PøgJ6‘2·¢µ£‹0[áÿÿ(4D‚ÎÀñ±  24‘043¢A6701å {0–á€€7áÿ á¼Sð¿44´¿2²à§pC…áC¬,
+5‚Î–u¢   2Á2@‘d
+ ]g•	`¨!áÿ?8RNTÈ@pMÇQÂ0ó¢ß@ áÿWMÄ8N á €Ä8C"®0ïQáÿÿ‚ÆÇ
+Ÿ0%á€ÿ(P‚Æ@ŽÃ0Q˜0K0Q(ä2 ‚ÆÀoSÝ@=MEQ-æ2 EM áÿoSÄ(J á €Ä(
+0 )ä3 ‚ÆÁR™0Ø@8MP(æ3 ‚ÆÀÀ0
+â)ä- Ñ@‚ÆÁŠ0È@@Mó¡³	 ÞR2,å/ #áÿ?H0ÙTL09NË@;N#4X0L0sNË@2¤2ZH0aN2!á X0YRÉ@aMÈ@`M iB
+úoJ0È@(M³£0SRÈ@8Mè@«0xMH´—®Q
+d!lð¯6¢2·¢@0øgð@wPHP0™0´¯±²µ¢v£-æ( .æ* ,æ+ +ç1  `(æ2  `(æ3 D†·¢2£D—	,ç0 ‰ `(æ' )á@ H¸-æm&lw'£ &á ,.DÚ¨      `•‚P!áÿÌDt¢   `Ä0dà@xN `QRÁ@yN‚Æp†RpO3³+æ) (æ. `ÀO ãž0D)æ/ ˜¨      !©P!áÿÄ@`Ä !á:È@xN (æ, 0`€O ã(æ- ˜- 22®ò°3±øoZJ0@0 ãr!á@ 2
+ 4ò 3¡€D`
+Ä@€w³m/‚0&//0	/„áD¬í.³¢4££	/0á` (á@ m.Dwy/ˆ0Q0Ä
+ ™0Ø@8M°³¤B0.0á üÄB‚Æ¹2Iá  	á€àx'áÿ^‘@ RyTHNÈ@PxN"NÐ@ùcAá
+(O!áÉ `NÈ@!áØYPMÄ@!`Ä 8  áØY8 ã è) 821æ3 *24å6 ;å >ä C0°	(      :ä 2æ C#Dè¨      a•P!áÿÄ@`Ä !áƒ 2P2`ÀOEŠZr0N>æ 0 ãØd8æ 0ä5  
+	`™O
+2ä5 2æ! ­©è©ûa4XUÀB‚Î Ä©¨  øi?ä  0æ 2M@0D4l•­Bo¨1æ ‚T*á B0*áÿ¡¨Ã ‚Æ‰ Q á aÄ H á ¡Ä  á xP0æ" à¨hJ0øQÌ9N!©  A0Ä80ä PJ00æ ÄBA0Ì`¨  1æ ‰0PJ0Ä@I0Ä ˆ0È@8M0æ `©J0Ë ó³  2æ 0ç 1ç ²¿ ãMøiEQ@0Ì(Jó£  h ©I0Ã˜ *áÿÄ)
+0J0 ã92ä ‚P2Iá  	á€Ý\•3æ tøaÄ@ 2*á@ D‘\•3æ 8å h©!á ÅBMQ"áÿUUMSH0Ñg0ç QhH	pN@C 0æ X`3æ Já 
+áÜ‘ \`0ä hNTO	`@1æ &29å! €h…hDD
+Y0ì1ç 0å E
+èE2 mÄ	0ç  0å ]0Oh3æ H
+3æ  âJá  
+áàÙ‚^R‘R 1å3  `*á€ ²à –)á¤ Ž[w'£ `5æ •/`ƒO3æ! û.0`€O ã¾Já 
+áÜ0æ ‘ ¦`3æ ¬/`3æ 3æ •/ á aÄ H á ¡Ä  á xP0æ" 3ä  `Ä3æ ™0ÄÄ8€0Á@9M1æ C/1ä! 0ä" ÿã–ú26ä 1å VM(0Fd N \Æ@x0 á  jhPQ0æ  âshY3ä O3æ E âˆMá  á€Þhx£Q0ä  ;£ ÝQ°æT E03å3 /2|0g282‚ÎDƒd³  2±äT 	—\P• ä 3ä Ø@ PÀN 2‡\P•€B3ä Ø@M0PÀN 23ä %¿2ä Gd‡\P• æ 0å ³²3ä s²3ä 3²3ä ó±3ä ³±p½3ä h3±0ð¼D0ÿãDú23ä ;	Ø´˜´X´—Øµ˜µXµµ4QM[ƒl±@`Ä %á€ (% 2 `2å3 3å3 B\*á “Z
+DòoE
+l²à –)á¤ Ž[w'£ 1ä! 0ä" ÿãéù N‚Æ Š5æ 5æ# 5ä eM‚Æ¯0å dndÆ@Å@IhH5æ$ 6æ 6æ%  âw
+E âÜ
+Má  á€Þ_2;£x£7ä ŸQQ3ä ¸£ÃPE04å3 `+282‚ÎF³  2‚ÎDƒ\³  ]0ÃN¿—\P•20å Gd,Q„l—\R•2Ë‚ p½  3ä €BØ@—\3ä Q•rMÑ@³²3ä s²3ä 3²3ä qMó±€M3ä hP³±3ä 3±ð¼02ä C0ÿã™ù0å 3ä žQ3ä ;	`æûÿ`æúÿ`æùÿ`æøÿ`æÿÿ`æþÿ`æýÿ`æüÿE[§K/‚Æ÷5ä" (P1ä! ÿãOùE80 â^
+N„áÿÿLá 6ä VM†dÆ@0ä `M„@8ä 6æ ‡Q0tæ2 Eán<`Má  403å3 áfá_óá€Þ 0J   8ä  I8ä 0å ahH âO	@N"áÀ T9£3ä KP9³ÁNP@C 2…\P•3ä ³²3ä s²0å 3ä 3²3ä ó±3ä ³±	`3ä 3±ñ°p½02ä G0ÿãùFd3ä 3	Ø´˜´X´—Øµ˜µXµµ<QƒlÎ'
+<æ ´L08ä È@(P8æ !á €€NP8æ ­/ á j1ä! Pÿãpü0æ 1ä  á zMPP1ä! ÿãcü0å Qh0æ H â@	‚Æ÷!á˜:AR1æ M á€ PE0æ   â¯	G0h,á €:­=‘;ä ~¡ 5å3 ;2$áÿ0j02‘   ä ¢W0bT2ä  ‘	œ h1ä ù@2ä ú@@0yMHRzMYRPá ÓPá_T0ÄFÄ€0"áê"OÌ@“  1ä Ä È@0yMÏQ1ä ñ@D0Ä<NÄ8yM@0HR)R1ä ñ@yMMQÌ,JW°  L0Ä)
+ˆ0Ì@±  Ä 2ä Ð@xM†QÄ4LD01ä Ä0V±0å ±²1ä 1²1ä 2ä ±±>P1ä Mr²1±2ä 	`ò±p½ñ°2ä ‚Î Âó³  B0²¿ÿã0ø0å Clè´¨´X	h´(—èµ¨µhµ(µó£…l²¯ â{@á O0 áfÁ@0å @án< á_óPQh82æ L0€NHP[M 2d/1ä! 0ä" ÿãÙ÷0å  N!h‚Æ †H3æ  ân‚ÆŒFA†Q6æ ™a‚Æ§	QÄ@E4æ   âÐ á  !hMá  1ä 0å 	MP3ä 0æ 8£ÃQHx£3ä ƒQá€Þ »£Qh°æT E04å3 ,25æ! &0s02‚ÎG?³  2‚ÎDƒ|³  %á ½¿“\R•29ä aNR5ä! è@“\€S•%áÿ(Pm0ÅN2PMP!á Ä@“\`Ì Q•  4ùN¨0iP	MYPÈ@3ä `MØ@±äT xM	P:ä {`
+Aá ;ä áfÙ@Cán<á_óYP9æ #á €NYPƒ`“RÑ@9MP	`0å 5ä 3ä µ²s²5ä 3ä 5²ó±5ä 3ä µ±p½3±ñ°2ä 0G0ÿãE÷0å  3ä FdQ3ä 5ä 3	à´ ´`´ —àµ µ`µ µïQE[„ltú,0ä" !á PMP1ä! ÿãýö00(`ÐO 2
+*á Há  VZ¦\04ç# sNáPÚ"á À$áÿ*h²à Pè@€ P`MPØ@’!á p‚ÆÿP	`Oÿã€ú0 á8JÄB áÈ Ä@áª
+ áªª
+2¹°O'$]\0O3æ EË'O0(áŒ Z<­8ä 3ä Q ÌÆ=‘  3æ  áH _0?ä ƒeP7æ ~¡ 5å3 <23æ  %00ç! l00æ" c22ç 0å Ç	Aá 0ä áfÈ@Bán<á_óP0æ æ éc0å  3ä" 1å! @0ƒRâgN2
+l²à  ‘
+P ’øNHP áUÁ@ á8Jø@xMRL0ù@Iá 	á_yMRáþÿáp  RQI0Ä@Š0Ä L0È@1á`mxM‰0ñ@ÇQ0ä "á €€NPyMMR(R2D0ð@xMEQJ0A0ÄB‚0ÄD0Á@yM#áÿŽQJ0Ä@Ä;NÄ:Ì _°  Ä#HÄ+JÄ3L8R3ä Ø@Ä"3ä Ì*
+“  Ì2±  ^±³²3ä 0å s²3ä 3²3ä ó±xM3ä 8P³±	`3ä p½3±ñ°2ä 0C0ÿãö0å 3ä è´¨´h´(—èµ¨µhµ(µCd0ä 	3æ Ç[…lC@`3ä Ä Â+1ä! 0ä" M$áÀ]ÿãqù<SE004æ Ï& á @!áÿ?+á €3ä 7ä XS	R0æ <å  <‘5å3 `8 Ä@S0Ä 3ä 8RØ@3ä ³²3ä s²0å 3ä 3²3ä ó±pM3ä 8P³±	`3ä 3±ñ°p½02ä G0ÿã¢õEd3ä +	è´¨´h´(—èµ¨µhµ(µ…l`+Bá D0áfÐ@ 2Ián<	á_óK0"áÿ[D0€NP1ä ù@MyMR0ù@yM RQ[0Ä"H!áùÄ#!O#áê#OÌB<“  Äñ@yMÏQÄ:NK0Ä93ä !áÿ?	<ç °‹0Ž/1ä! 0ä" ÿã&õ€N 	`0`€O ãù0 á ÄFE`Ä%&/M á{P65áÿ‚Æ%€5ä (P½05ä Ä@`MÄ 45ä M­C!á HP4€á €5ä hS0ä øgN2E0O6(06=dA`7ä c0Sá Rán<ü@:ä§ 1å3 |0áfá_ó&á €6áN 
+lE$ýcýO(@$9ä¨ 
+A$0
+d;%6`ƒ0=ä Å@=å ‚0EQ‚Æ…=æ pQE0ESÀ0Å@E0}MEQÃ2=æ 8ç¨ †0A20ä  G[-—:æ§ Â$ 2X
+ä$‚Æ´1ä È@0M840å  `
+«$ø`
+a!41ä 0ä 6øgŒ00æ 8æ Ã0Á@)M!40Ä)B0ä lÄ;ç 62©2ýNˆ0(Z-2ê0(D@0TÄ@65ä $5ä ‡0¶$Ë0È@xM=å% 5ä M0R=å& è@xMPM08æ% Rè@xMP8æ& ¬0è@(M5ä È´ˆ´H´—ÈµˆµHµµÿgl,QúoB[@`7ä Ä8 *€á 1ä! PÿãÀ÷0æ ¸°€á ¨1ä! Pÿã¶÷0æ ¸±€á ð1ä! Pÿã¬÷0 á NÄB áÜø° á¬ø± á`mø²0ä hMF`1æ ¹²†SÁb0 ãÀOP 4`MEŒ0Ä áðU¸RP!4240æ ä$K0B`T63ä M8‘3æ! 3ä Ù@843ä €á €:­R0æ" 0ä øgNJ42E08å 9®O6‚Î Â~¡  9d=ä ?ä ‘66X4Q4¢} 1å3 $á €(áÿ
+l#ûcûO#²àM!]hkÊ#Ø0!áfûUh8ä ØPÈ@k
+`Mó²€C;ä ò#ò¢!á=
+ŠPò²‚Æ‚"á33“PA*4cM"M2³+2Ø0Ð0OÓROcM8æ @á 6;æ  áfÙ0Ø@Cán<á_óØP0€N‹0 P“0È@6;æ œ0Ó@=ç -áÿ‚ÆˆE0ÃPcMšR#áÜë@4:æ {Mò¢ÚR2ä ê@‡0ÃR0xM—0‚P@0ÄDMá á_Ä:4:“U0ÄD#áê#OÄ0ä Â@0á¬€0ð@zMUQP0Ä*JxM•0‚R0‚R42ä ò@zM*4P0Ä,
+}°ež0Ä@Ä U048±€0Ä@Ä 2ä 0á`mÐ@0ú@zMQR2ä ú@zM*4xM†Q@0Ä0L‚0Rfžp³H0‚0Ì@r£  Ä M048²Ä@Ä 2ä Ð@xMÇQð¢ MÌ42£  X0Ž0(PÈ@Ì;N~±  VP3ä Ù@5å xMyMÄ<ˆP]
+²ºP#3ä 45å  e
+Ç"Â0ù`
+a3ä 0ä Á@0ûg3æ ;æ )M@0ÄF0ä l;ç ÄúN0ä! ÃP0ä ÓR‚CÓT2ä" ÄF0ä  "2ä €0Ó"Ø@xM:ä% R3ä Ø@xMP:ä& 8æ% RØ@xMP8æ& È@(MÈ´ˆ´H´—ÈµˆµHµµê2Ã03ä ýoPlU66@`5ä Ä( 4(1ä! 0ä" ÿãæõ0æ €á šOP(P%áÿýSÿ@1ä! ÿã×õ6‚ÆÀ@!áF ˆMHP0ä À@xMÀ@xM24!á E’\B0MPÄ@0Á@yMHRP0Á@yMHRP4#{0Wá D20ä Ç@€á €747ä øS67ä øC7ä 8PN2E0O7ä ‚Î Âz   3ä Gd9dM	6>ä ;‘1å3 0át4á=Ê:á ø$á €á_
+lDùcùO@²àÑ €0]hk?ä ø@`M(4ðUhk
+ 9ä pOùQøQ áfûÁ@]iaMk
+4‰C "7ä 9æ !á …0	8æ Â‚ÆÃÊ0(4PMŠ0P0OP)40Ñ@…0Ð@»0yMORxMMáþÿYRáp ÃP‡0}01æ ÄBÄ…0Á@yMŠPÄDƒ0Ä MP0RM‰0È@5å ÌFz°  pM†QÄ]
+;“>æ ‚ÆŽ¬1ä 45å  e
+ƒýhh
+ a@0æ 1ä 5å E0øg0æ 8æ M00ä È@(M0æ l0ä Ä=N;ç Ä<É0ÏQ‚Æ1ä ÇS‰CÏUÀ0Ä8N1ä 0ä  ‹0ù@yM=å% 7ä E0AR=å& ù@yMAPE09æ% ARù@yMAP9æ& 0ä È@(MÈ´ˆ´H´—ÈµˆµHµµ0ä 4løokž³4%+1ä! 0ä" ÿãðð00E‚Æ§(dýMá  á€ÞM07ä ½C3å3 4ä ‡áÿÿ‡@M8£Mtæ( Q0uæ* `'0k2=0h.02003 qå( 3ä ³²3ä s²0å 3ä P3²3ä ó± T3ä €B³±3ä 3±0p½ô¼2ä G0ÿãÎðGd3ä ;	è´¨´h´(—èµ¨µhµ(µ®Q…lÿâ‹ö‚ÎF>³   2\@•BÅqå* Ä/
+hÀ.
+hõ,9ä¨ 
+
+hÁ+
+
+``)2†2…Eo[m•*2…Eo[h•EQMÁ0Å@}MÎ+€0=å# Ø@]0xM˜R3ä Ú@]0zM=å$ šPR:æ# P0Ä@Ä ]0˜R3ä Ú@]0zMšPR:æ$ 3ä P0Ä@Ä ë-Ø-ë0‡0è@‚Æˆ-28å# 1ä DE0È@xM(2E[M0R­0Ä@Ä =ç# (28å$ 5ä DM0é@yM)2­0E[M0RÄ@5ä =ç$ Ä Ý+È+‹0ù@8ä# yM)27ä ARù@yMAPE09æ# HRÄBÄ?ä$ ùS0ä Ç@8ä$ M4(4gž»0yR?æ$ 7ä ÄBÄØÃ.‚05á D.a>-4á  Y+ a0æ .0ä 84G+4!áŠðû0cž .så2 T€Bÿâ¾öÀ0!á  P"á3ð²2³Íi ádä5á33J,Ž0QN0ä Á@1M4Q.1ä 94!+Ã0PN3ä Ø@0M 4û,0ä ‹0È@(Mø@xM”.È@(MØ@xM@-Œ0È@ë0(Mè@xM_+û0â-‚Æ„AbM‚Æã*21³+4,6Ç*@`X0Ä ÿâpõ0d
+0…`÷.ýc5æ ´( á-(RO0æ ÿâÃö`7æ ÿâëô2	a’\r0O†S6æ ÿâ“÷&á	=OOFOE·Qc_0(áŒ ƒeZMá  4å3 `3æ  0ç! á€Þ$áÿ `1å  0å! `"á È ‚Æ@‡
+Q2ÜR	d0J@PPÈ°‘ P’ÀN2\P•Ø@@MÇQå3ä 0å ³²3ä s²3ä 3²3ä ó±3ä ³±p½3ä h3±ð¼2ä 0G0ÿã%ïEd3ä +	à´ ´`´ —àµ µ`µ µ„l´­,0s. `ÿâæô  !áª*È@!áUP ðg   2B
+¡hJ	d ’\B0xM  ` 20`æ æ æ á¿¶È@Aá2á©Pæ  22x‚ÎÂ2¡  ©˜B æ" ”§`8	i`Ã˜ {Mæ Ç¨æ  "áƒ—PNúQ
+`ÂO2æ Gá aæ áfä ú@Gán<á_óºPOQXæ æ 
+``‚OyO `
+ÉDæ§ æ¨ æ æ$ æ# æ& æ% æ! æ æ P°“P±±P²²³P³³Ð³æ æ æ æ ç "á 8æ ¨Ä
+BÄ á Aæ 8 0d‡`;	æ ˜!á ÄB`Äæ   `æ' áD¬ `æ* æ( æ+ æ0 æ3 æ2 æ1 8  `æ `r/ˆg‚Æ‚AR	2Há á0H^ˆ¡   KØ/2y`P¥XNT 2`ä 	`æ!    ä'  ûä0  ÷ á€ æ0  2`ä 	      ä ä 	`   ä    ä'    2 áƒ 2E‚Z‘ZÒDB0 2ùiJ
+Iá  	á Þ‘\•  `   Já p
+áÜ2‚ÎÀ‘  "Já 
+áØ‘O` Ž@Oðg 2‚á €‚Æþ³C²RE
+l²à	 I•9PùNRTÄ@–0   ÀB0MùaT    !á@ R  ` !á ÀBP"áÿTR   2QhJ
+Iá  	á$Ú‘^‘ @á   á€â 2Â&€hB	xg)`	‚Æ‚R 2Iá 	á0BDZ€¡ B0I0@dP Iá  	á<Ý‘^‘ @á   áâ @á   áˆâ   2g0
+0‚`ä Fo	±®ð®{gp½1½ñ°00B0ÿãÛíÆl' ð¾±¾Æl0'0B0ÿâëð  ã2O2	2aX™¢      ˜å xf@C(™    "á_ ˜å ‘{2lEáÿb2o2 h'á¿ÿá `zh²à h˜CxP0ICe‘ta"ŽÌ`!
+f0 šlaH™m    A[¨åÿÿf  Zra@™`  !á¿ÿË`€å HPIC
+g C$áw  Q  !á¿ÿÊ`€å HPIC
+Z C#áa B  !á¿ÿÌ`€å HPIC!
+M C!áv 3      €å  ,    (›I™Q2Iá  
+l	á‰ã áh    Q˜H˜3 Cùw˜å xf£ 0gIC0K@Éa
+	óT
+ü`"	Høcw£ !áŸÿ#á_ HPICƒÌ`!
+€øcñ/ e™/ e¦/ e³/@xøcç/ C Ïøcâ/ã è×  a(á\ ð°0Z@á  Â`H0 áãÿã(ÿ80Lá áà ` æ„  æ›  æ²  æÉ  æà  æ÷ ;)á\ ñZ`-á„ ` d/Ãl/N0eC0ÿãÿ€0õ‚Æ„POR2TZˆå„  êX™C’ªZC2”Zlhš@˜C	lûŠPOŠR2”ZŠZªZ›d/ÃlÓOá áàD0'á` Má `øQ&áÔüg2ád_2ó±  h™C:F2Já  €m
+á¥ãyahšQ˜
+C	lû‚i²Z
+ZU2
+l šP™CR0
+lú(á\0Z@0P2)D`F0€eˆZ2ŠZ›ÿã™þ€ 0``ÿã’þ (00ÿãŒþ `(›ƒlC08½l¾ó¡ý`)á\ ›Ž[w'£ -›î/¡b fAá 
+ã``0ÿãlþ ÜHá áàH0b`0p½ÿã`þc`p­ÎAáFF ‘áRIÇCáVE€ áWAÀC a
+s²»Åg+
+¸Cd Ì À³²  h#á@ 3²³Ø²˜²X²ñ¾¥`c` @áta ádaèA0d LÙ¢èP~1®ùoA0 1¾ã‚ÎÊ±¢  Ed©	Ü‚ÎÂ³±   ÌÄp½  0ÿãþ³¡Aá áàB`0ÿãþA`³¡p­rA¬q¢R‘Y0
+k	`ËT3±Y0R1¡
+c@át  áfm·Ø¢ ZzhQ
+W0 ÌÄ±½  0ÿãÝýMAá áà‚`0ÿãÓý`p­±­@•@¤B ‚Æ‚9øg6#áÀàPƒá@œ
+/ƒ`À¥+€¥(0Ë@€ #A0d LÚ²³èPX¢ Ý¢    ð¢£‚ÎÂ²±   ã£ ²¡
+‚ÎÂð¢   ãŠO(
+˜² 0ÿã‹ýó¡˜¢ÃPó±ý.#0O0ÿãý(2E)$æD Lá áàD2L22h²à ¸å„  ƒ®Í¼]]¿l!l€l`)á\ —Ž[w'£ ŠPOŠR2h”ZŠZªZ›y. ` æ„  æ›  æ²  æÉ  æà  æ÷ Ç.X¢ ·Aµ]²ñ¾/Ý¢¯      X¢ •¨.Já 
+áà™ øcP°`› ã è Oá áà8™	æm&lw'£ æm&lw'£ÿâÛý¹å HC(¼HCº`ˆÂ‚  á„ 2 2`‚Z—Z 2`0`¨(00dR™CCºlôH½æ OCx €·‚Æ'Œ¸¬'22`leDmD—Z'_ò¼o[4½ò¬‘®A
+Wa2 á D-‘0 ãÉ0D0
+d"å@Aá ‚ÎÄx   áàÿãÁür2­¸¬Q‘ÞH0ŒP2l‘\#hQ\Dño	EJá \
+áà	l²àä ™@OV0‘ä “ä AOYV‰B€BP‚ÆƒAP	M–¢ZïQ áÿ
+º°2­2‡Z’®B0‚	f¿å x yC€)2ÿãzüC¸`!á„ ˆÂ8 PW0N0P¡dúcz°ÿãkü2U}m\A0O2 á„ 2¹å 	d*D—ZšZ `› `¸°¹æ 7/0`¸æ `8›1/x ¹å €OCÿãFü¹å 2	d \@0O8R2 á„ 2øcx°—ZŠZÛ/IC¸`ˆÂ 2 á„ 2n2¥lxa hŠZIá  —Z	á¥ã(šH˜ClûP™C£hóZJ2C[	l(šH™CQ0	lú
+2DZ¢h²ZZ ` ›`B0ÿãü€x°i‚Æ'Œ2`_[i¢ÿãöû‚Î Âh¢  £ `¸° h/°å CVáhY0ŒÂ» 2Ká á0f2¬lAlKZ hzh²à š`˜Cl  à`ŒÂ¸2Já 
+áH `AlAZ2KZ‚Z
+D²à šiDIDOZÈ¢!á"VpOPAá7¾á;Æ€ÀƒÆ€QÀ†À˜ƒÆ€QjDÄ?€’Z*D/^‹È 8Á   “^xN“P°ˆ¢±//¹å OCO/Ká  há0¾/Åg ¦oMá áà(™ 
+h €ÿãyûøch°`(›fl'…   Já 
+áàäD    g¦oÿã0èfl'ÿâèg8¦ofl `' ÿãè fl ' K xg¦oÿãè80ÿãþç #Já  
+áä‘8 `fl'8 Já 
+áü‘Já 
+áø‘RïflJá '
+áô‘8 øcå/Já 
+áü‘d“ Há Åáü	2‘Há áø2‘Má  
+áä!“Há (“`áôBB0øgO N2
+l²à	 lHåøÿÄ €ÀB	 áÿ
+ “… *‘ÞHá áô‘ß/pg†o†`Bá  @á  ö°áøã` á¸ãÿãhÿ‚Î Îö°  Bá  @á  áèã	` áÄãÿãYÿ†l'0   g@á  ¦o¢`` áÐãÿãHÿ2B  	      ¡  ` hIá @á  	áa` áÜãJ“ÿã,ÿ2B"        Ð        ¡       P¡ Iá 	á fl¡  `J“' Iá h	á J“fl'   Já g
+áR‘¦oB€      ­b  fl ' K fl' ` Já 
+á ‘ xJá g
+áR‘¦o90B¹`
+      ’¬b 2A‚Æ€8R2fl'8‘\B0 fl'hB08 gG‚C€ŠC
+×Y ã	 C7'    i£à	 `‚ÆÀ‚ÆÆ‹R‹	‚ÆÀÀC   gÿãïÿ0' g@AÿãÓÿ21Â@R'   hits    fighteropponent sampleopponent  flukekeys   decimate_depth  INSERT INTO drum_presets(id,patch,folder) SELECT (SELECT COALESCE(MAX(id),-1)+1 FROM drum_presets),'{"dbox_data":[[-12800,4804,0,7872,5461,0,24576,0],[-11156,2848,0,9500,5461,0,24576,0],[-12966,12464,6561,0,16383,0,24576,0],[-6348,6232,17516,984,16383,0,24576,0],[-996,19024,13152,4592,2,0,24576,0],[12288,24000,28000,4100,4,0,24576,0],[8192,26000,9500,2500,27305,2048,24576,0],[4096,21000,16500,4100,27305,2048,24576,0],[7610,32767,10156,984,27305,2048,24576,0],[4608,23900,5000,1640,27305,0,24576,0],[10752,22500,23500,29000,27305,0,24576,0],[-1216,19144,23284,2296,4,0,24576,0],[0,27000,1000,15000,1,0,24576,0],[2560,13000,12000,11000,3,0,24576,0],[12800,17000,1500,6200,5,0,24576,0],[11776,31000,3500,9000,6,0,24576,0],[4096,14000,30000,12500,7,0,24576,0],[15360,24500,18000,15500,8,0,24576,0],[4452,12612,24048,1193,9,0,24576,0],[5120,12000,16000,984,10,0,24576,0],[-6656,15500,10500,13000,11,0,24576,0],[-2560,25000,19000,11000,12,0,24576,0],[8704,26000,23000,4300,13,0,24576,0],[3584,13500,14500,9500,14,0,24576,0]],"dyna_env":[0,8192,0,6912,0,0,0,0],"fx_active":false,"fx_params":[16448,11552,15360,7712,8000,8000,8000,8000],"fx_type":"spring","lfo_active":false,"lfo_params":[1024,6304,11120,15360,5808,5808,5584,5808],"lfo_type":"midi","name":"hits default","octave":0,"synth_version":1,"type":"hits"}','hits' WHERE NOT EXISTS (SELECT 1 FROM drum_presets WHERE folder='hits' AND patch LIKE '%"name":"hits default"%'); decimate_scope  HITS unavailable    SELECT id FROM drum_types WHERE type='hits' INSERT INTO drum_types(id,type,default_params) SELECT (SELECT COALESCE(MAX(id),-1)+1 FROM drum_types),'hits','[0,16000,0,4096,0,0,24576,0]' WHERE NOT EXISTS(SELECT 1 FROM drum_types WHERE type='hits');   SELECT id FROM drum_presets WHERE folder='hits' AND patch LIKE '%%"name":"robo"%%'  type    select pad  choke - -   play a pad  choke    st  ms  db  hz off hold    robotaccent roboteye    robotled    robotantenna    c   c#  d   d#  e   f   f#  g   g#  a   a#  b   pitch   resample    attack  length  drive   pad level   low cut high cut    low mid high    hd  clean   drum:hits   hits_state  sprite000   sprite001   sprite002   sprite003   sprite004   sprite005   sprite006   sprite007   sprite008   sprite009   sprite010   sprite011   sprite012   sprite013   sprite014   sprite015   sprite016   sprite017   sprite018   sprite019   sprite020   sprite021   sprite022   sprite023   sprite024   sprite025   sprite026   sprite027   sprite028   sprite029   sprite030   sprite031   sprite032   sprite033   sprite034   sprite035   sprite036   sprite037   sprite038   sprite039   sprite040   sprite041   sprite042   sprite043   sprite044   sprite045   sprite046   sprite047   sprite048   sprite049   sprite050   sprite051   sprite052   sprite053   sprite054   sprite055   sprite056   sprite057   sprite058   sprite059   sprite060   sprite061   sprite062   sprite063   sprite064   sprite065   sprite066   sprite067   sprite068   sprite069   sprite070   sprite071   sprite072   sprite073   sprite074   sprite075   sprite076   sprite077   sprite078   sprite079   sprite080   sprite081   sprite082   sprite083   sprite084   sprite085   sprite086   sprite087   sprite088   sprite089   sprite090   sprite091   sprite092   sprite093   sprite094   sprite095   sprite096   sprite097   sprite098   sprite099   sprite100   sprite101   sprite102   sprite103   sprite104   sprite105   sprite106   sprite107   sprite108   sprite109   sprite110   sprite111   sprite112   sprite113   sprite114   sprite115   sprite116   sprite117   sprite118   sprite119   sprite120   sprite121   sprite122   sprite123   sprite124   iron fist   red cobra   razor   gold monk   stone ox    reed    static  echo twin   clockwork   cloud step  spark   wild volt   phase   sonic   rebound tin kid ring king   INSERT INTO drum_presets(id,patch,folder) SELECT (SELECT COALESCE(MAX(id),-1)+1 FROM drum_presets),'{"dbox_data":[[-15360,9804,0,15744,5461,300,12896,0],[-13716,7848,0,19000,5461,300,11476,0],[-13990,14464,9561,520,16383,0,16072,0],[-7372,8232,20516,1279,16383,0,22251,0],[-4580,19024,13152,8265,2,0,19789,0],[12288,24000,28000,3690,4,0,25766,0],[8192,26000,9500,2000,27305,2048,27149,0],[4096,21000,16500,3280,27305,2048,27343,0],[7610,32767,10156,787,27305,2048,26732,0],[4608,23900,5000,1640,27305,0,24576,0],[10752,22500,23500,32767,27305,0,24576,0],[-1216,19144,25284,3214,4,0,19327,0],[-6144,27000,1000,22500,1,0,23075,0],[-3584,13000,12000,11000,3,0,16365,0],[12800,17000,1500,6200,5,0,24576,0],[11776,31000,3500,9000,6,0,24576,0],[4096,14000,30000,12500,7,0,24576,0],[15360,24500,18000,15500,8,0,24576,0],[1892,12612,24048,1193,9,0,24576,0],[5120,12000,16000,984,10,0,24576,0],[-6656,15500,10500,13000,11,0,24576,0],[-2560,25000,19000,11000,12,0,24576,0],[7168,26000,23000,4300,13,0,24576,0],[1024,13500,14500,12350,14,0,23584,0]],"dyna_env":[0,8192,0,6912,0,0,0,0],"fx_active":false,"fx_params":[16448,11552,15360,7712,8000,8000,8000,8000],"fx_type":"spring","lfo_active":false,"lfo_params":[1024,6304,11120,15360,5808,5808,5584,5808],"lfo_type":"midi","name":"808 deep","octave":0,"synth_version":1,"type":"hits"}','hits' WHERE NOT EXISTS (SELECT 1 FROM drum_presets WHERE folder='hits' AND patch LIKE '%"name":"808 deep"%'); INSERT INTO drum_presets(id,patch,folder) SELECT (SELECT COALESCE(MAX(id),-1)+1 FROM drum_presets),'{"dbox_data":[[-12288,804,9000,5510,5461,1848,31667,0],[-10644,0,9000,6650,5461,1848,27684,0],[-11430,16464,3561,0,16383,0,19473,0],[-4812,10232,14516,984,16383,0,24576,0],[540,19024,13152,3214,2,0,28727,0],[12288,24000,28000,2460,4,0,32702,18],[8192,26000,9500,1500,27305,2048,32767,22],[4096,21000,16500,2460,27305,2048,32767,22],[7610,32767,10156,590,27305,2048,31982,22],[4608,23900,5000,1312,27305,0,26857,0],[10752,25500,23500,20300,27305,0,22179,0],[-1216,19144,23284,2066,4,0,27434,14],[3584,27000,1000,7500,1,0,29257,0],[5120,13000,12000,11000,3,0,31052,0],[12800,17000,1500,6200,5,0,24576,0],[12800,31000,3500,9000,6,0,24576,0],[4096,14000,30000,12500,7,0,24576,0],[15360,24500,18000,15500,8,0,24576,0],[4452,12612,24048,1193,9,0,24576,0],[5120,12000,16000,984,10,0,24576,0],[-5120,15500,10500,13000,11,0,24576,0],[-2560,25000,19000,11000,12,0,24576,0],[8704,26000,23000,4300,13,0,24576,0],[3584,13500,14500,9500,14,0,24576,0]],"dyna_env":[0,8192,0,6912,0,0,0,0],"fx_active":false,"fx_params":[16448,11552,15360,7712,8000,8000,8000,8000],"fx_type":"spring","lfo_active":false,"lfo_params":[1024,6304,11120,15360,5808,5808,5584,5808],"lfo_type":"midi","name":"909 punch","octave":0,"synth_version":1,"type":"hits"}','hits' WHERE NOT EXISTS (SELECT 1 FROM drum_presets WHERE folder='hits' AND patch LIKE '%"name":"909 punch"%');    INSERT INTO drum_presets(id,patch,folder) SELECT (SELECT COALESCE(MAX(id),-1)+1 FROM drum_presets),'{"dbox_data":[[-14336,4804,0,7084,5461,1948,26598,0],[-12692,2848,0,8550,5461,1948,26812,0],[-12966,9464,2561,640,16383,300,13448,0],[-6348,3232,13516,1574,16383,300,20761,0],[1564,19024,13152,7347,2,0,20550,0],[12288,24000,28000,4510,4,0,26334,128],[8192,26000,9500,3000,27305,2048,24576,128],[4096,21000,16500,4920,27305,2048,26015,128],[7610,32767,10156,1180,27305,2048,24576,128],[4608,23900,5000,1968,27305,0,24576,128],[10752,22500,19500,32767,27305,0,31473,128],[-1216,19144,23284,2755,4,0,27073,192],[-1536,27000,0,19500,1,0,23617,0],[0,13000,12000,15399,3,0,18396,0],[11776,17000,0,6200,5,0,26211,0],[9728,31000,0,9000,6,0,24576,0],[4096,14000,30000,12500,7,0,24576,0],[15360,24500,12000,15500,8,0,24576,0],[4452,12612,24048,1193,9,0,24576,0],[5120,12000,16000,984,10,0,24576,0],[-6656,15500,10500,13000,11,0,24576,0],[-2560,25000,19000,11000,12,0,24576,0],[5632,26000,18000,4300,13,0,26276,0],[3584,13500,14500,9500,14,0,24576,0]],"dyna_env":[0,8192,0,6912,0,0,0,0],"fx_active":false,"fx_params":[16448,11552,15360,7712,8000,8000,8000,8000],"fx_type":"spring","lfo_active":false,"lfo_params":[1024,6304,11120,15360,5808,5808,5584,5808],"lfo_type":"midi","name":"acoustic","octave":0,"synth_version":1,"type":"hits"}','hits' WHERE NOT EXISTS (SELECT 1 FROM drum_presets WHERE folder='hits' AND patch LIKE '%"name":"acoustic"%');   INSERT INTO drum_presets(id,patch,folder) SELECT (SELECT COALESCE(MAX(id),-1)+1 FROM drum_presets),'{"dbox_data":[[-14336,4804,0,9446,5461,0,32767,16646],[-12692,2848,0,11400,5461,0,32333,16646],[-13990,12464,1561,520,16383,0,19646,16646],[-7372,6232,12516,1279,16383,0,24576,16646],[-2532,19024,13152,4592,2,0,25972,16646],[12288,24000,28000,4920,4,0,25912,16518],[8192,26000,9500,2500,27305,2048,27503,16518],[4096,21000,16500,4100,27305,2048,28878,16518],[7610,32767,10156,984,27305,2048,27836,16518],[4608,23900,5000,1640,27305,0,27086,16582],[10752,22500,23500,32767,27305,0,32155,16518],[-1216,19144,23284,2296,4,0,29244,16518],[0,27000,1000,15000,1,0,25774,16646],[2560,13000,12000,11000,3,0,28951,16646],[12800,17000,1500,6200,5,0,28525,16646],[11776,31000,3500,9000,6,0,27206,16646],[4096,14000,30000,12500,7,0,26062,16646],[15360,24500,18000,15500,8,0,28483,16646],[4452,12612,24048,1193,9,0,27066,16646],[5120,12000,16000,984,10,0,32767,16646],[-6656,15500,10500,13000,11,0,30893,16646],[-2560,25000,19000,11000,12,0,26968,16646],[8704,26000,23000,4300,13,0,26943,16646],[3584,13500,14500,9500,14,0,26705,16646]],"dyna_env":[0,8192,0,6912,0,0,0,0],"fx_active":false,"fx_params":[16448,11552,15360,7712,8000,8000,8000,8000],"fx_type":"spring","lfo_active":false,"lfo_params":[1024,6304,11120,15360,5808,5808,5584,5808],"lfo_type":"midi","name":"lo fi dust","octave":0,"synth_version":1,"type":"hits"}','hits' WHERE NOT EXISTS (SELECT 1 FROM drum_presets WHERE folder='hits' AND patch LIKE '%"name":"lo fi dust"%');    INSERT INTO drum_presets(id,patch,folder) SELECT (SELECT COALESCE(MAX(id),-1)+1 FROM drum_presets),'{"dbox_data":[[-11776,0,12000,7872,5461,1948,27322,8192],[-10132,0,12000,9500,5461,1948,20607,8192],[-12966,22464,16561,240,16383,1748,14623,8192],[-6348,16232,27516,787,16383,1748,24576,8192],[-2020,19024,21152,4592,2,0,23474,8192],[12288,24000,32767,5740,4,0,18695,8192],[8192,30000,9500,5500,27305,2648,13377,8192],[4096,25000,16500,9020,27305,2648,14246,8192],[7610,32767,10156,2164,27305,2648,18284,8192],[4608,23900,5000,4100,27305,600,17251,8192],[10752,18500,23500,32767,27305,1548,26568,8192],[-1216,27144,23284,2984,4,0,19074,8192],[-1536,27000,7000,15000,1,500,24576,8192],[2560,13000,12000,11000,3,0,24576,8192],[12800,17000,1500,6200,5,0,24576,8192],[11776,31000,3500,9000,6,0,24576,8192],[4096,14000,30000,12500,7,0,24576,8192],[15360,24500,18000,15500,8,0,24576,8192],[4452,12612,24048,1193,9,0,24576,8192],[5120,12000,16000,984,10,0,24576,8192],[-6656,23500,18500,13000,11,0,24576,8192],[-4608,32767,27000,11000,12,0,24576,8192],[8704,26000,31000,4300,13,0,22035,8192],[512,19500,22500,9500,14,0,14798,8192]],"dyna_env":[0,8192,0,6912,0,0,0,0],"fx_active":false,"fx_params":[16448,11552,15360,7712,8000,8000,8000,8000],"fx_type":"spring","lfo_active":false,"lfo_params":[1024,6304,11120,15360,5808,5808,5584,5808],"lfo_type":"midi","name":"industrial","octave":0,"synth_version":1,"type":"hits"}','hits' WHERE NOT EXISTS (SELECT 1 FROM drum_presets WHERE folder='hits' AND patch LIKE '%"name":"industrial"%');   INSERT INTO drum_presets(id,patch,folder) SELECT (SELECT COALESCE(MAX(id),-1)+1 FROM drum_presets),'{"dbox_data":[[-13312,5804,5000,8659,5461,0,21080,0],[-11668,3848,5000,10450,5461,0,20757,0],[-12966,18464,4561,180,16383,0,18095,0],[-6348,12232,15516,590,16383,0,28362,0],[-2020,19024,13152,3673,2,0,27064,0],[12288,24000,28000,2050,4,0,32767,24],[8192,26000,9500,1375,27305,2048,32767,26],[4096,21000,16500,2255,27305,2048,32767,26],[7610,32767,10156,541,27305,2048,32767,26],[4608,23900,5000,1312,27305,0,28904,20],[10752,22500,23500,26100,27305,0,26242,18],[-1216,19144,23284,2296,4,0,26911,16],[-2560,27000,1000,10500,1,0,26575,0],[0,13000,12000,8800,3,0,18396,0],[12800,17000,1500,6200,5,0,24576,0],[10240,31000,3500,9000,6,0,24576,0],[4096,14000,30000,12500,7,0,24576,0],[15360,24500,18000,15500,8,0,24576,0],[4452,12612,24048,1193,9,0,24576,0],[5120,12000,16000,984,10,0,24576,0],[-9216,15500,10500,9100,11,0,26818,0],[-2560,25000,19000,11000,12,0,24576,0],[8704,26000,23000,4300,13,0,24576,0],[2048,13500,14500,9500,14,0,24576,0]],"dyna_env":[0,8192,0,6912,0,0,0,0],"fx_active":false,"fx_params":[16448,11552,15360,7712,8000,8000,8000,8000],"fx_type":"spring","lfo_active":false,"lfo_params":[1024,6304,11120,15360,5808,5808,5584,5808],"lfo_type":"midi","name":"techno","octave":0,"synth_version":1,"type":"hits"}','hits' WHERE NOT EXISTS (SELECT 1 FROM drum_presets WHERE folder='hits' AND patch LIKE '%"name":"techno"%');    INSERT INTO drum_presets(id,patch,folder) SELECT (SELECT COALESCE(MAX(id),-1)+1 FROM drum_presets),'{"dbox_data":[[-17920,11804,0,17318,5461,0,16929,0],[-16276,9848,0,20900,5461,0,13937,0],[-10918,12464,10561,270,16383,0,14401,10],[-4300,6232,21516,885,16383,0,26781,10],[1052,19024,13152,3214,2,0,28730,0],[13824,24000,28000,1845,4,0,32767,20],[10752,26000,9500,1125,27305,2048,32767,24],[6656,21000,16500,1845,27305,2048,32767,24],[10170,32767,10156,442,27305,2048,32767,24],[4608,23900,5000,984,27305,0,31402,16],[11264,22500,23500,23200,27305,0,24576,0],[320,19144,23284,1607,4,0,29755,12],[-6144,27000,1000,30000,1,0,22340,0],[-1024,13000,12000,15399,3,0,18564,0],[12800,17000,1500,6200,5,0,24576,0],[11776,31000,3500,9000,6,0,24576,0],[4096,14000,30000,12500,7,0,24576,0],[15360,24500,18000,15500,8,0,24576,0],[-1692,12612,24048,2386,9,0,18505,0],[5120,12000,16000,984,10,0,24576,0],[-6656,15500,10500,13000,11,0,24576,0],[-2560,25000,19000,11000,12,0,24576,0],[8704,26000,23000,4300,13,0,24576,0],[-1024,13500,14500,11400,14,0,23356,0]],"dyna_env":[0,8192,0,6912,0,0,0,0],"fx_active":false,"fx_params":[16448,11552,15360,7712,8000,8000,8000,8000],"fx_type":"spring","lfo_active":false,"lfo_params":[1024,6304,11120,15360,5808,5808,5584,5808],"lfo_type":"midi","name":"trap","octave":0,"synth_version":1,"type":"hits"}','hits' WHERE NOT EXISTS (SELECT 1 FROM drum_presets WHERE folder='hits' AND patch LIKE '%"name":"trap"%');    INSERT INTO drum_presets(id,patch,folder) SELECT (SELECT COALESCE(MAX(id),-1)+1 FROM drum_presets),'{"dbox_data":[[-14336,4804,8000,6297,5461,500,14210,0],[-12692,2848,8000,7600,5461,500,14585,0],[-11942,18464,4561,270,16383,0,13949,0],[-5324,12232,15516,885,16383,0,24576,0],[-2020,22024,17152,4592,2,0,24576,0],[12288,24000,28000,3280,4,0,27178,0],[8704,26000,9500,2000,27305,2048,26371,0],[4608,21000,16500,3280,27305,2048,26320,0],[8122,32767,10156,787,27305,2048,27750,0],[4608,23900,5000,1640,27305,0,24576,0],[10752,22500,23500,29000,27305,0,24576,0],[-1728,23144,23284,2525,4,0,22381,0],[-1024,31000,1000,15000,1,0,24576,0],[2560,13000,12000,11000,3,0,24576,0],[11264,21000,1500,6200,5,0,25705,0],[11776,32767,3500,9000,6,0,24576,0],[5120,18000,30000,12500,7,0,24576,0],[15360,24500,18000,15500,8,0,24576,0],[5988,17612,24048,1193,9,0,24576,0],[5120,17000,16000,984,10,0,24576,0],[-7680,20500,10500,13000,11,0,24576,0],[-3584,29000,19000,11000,12,0,24576,0],[8704,26000,23000,4300,13,0,24576,0],[4608,16500,14500,9500,14,0,24576,0]],"dyna_env":[0,8192,0,6912,0,0,0,0],"fx_active":false,"fx_params":[16448,11552,15360,7712,8000,8000,8000,8000],"fx_type":"spring","lfo_active":false,"lfo_params":[1024,6304,11120,15360,5808,5808,5584,5808],"lfo_type":"midi","name":"electro","octave":0,"synth_version":1,"type":"hits"}','hits' WHERE NOT EXISTS (SELECT 1 FROM drum_presets WHERE folder='hits' AND patch LIKE '%"name":"electro"%'); INSERT INTO drum_presets(id,patch,folder) SELECT (SELECT COALESCE(MAX(id),-1)+1 FROM drum_presets),'{"dbox_data":[[-14848,804,0,5510,5461,0,32767,0],[-13204,0,0,6650,5461,0,32767,0],[-12966,6464,0,210,16383,0,21687,384],[-6348,232,9516,688,16383,0,29957,384],[-2020,19024,13152,2296,2,0,32767,384],[12288,24000,28000,1845,4,0,32767,28],[8192,26000,9500,1250,27305,2048,32767,28],[4096,21000,16500,2050,27305,2048,32767,28],[7610,32767,10156,492,27305,2048,32767,28],[4608,23900,5000,820,27305,0,32767,24],[10752,22500,23500,13050,27305,0,29975,22],[-1216,19144,15284,1148,4,0,32767,512],[3584,27000,1000,6000,1,0,31629,0],[6144,13000,12000,5500,3,0,32267,0],[16384,17000,1500,3100,5,0,29714,0],[14336,31000,3500,4500,6,0,31089,0],[4096,14000,30000,6250,7,0,29747,0],[17920,24500,18000,7750,8,0,20386,0],[8036,12612,24048,596,9,0,30548,0],[5120,12000,16000,492,10,0,30341,0],[-3072,15500,10500,6500,11,0,29542,0],[0,25000,19000,5500,12,0,30663,0],[12288,26000,23000,2150,13,0,32767,0],[7168,13500,14500,4750,14,0,31196,0]],"dyna_env":[0,8192,0,6912,0,0,0,0],"fx_active":false,"fx_params":[16448,11552,15360,7712,8000,8000,8000,8000],"fx_type":"spring","lfo_active":false,"lfo_params":[1024,6304,11120,15360,5808,5808,5584,5808],"lfo_type":"midi","name":"minimal","octave":0,"synth_version":1,"type":"hits"}','hits' WHERE NOT EXISTS (SELECT 1 FROM drum_presets WHERE folder='hits' AND patch LIKE '%"name":"minimal"%');    INSERT INTO drum_presets(id,patch,folder) SELECT (SELECT COALESCE(MAX(id),-1)+1 FROM drum_presets),'{"dbox_data":[[-14848,6304,0,10233,5461,0,21463,0],[-13204,4348,0,12350,5461,0,21084,0],[-12966,6464,0,800,16383,400,13155,256],[-6348,232,8516,1968,16383,400,19643,256],[-1508,19024,7152,9184,2,0,19772,0],[12288,24000,22000,5740,4,0,24576,192],[8192,26000,3500,3500,27305,2048,18350,192],[4096,21000,10500,5740,27305,2048,20217,192],[7610,32767,4156,1377,27305,2048,19722,192],[4608,23900,5000,2296,27305,0,22993,192],[10752,22500,23500,32767,27305,0,32767,212],[-1216,19144,17284,3444,4,0,23516,192],[-2560,27000,0,24000,1,0,23015,0],[-1024,13000,12000,16500,3,0,18564,0],[10752,17000,0,6200,5,0,29208,0],[9216,31000,0,9000,6,0,24576,0],[4096,14000,30000,12500,7,0,24576,0],[15360,24500,11000,15500,8,0,24576,0],[4452,12612,24048,1193,9,0,24576,0],[5120,12000,16000,984,10,0,24576,0],[-6656,15500,10500,13000,11,0,24576,0],[-2560,25000,19000,11000,12,0,24576,0],[4608,26000,17000,4300,13,0,26666,0],[3584,13500,14500,9500,14,0,24576,0]],"dyna_env":[0,8192,0,6912,0,0,0,0],"fx_active":false,"fx_params":[16448,11552,15360,7712,8000,8000,8000,8000],"fx_type":"spring","lfo_active":false,"lfo_params":[1024,6304,11120,15360,5808,5808,5584,5808],"lfo_type":"midi","name":"jazz soft","octave":0,"synth_version":1,"type":"hits"}','hits' WHERE NOT EXISTS (SELECT 1 FROM drum_presets WHERE folder='hits' AND patch LIKE '%"name":"jazz soft"%');   INSERT INTO drum_presets(id,patch,folder) SELECT (SELECT COALESCE(MAX(id),-1)+1 FROM drum_presets),'{"dbox_data":[[-14848,8804,2000,12595,5461,0,17289,0],[-13204,6848,2000,15200,5461,0,16102,0],[-12966,15464,8561,880,16383,0,10361,0],[-6348,9232,19516,2164,16383,0,17827,0],[-3556,19024,13152,9184,2,0,19157,0],[12288,24000,28000,4920,4,0,22714,0],[8192,26000,9500,3250,27305,2048,21772,0],[4096,21000,16500,5330,27305,2048,21846,0],[7610,32767,10156,1279,27305,2048,22130,0],[4608,23900,5000,2460,27305,0,20645,0],[9728,22500,23500,32767,27305,0,22739,0],[-1728,19144,23284,4132,4,0,20003,0],[0,27000,1000,24000,1,0,22887,0],[2560,13000,12000,16500,3,0,24576,0],[12800,17000,1500,9920,5,0,21196,0],[11776,31000,3500,14400,6,0,22161,0],[4096,14000,30000,18750,7,0,22926,0],[15360,24500,18000,23250,8,0,23140,0],[4452,12612,24048,1908,9,0,20810,0],[5120,12000,16000,1574,10,0,20659,0],[-6656,15500,10500,20800,11,0,22742,0],[-2560,25000,19000,16500,12,0,22646,0],[8704,26000,23000,6880,13,0,20490,0],[3584,13500,14500,14250,14,0,22447,0]],"dyna_env":[0,8192,0,6912,0,0,0,0],"fx_active":false,"fx_params":[16448,11552,15360,7712,8000,8000,8000,8000],"fx_type":"spring","lfo_active":false,"lfo_params":[1024,6304,11120,15360,5808,5808,5584,5808],"lfo_type":"midi","name":"big room","octave":0,"synth_version":1,"type":"hits"}','hits' WHERE NOT EXISTS (SELECT 1 FROM drum_presets WHERE folder='hits' AND patch LIKE '%"name":"big room"%');  INSERT INTO drum_presets(id,patch,folder) SELECT (SELECT COALESCE(MAX(id),-1)+1 FROM drum_presets),'{"dbox_data":[[-10240,4804,0,3936,5461,0,23529,16384],[-8596,2848,0,4750,5461,0,28022,16384],[-12966,18464,6561,105,16383,0,19765,16384],[-6348,12232,17516,344,16383,0,32767,16384],[2076,19024,13152,1836,2,0,32767,16384],[12288,24000,28000,1230,4,0,32767,16384],[10240,26000,9500,750,27305,2048,32270,16384],[6144,21000,16500,1230,27305,2048,32767,16384],[9658,32767,10156,295,27305,2048,32767,16384],[4608,23900,5000,492,27305,0,32767,16384],[10752,22500,23500,7250,27305,0,32585,16384],[-1216,19144,23284,803,4,0,32767,16384],[6144,27000,1000,4500,1,0,32767,16384],[6144,13000,12000,3300,3,0,32179,16384],[8192,17000,1500,3720,5,0,32767,16384],[16384,31000,3500,2700,6,0,32767,16384],[1536,14000,30000,3750,7,0,32767,16384],[18944,24500,18000,4650,8,0,24576,16384],[-1692,12612,24048,357,9,0,31978,16384],[7680,12000,16000,295,10,0,32767,16384],[-1024,15500,10500,3900,11,0,32767,16384],[-6144,25000,19000,3300,12,0,32767,16384],[13312,26000,23000,1290,13,0,32767,16384],[-1024,13500,14500,2850,14,0,32767,16384]],"dyna_env":[0,8192,0,6912,0,0,0,0],"fx_active":false,"fx_params":[16448,11552,15360,7712,8000,8000,8000,8000],"fx_type":"spring","lfo_active":false,"lfo_params":[1024,6304,11120,15360,5808,5808,5584,5808],"lfo_type":"midi","name":"glitch","octave":0,"synth_version":1,"type":"hits"}','hits' WHERE NOT EXISTS (SELECT 1 FROM drum_presets WHERE folder='hits' AND patch LIKE '%"name":"glitch"%');    INSERT INTO drum_presets(id,patch,folder) SELECT (SELECT COALESCE(MAX(id),-1)+1 FROM drum_presets),'{"dbox_data":[[-9728,7804,0,3148,5461,0,17022,16384],[-8084,5848,0,3800,5461,0,20301,16384],[-9894,15464,6561,0,16383,0,17845,16384],[-3276,9232,17516,393,16383,0,30975,16384],[5148,22024,13152,1836,2,200,32767,16384],[18432,27000,28000,1640,4,200,32767,16384],[14336,29000,9500,1000,27305,2248,31334,16384],[10240,24000,16500,1640,27305,2248,28250,16384],[13754,32767,10156,393,27305,2248,32660,16384],[10752,26900,5000,656,27305,200,29923,16384],[16896,25500,23500,11600,27305,200,23148,16384],[4928,22144,23284,918,4,200,22595,16384],[6144,30000,1000,6000,1,200,31551,16384],[8704,16000,12000,4400,3,200,27862,16384],[18944,20000,1500,2480,5,200,25235,16384],[17920,32767,3500,3600,6,200,32767,16384],[10240,17000,30000,5000,7,200,32767,16384],[21504,27500,18000,6200,8,200,21903,16384],[10596,15612,24048,477,9,200,32767,16384],[11264,15000,16000,393,10,200,32767,16384],[-512,18500,10500,5200,11,200,32622,16384],[3584,28000,19000,4400,12,200,32767,16384],[14848,29000,23000,1720,13,200,32767,16384],[9728,16500,14500,3800,14,200,32767,16384]],"dyna_env":[0,8192,0,6912,0,0,0,0],"fx_active":false,"fx_params":[16448,11552,15360,7712,8000,8000,8000,8000],"fx_type":"spring","lfo_active":false,"lfo_params":[1024,6304,11120,15360,5808,5808,5584,5808],"lfo_type":"midi","name":"arcade","octave":0,"synth_version":1,"type":"hits"}','hits' WHERE NOT EXISTS (SELECT 1 FROM drum_presets WHERE folder='hits' AND patch LIKE '%"name":"arcade"%');   INSERT INTO drum_presets(id,patch,folder) SELECT (SELECT COALESCE(MAX(id),-1)+1 FROM drum_presets),'{"dbox_data":[[-9216,7304,3000,4329,5461,0,18664,8192],[-7572,5348,3000,5225,5461,0,22183,8192],[-9382,12464,9561,0,16383,0,19276,8204],[-2764,6232,20516,541,16383,0,28380,8204],[2588,19024,16152,2525,2,0,32767,8204],[15872,24000,31000,2255,4,0,29547,8204],[11776,26000,12500,1375,27305,2048,32767,8204],[7680,21000,19500,2255,27305,2048,32767,8204],[11194,32767,13156,541,27305,2048,32767,8204],[8192,23900,8000,902,27305,0,32767,8204],[14336,22500,26500,15950,27305,0,24576,8204],[2368,19144,26284,1262,4,0,25913,8204],[3584,27000,4000,8250,1,0,29445,8204],[6144,13000,15000,6050,3,0,31011,8204],[16384,17000,4500,3410,5,0,29411,8204],[15360,31000,6500,4950,6,0,26425,8204],[7680,14000,32767,6875,7,0,30762,8204],[18944,24500,21000,8525,8,0,20465,8204],[8036,12612,27048,656,9,0,32064,8204],[8704,12000,19000,541,10,0,30656,8204],[-3072,15500,13500,7150,11,0,32767,8204],[1024,25000,22000,6050,12,0,32174,8204],[12288,26000,26000,2365,13,0,31370,8204],[7168,13500,17500,5225,14,0,30131,8204]],"dyna_env":[0,8192,0,6912,0,0,0,0],"fx_active":false,"fx_params":[16448,11552,15360,7712,8000,8000,8000,8000],"fx_type":"spring","lfo_active":false,"lfo_params":[1024,6304,11120,15360,5808,5808,5584,5808],"lfo_type":"midi","name":"pocket","octave":0,"synth_version":1,"type":"hits"}','hits' WHERE NOT EXISTS (SELECT 1 FROM drum_presets WHERE folder='hits' AND patch LIKE '%"name":"pocket"%'); INSERT INTO drum_presets(id,patch,folder) SELECT (SELECT COALESCE(MAX(id),-1)+1 FROM drum_presets),'{"dbox_data":[[-10752,5764,0,5116,5461,300,19657,16384],[-9108,3417,0,6175,5461,1748,29581,16384],[-10918,14956,6561,0,16383,300,18859,16384],[-4300,7478,17516,639,16383,1748,28676,16384],[3612,22828,13152,2984,2,300,29445,16384],[16896,28800,28000,2665,4,0,28380,16384],[12800,31200,9500,1625,27305,2348,27480,16384],[8704,25200,16500,2665,27305,3796,22543,16384],[12218,32767,10156,639,27305,2348,30305,16384],[9216,28680,5000,1066,27305,1748,22804,16384],[15360,27000,23500,18850,27305,300,19432,16384],[3392,22972,23284,1492,4,0,24576,16384],[8192,32400,1000,9750,1,300,27009,16384],[3584,15600,12000,7150,3,1748,32767,16384],[20992,20400,1500,4030,5,300,20394,16384],[19968,32767,3500,5850,6,0,28908,16384],[12288,16800,30000,8125,7,300,28087,16384],[23552,29400,18000,10075,8,1748,18968,16384],[12644,15134,24048,775,9,300,32767,16384],[13312,14400,16000,639,10,0,28511,16384],[1536,18600,10500,8450,11,300,27511,16384],[5632,30000,19000,7150,12,0,27830,16384],[16896,31200,23000,2795,13,300,30480,16384],[11776,16200,14500,6175,14,0,19254,16384]],"dyna_env":[0,8192,0,6912,0,0,0,0],"fx_active":false,"fx_params":[16448,11552,15360,7712,8000,8000,8000,8000],"fx_type":"spring","lfo_active":false,"lfo_params":[1024,6304,11120,15360,5808,5808,5584,5808],"lfo_type":"midi","name":"coin op","octave":0,"synth_version":1,"type":"hits"}','hits' WHERE NOT EXISTS (SELECT 1 FROM drum_presets WHERE folder='hits' AND patch LIKE '%"name":"coin op"%');    INSERT INTO drum_presets(id,patch,folder) SELECT (SELECT COALESCE(MAX(id),-1)+1 FROM drum_presets),'{"dbox_data":[[-10240,4804,2000,5510,5461,0,23660,24576],[-8596,2848,2000,6650,5461,0,28120,24576],[-10406,12464,11841,0,16383,0,17620,24576],[-3788,6232,28274,688,16383,0,28347,24576],[1564,19024,21728,3214,2,0,28841,24586],[14848,24000,32767,2870,4,0,25883,24586],[10752,26000,16250,1750,27305,2048,31262,24586],[6656,21000,26750,2870,27305,2048,26273,24586],[10170,32767,17234,688,27305,2048,32767,24586],[7168,23900,9500,1148,27305,0,32767,24586],[13312,22500,32767,20300,27305,0,20184,24586],[1344,19144,32767,1607,4,0,16350,24586],[2560,27000,3500,10500,1,0,27322,24586],[5120,13000,20000,7699,3,0,24576,24586],[15360,17000,4250,4340,5,0,28120,24586],[14336,31000,7250,6300,6,0,26273,24586],[6656,14000,32767,8750,7,0,27958,24586],[17920,24500,29000,10850,8,0,19861,24586],[7012,12612,32767,835,9,0,29343,24586],[7680,12000,26000,688,10,0,27926,24586],[-4096,15500,17750,9100,11,0,29377,24586],[0,25000,30500,7699,12,0,29513,24586],[11264,26000,32767,3010,13,0,24576,24586],[6144,13500,23750,6650,14,0,25091,24586]],"dyna_env":[0,8192,0,6912,0,0,0,0],"fx_active":false,"fx_params":[16448,11552,15360,7712,8000,8000,8000,8000],"fx_type":"spring","lfo_active":false,"lfo_params":[1024,6304,11120,15360,5808,5808,5584,5808],"lfo_type":"midi","name":"tin toy","octave":0,"synth_version":1,"type":"hits"}','hits' WHERE NOT EXISTS (SELECT 1 FROM drum_presets WHERE folder='hits' AND patch LIKE '%"name":"tin toy"%');    INSERT INTO drum_presets(id,patch,folder) SELECT (SELECT COALESCE(MAX(id),-1)+1 FROM drum_presets),'{"dbox_data":[[-14336,4804,3000,13395,5461,150,22132,0],[-12692,2848,3000,16000,5461,150,21753,0],[-14502,12464,11529,800,16383,150,15188,0],[-7884,6232,25770,2374,16383,150,17459,0],[28,19024,20097,8147,2,400,18815,0],[13312,24000,32767,7360,4,400,17042,0],[9216,26000,15350,4800,27305,2448,19298,0],[5120,21000,24450,7360,27305,2448,18643,0],[8634,32767,16202,2374,27305,2448,20654,0],[5632,23900,9500,3424,27305,400,22804,0],[11776,22500,32767,32767,27305,400,18600,0],[-192,19144,32767,4473,4,400,11054,0],[1024,27000,4300,24800,1,400,22388,0],[3584,13000,18600,18400,3,400,19976,0],[13824,17000,4950,10720,5,400,20654,0],[12800,31000,7550,15200,6,400,22857,0],[5120,14000,32767,20800,7,400,23148,0],[16384,24500,26400,25600,8,400,22883,0],[5476,12612,32767,2708,9,400,19187,0],[6144,12000,23800,2374,10,400,19011,0],[-5632,15500,16650,21600,11,400,23068,0],[-1536,25000,27700,18400,12,400,23148,0],[9728,26000,32767,7680,13,400,18010,0],[4608,13500,21850,16000,14,400,20631,0]],"dyna_env":[0,8192,0,6912,0,0,0,0],"fx_active":false,"fx_params":[16448,11552,15360,7712,8000,8000,8000,8000],"fx_type":"spring","lfo_active":false,"lfo_params":[1024,6304,11120,15360,5808,5808,5584,5808],"lfo_type":"midi","name":"plasma","octave":0,"synth_version":1,"type":"hits"}','hits' WHERE NOT EXISTS (SELECT 1 FROM drum_presets WHERE folder='hits' AND patch LIKE '%"name":"plasma"%'); INSERT INTO drum_presets(id,patch,folder) SELECT (SELECT COALESCE(MAX(id),-1)+1 FROM drum_presets),'{"dbox_data":[[-14336,4804,9000,6691,5461,1948,25675,8195],[-12692,2848,9000,8075,5461,1948,22883,8195],[-14502,12464,12280,0,16383,1948,24576,8202],[-7884,6232,17758,836,16383,1948,27071,8202],[-4580,19024,15576,3903,2,1798,29175,8202],[8704,24000,23000,3485,4,0,32767,8202],[4608,26000,13750,2125,27305,3846,27543,8202],[512,21000,17250,3485,27305,3846,26854,8202],[4026,32767,14078,836,27305,3846,32547,8202],[1024,23900,11500,1394,27305,1798,32767,8202],[7168,22500,20750,24650,27305,1798,23851,8202],[-4800,19144,20642,1951,4,0,32767,8202],[-3584,27000,9500,12750,1,1798,26731,8202],[-1024,13000,15000,9350,3,1798,20138,8202],[9216,17000,9750,5270,5,0,32767,8202],[8192,31000,10750,7650,6,0,22055,8202],[512,14000,24000,10625,7,0,27071,8202],[11776,24500,18000,13175,8,1798,26792,8202],[868,12612,21024,1014,9,0,28676,8202],[1536,12000,17000,836,10,0,26700,8202],[-10240,15500,14250,11050,11,0,32767,8202],[-6144,25000,18500,9350,12,0,28941,8202],[5120,26000,20500,3655,13,0,28120,8202],[0,13500,16250,8075,14,0,26486,8202]],"dyna_env":[0,8192,0,6912,0,0,0,0],"fx_active":false,"fx_params":[16448,11552,15360,7712,8000,8000,8000,8000],"fx_type":"spring","lfo_active":false,"lfo_params":[1024,6304,11120,15360,5808,5808,5584,5808],"lfo_type":"midi","name":"robo","octave":0,"synth_version":1,"type":"hits"}','hits' WHERE NOT EXISTS (SELECT 1 FROM drum_presets WHERE folder='hits' AND patch LIKE '%"name":"robo"%');  color   timbre  ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ
+	ÿÿÿÿÿÿ ÿÿÿÿÿ  €>        `           H  H              ô`   a  a  a  (a  ,a  0a  4a  8a  <a  @a  Da  Ha  La  Pa  Ta  Xa  `a  la  ta  |a  „a  a  ˜a  ¤a  ¨a  ¬a  ´a  ¸a  ÿâp Y¼ò  ò¢ ÿœ× prÿ ÿªˆ  2 \Y                  <                      Ä  <          ˜Ñ                   Ñ  Àa       ` \Y  Ìa  p  @  Ø	     ü  (
+         t	  p  H                                È  L  p	  $  ×              ×      H  b     ×              ×      Æ  b     ×              ×      D  b     ×              ×      Â&  b                                      Øa      äa      ða     üa      b      b      b      ,b     8b     Db     Pb     \b     hb     tb     €b     Œb     ˜b     ¤b     °b     ¼b     Èb     Ôb      àb     ìb     øb     c     c     c     (c     4c     @c     Lc     Xc     dc    pc     |c     ˆc    ”c      c    ¬c    ¸c    Äc    Ðc    Üc    èc    ôc     d    d    d    $d     0d    <d     Hd    Td    `d    ld    xd    „d    d    œd    ¨d    ´d     Àd     Ìd    Ød     äd     ðd    üd     e    e     e    ,e    8e    De    Pe    \e    he    te    €e    Œe    ˜e    ¤e     °e     ¼e    Èe    Ôe    àe    ìe    øe    f    f    f    (f    4f    @f    Lf    Xf    df    pf    |f    ˆf    ”f     f  	  ¬f  	  ¸f  
+  Äf  
+  Ðf    Üf    èf    ôf     g    g    g    $g    0g    <g    Hg    Tg    `g    lg    xg    „g    g    œg    ¨g    ´g  Ýèå FE× Àg  L@Ï dÊò Ìg  ›ƒ, ñîá Ôg  @®ã v×ù àg  ¢ib áÀ¿ ìg  pšL èÐ ôg  vFY ùŒÒ üg  ‰– Üõp h  ‚wh «ØÙ h  ßÔ¶ ôÈŽ  h  )Q¦ B§ÿ (h  ™<1 Rêó 4h  ‚-– Þˆõ <h  Àk4 ÿÜ– Dh  O3‚ ªtâ Lh  SšZ Hªõ Th  0kÃ ‘ãü  Y  `h  üm  œs  <y  4  ,…  ÈŠ  d   –  Œ›  ,¡  È¦  °¬  ¸²  ˆ¸  ˜¾  ˆÄ  LÊ       E    ÿÍÍ     7	   Ïðÿ      "    ÿŽi      ]    ÿŽi    V ]    •í     ¤ ]    ÿÍÍ    ò ]    ?Bÿ     k    ÿŽi    V k    •í     ¤ k    ÿÍÍ    ò k    ?Bÿ     9    •í      ò € 	   ?Bÿ    ò € 	   f    7	   ?Bÿ     ô 	   ÿÿÿ     <Ð  „a  a  ˜a  Xa  DÐ  <Ð  ta    hB%?<9L6¡31¯.e,7*$(,&L$„"Ò 6®9Ö…DñÝ×Þñ9m«óCþhØ
+P
+Î	S	Þn @åŽ<í£\Ùœb+öÅ•h=î     # & ) , / 3 7 ; @ E J P V ] d l t } ‡ ’  ª · Å Õ å ÷ 6Nh„£Äç6b’Åý9y¿
+[²uãYØaõ”@	ù	Á
+˜€ÀB  
+?  .9  ~7  ~7  ä<  ¤;  ª5  Œ4  ^3  ª5  2  Œ4  2  2  PE  ^3   â  ¨â  °â  ¸â  ¸â  Äâ  €â  €â  €â  €â  Ìâ  Ñ^  1  ñG  ´W  r|   }	¦Wûô
+F¦1íÞ~=QÆ¦# (á,[2€8e?  Ü  ¸  p  à.        ìgg1f*e
+dÒb‚a`¢^]q[¿YûW*VJT`RkPmNhL^JOH?F-DB@>ú;÷9ü76482]0.É,+`)¾'&&›$#¨!@ è˜TïË¶ª©²Äà1k¨ð>™ö  Œ • £ ± ¿ Í Û í  )AXs¯ÐôBp£ÕK‹ÓmÇ!ˆófâkü•:	ë	¨
+tL82:Y‰Í%•¼tF4> c"¨$'ˆ)$,Þ.Ôâ  Üâ  èâ  ôâ   ÎÄ  ÀU   `  lÔ   %U   `  ZÍ°0¡  ÿ?   `  4çXlDØÿ?   `  üPJ`3ð    `   0À]`m    `    e%Ä	©j  `   Rt@©j  `  ºÿ¬'Ø©j  `   \]ˆh©j   `   *äWÌ[Hq©j   `  @ûÈJôZø    `    xiè˜:    `   
+È2à.ø*    `   2hBÜ8    `   .y¬(#    `   °60uÔ0    `   <´_PFŒ<    `  dD1ð]©	    `   à.€>Ø
+    `   æŒ<)È2    `   ö¨a8Jø*    `   "eØYÌ    `   ¼4¤8%    `  ˆâ   ã  ã  ã  ã   ã  (ã  0ã  <ã  Hã  Pã  \ã  dã  lã  pã  |ã  €ã    ˜½â+c™Ð>†Ï)„Þ7´œ)Çe	Ñ	Ž
+lYD`x®ñ`ÚmÜÒÛõH"¨$9'é)¶,¦/´2å529Ÿ<,@ÇCpG-KóN¼R~V=Zç]xaêd7hVk       ! $ ' * - 1 5 : ? D I P V ] e n w  Œ — ¤ ² À Ñ â õ 	 8RnŒ®Òø#P‚¸ò1u¿fÅ+™“ ¸^	Ó	¥
+‰€  ’$µFÕd	ñ
+|”~ï]Æ+‹ç ="Ž#Ù$&_'™(Í)ú*!,A-Y.k/u0x1s2g3R4656ä6¯7q8*9Ú9: ;µ;A<Ä<>=®=>q>Ä>?N?„?°?Ó?ë?ú?ÿ?ú?ë?Ó?°?„?N??Ä>q>>®=>=Ä<A<µ; ;:Ú9*9q8¯7ä6665R4g3s2x1u0k/Y.A-!,ú*Í)™(_'&Ù$Ž#="ç ‹+Æ]ï~”|ñ
+d	ÕFµ$’  nþÜüKûºù+øœöõ„óúñsðîîlííëqêøè‚çæ£ä:ãÕáuàßÃÝrÜ'ÛáÙ¡Øg×3ÖÕßÓ¿Ò§Ñ•Ð‹ÏˆÎÍ™Ì®ËÊÊïÉÉQÈÇÖÆ&ÆÅàÄKÄ¿Ã<ÃÂÂRÂìÁÁ<ÁòÀ²À|ÀPÀ-ÀÀÀÀÀÀ-ÀPÀ|À²ÀòÀ<ÁÁìÁRÂÂÂ<Ã¿ÃKÄàÄÅ&ÆÖÆÇQÈÉïÉÊÊ®Ë™ÌÍˆÎ‹Ï•Ð§Ñ¿ÒßÓÕ3Ög×¡ØáÙ'ÛrÜÃÝßuàÕá:ã£äæ‚çøèqêíëlíîîsðúñ„óõœö+øºùKûÜünþ^& Qß E£ ßr ÑN ×7 ¹. I4 fI þn ¦ —ï »L £¾ ‰F ½å ¢ ®o  r]" ‘h$ Ì’& üÝ( L+ .ß- w™0 F}3 6 zË9 C;= ]ß@ ãºD "ÑH ˜%M ÷»Q +˜V [¾[ î2a ‹úf %m õ–s ‡vz º¾ Æu‰ E¢‘ 0Kš îw£ W0­ ·|· ÛeÂ õÍ I4Ú é-ç íô s}ë‰D#`–4ÝïF­`Znùn·Ë„.ê›“h´Ó[ÎÚéæú×%‰FÀ,i¹ß[Á´ÜòÝn—	[Ô7%Ñh¦·œ4´ÓÍõ4®K%YÒs¿µ‚i·å»Ü.·¨oJ¢ÑKo9ih§™ëg\—J$	ÿ²¤	æ~7
+kÓ
+nËw¸]&nQß”D£–ÞrÒÐN2×7Ï¸.•H4ýeIËýnÕ
+¦Ý–ïp»LÛ¢¾)‰F,½å¤¡e®o q]")‘h$ûË’&—ûÝ(«L+¹-ß-ßv™0¶E}3Q6YzË9HC;=É\ß@:ãºDS"ÑHattack  kick    sample missing  sweep   snap    spread  overtone    pick    reson   dec off dec 12 bit  dec 8 bit   dec 4 bit   snare   cymbal  bell    drum    pluck   noise   twin noise  clock noise cloud   particle    wild fm qpsk    fm  feedback fm toy ring    hits    /yaffs2/mod/hits    /yaffs2/mod/hits/   hits.mod    hits.kick   flux.lfo    fluke.drum        \V  ŒV        lV  Ð&  ÿÿÿÿÿÿÿÿþÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ
+    ÿÿèé      ÿÿèé      ÿÿÀ×  $    ÿÿÀ×  .    ÿÿèè  2    ÿÿèè  ¦    ÿÿÒ  ª    ÿÿÒ  ö    ÿÿ˜Ò  ú    ÿÿ˜Ò     ÿÿ(ê     ÿÿ(ê  R   ÿÿèè  V   ÿÿèè  |   ÿÿlô  €   ÿÿlô  Š   ÿÿhô  Ž   ÿÿhô  ª   ÿÿ& ®   ÿÿ& ¸   ÿÿ˜ô  ¼   ÿÿ˜ô  Ð   ÿÿhô  Ô   ÿÿhô  â   ÿÿ& æ   ÿÿ&    ÿÿ˜ô  "   ÿÿ˜ô  ~   ÿÿLÐ  ‚   ÿÿLÐ  Î   ÿÿDõ  Ô   ÿÿDõ     ÿÿô    ÿÿô D   ÿÿ% H   ÿÿ% V   ÿÿ& Z   ÿÿ& r   ÿÿDõ  v   ÿÿ)õ  z   ÿÿDõ  ~   ÿÿ)õ  ¶   ÿÿ5õ  º   ÿÿ5õ  ’         ö   ÿÿ& ú   ÿÿ&          .   ÿÿ& 2   ÿÿ& Š   ÿÿä  Ž   ÿÿä  Æ   ÿÿ¤Ö  Ê   ÿÿ¤Ö  Ð   ÿÿôæ  Ô   ÿÿ å  Ø   ÿÿÀÒ  à   ÿÿôæ  ä   ÿÿ å  è   ÿÿÀÒ  h   ÿÿ& l   ÿÿ& ¦   ÿÿ\Y  ¬   ÿÿ\Y  ´        ¼   ÿÿlô  Â   ÿÿlô  Ò   ÿÿ˜ô  Ü   ÿÿ˜ô  æ   ÿÿpô  î   ÿÿpô     ÿÿ$  
+   ÿÿ$     ÿÿ˜ô     ÿÿp	     ÿÿp	     ÿÿ˜ô  0   ÿÿ å  8   ÿÿ å  <   ÿÿ¼Ò  @   ÿÿôæ  P   ÿÿ¼Ò  T   ÿÿôæ  ¢   ÿÿdY  ¦   ÿÿdY  ²   ÿÿüä  ¶   ÿÿüä  º   ÿÿtY  À   ÿÿtY  È   ÿÿøä  Ì   ÿÿøä  Ò   ÿÿèä  Ö   ÿÿèä  Ú   ÿÿ´Ð  è   ÿÿ´Ð  
+   ÿÿä     ÿÿä  4   ÿÿ„Y  <   ÿÿ„Y  H   ÿÿää  L   ÿÿää  R   ÿÿä  X   ÿÿä  ^   ÿÿ ä  b   ÿÿ ä  j   ÿÿ„ä  n   ÿÿä  r   ÿÿä  v   ÿÿ„ä  z   ÿÿ$ä  ˆ   ÿÿ$ä  @	   ÿÿä  F	   ÿÿä  ^	   ÿÿüä  b	   ÿÿüä  „	   ÿÿ˜ô  ˆ	   ÿÿlô  Œ	   ÿÿlô  	   ÿÿ˜ô  ª	   ÿÿ˜ô  ®	   ÿÿ˜ô  ¶	   ÿÿhô  º	   ÿÿhô  ä	   ÿÿ% è	   ÿÿ% ü	   ÿÿ&  
+   ÿÿ& 
+   ÿÿô 
+   ÿÿô ,
+   ÿÿô 4
+   ÿÿô Z
+   ÿÿ% ^
+   ÿÿ% l
+   ÿÿ& p
+   ÿÿ& ‚
+   ÿÿDõ  †
+   ÿÿDõ          \   ÿÿ(õ  b   ÿÿ(õ  |   ÿÿÜ €   ÿÿÜ Š   ÿÿØ Ž   ÿÿØ     ÿÿY  ¤   ÿÿ\Y  ¨   ÿÿ\Y  ¬   ÿÿY  °        ä   ÿÿ0 ê   ÿÿ0 f   ÿÿ% n   ÿÿ% t   ÿÿDõ  z   ÿÿDõ  ¦   ÿÿ& ª   ÿÿ& ¶   ÿÿô ¾   ÿÿô    ÿÿ‚Ð     ÿÿ‚Ð  X   ÿÿ¼Û  \   ÿÿ¼Û  ¤   ÿÿô ®   ÿÿô æ   ÿÿ% ê   ÿÿ%    ÿÿ& 
+   ÿÿ& T   ÿÿDõ  ^   ÿÿDõ  n   ÿÿ)õ  r   ÿÿ)õ  x   ÿÿ5õ  ‚   ÿÿ5õ  ì   ÿÿDõ  ð   ÿÿDõ  †   ÿÿä  Š   ÿÿä  ’   ÿÿõ  ˜   ÿÿõ  ,   ÿÿ”Ð  0   ÿÿ”Ð  b   ÿÿ¤Ð  f   ÿÿ¤Ð  ø   ÿÿY  ü   ÿÿ\Y      ÿÿY     ÿÿ\Y             ÿÿØ    ÿÿØ    ÿÿ4_     ÿÿ\Y  "   ÿÿ4_  &   ÿÿ\Y  *        0   ÿÿÜ 6   ÿÿÜ D   ÿÿ$ H   ÿÿ$ j   ÿÿ& n   ÿÿ& Ž   ÿÿDõ  ’   ÿÿDõ  ´   ÿÿ Ñ  ¸   ÿÿ Ñ  ¼        Ä   ÿÿ$ Ê   ÿÿ$ Ð   ÿÿY  Ô   ÿÿ\Y  Ø   ÿÿY  Ü   ÿÿ\Y  à        æ   ÿÿØ ì   ÿÿØ ò   ÿÿ4_  ö   ÿÿ\Y  ú   ÿÿ4_  þ   ÿÿ\Y             ÿÿÜ    ÿÿÜ    ÿÿÐK     ÿÿÐK          >   ÿÿX_  L   ÿÿX_  r   ÿÿP`  |   ÿÿP`  ¨   ÿÿt×  ¬   ÿÿ Y  ¸        ¼   ÿÿt×  À   ÿÿ Y  Ì        >   ÿÿ& J   ÿÿ¤`  N   ÿÿ& Z   ÿÿ¤`  ô   ÿÿY  ø   ÿÿ\Y  ü   ÿÿY      ÿÿ\Y          
+   ÿÿØ    ÿÿØ    ÿÿ4_     ÿÿ\Y     ÿÿ4_  "   ÿÿ\Y  &        ,   ÿÿÜ 2   ÿÿÜ B   ÿÿDõ  F   ÿÿDõ  „   ÿÿD_  ˆ   ÿÿD_          È   ÿÿ„_  Ü   ÿÿ„_  ô        ø           ÿÿ„_     ÿÿ„_      ÿÿÜ ¤   ÿÿÜ ²   ÿÿØ ¶   ÿÿØ Ä   ÿÿä  Ì   ÿÿä  ä   ÿÿä  ì   ÿÿä  ú   ÿÿüä  þ   ÿÿüä     ÿÿøä     ÿÿøä  .   ÿÿ(Ñ  2   ÿÿèä  6   ÿÿ(Ñ  :   ÿÿèä  h   ÿÿä  l   ÿÿä  |   ÿÿää  €   ÿÿää  â   ÿÿÄÐ  æ   ÿÿÄÐ  ´   ÿÿÑ`  º   ÿÿÑ`  ú   ÿÿ¬Û     ÿÿ¬Û     ÿÿÄ`     ÿÿÄ`  ,   ÿÿ¬`  0   ÿÿ¬`  B   ÿÿ¸`  F   ÿÿ¸`  f   ÿÿôÐ  j   ÿÿôÐ  p   ÿÿÀØ  v   ÿÿÀØ      ÿÿÐØ  $   ÿÿÐØ  n   ÿÿì`  r   ÿÿì`  œ   ÿÿ ä      ÿÿ ä  ª   ÿÿä  ´   ÿÿä  ¼   ÿÿ„ä  À   ÿÿ$ä  È   ÿÿ„ä  Ì   ÿÿ$ä  D   ÿÿÀ`  H   ÿÿÀ`  ì   ÿÿÙ`  ð   ÿÿÙ`  (   ÿÿé`  ,   ÿÿé`  ö   ÿÿá`  ú   ÿÿá`  €    ÿÿÄÐ  „    ÿÿÄÐ  r"        ø"   ÿÿàØ  ü"   ÿÿ`Ù  #   ÿÿàØ  #   ÿÿ`Ù  ‚#   ÿÿå`  †#   ÿÿå`  ä#   ÿÿÑ  è#   ÿÿÑ  $   ÿÿé`  $   ÿÿé`  z%   ÿÿÀ`  €%   ÿÿÀ`  &   ÿÿÝ`  &   ÿÿÝ`  –&   ÿÿ$ š&   ÿÿ$ ª&   ÿÿ& ®&   ÿÿ& Ü&   ÿÿhô  à&   ÿÿhô  î&   ÿÿ& ò&   ÿÿ& ('   ÿÿ˜ô  .'   ÿÿ˜ô  J'   ÿÿ€à  N'   ÿÿ€à  $)   ÿÿ0 ()   ÿÿ0 Š)   ÿÿ€à  Ž)   ÿÿ€à  J*   ÿÿ˜Ú  R*   ÿÿ˜Ú  `*   ÿÿdÚ  d*   ÿÿdÚ  
++   ÿÿ,Û  +   ÿÿ,Û  +   ÿÿ¬Ú  +   ÿÿ¬Ú  ¦.   ÿÿ€à  ª.   ÿÿ€à  Œ0   ÿÿ€Ý  0   ÿÿ€Ý  ð0   ÿÿÜ ô0   ÿÿÜ Z1   ÿÿàÙ  ^1   ÿÿàÙ  ¢1   ÿÿÜ ¦1   ÿÿÜ V2   ÿÿ€Þ  Z2   ÿÿ€Þ  ®3   ÿÿ€Þ  ²3   ÿÿ€Þ  Ü4   ÿÿ€Þ  î4   ÿÿ€Þ  Ì7   ÿÿ€Þ  ò7   ÿÿ€Þ  R9   ÿÿPÚ  b9   ÿÿPÚ  jE   ÿÿ€Þ  nE   ÿÿ€Þ  ¨H   ÿÿ€Þ  ºH   ÿÿ€Þ  K   ÿÿ0 K   ÿÿ0 ¾K   ÿÿ Þ  ÂK   ÿÿ Þ  ÒK   ÿÿÜ ØK   ÿÿÜ êK   ÿÿØ îK   ÿÿØ rL   ÿÿ$Ú  vL   ÿÿ$Ú  €L   ÿÿ€â  „L   ÿÿ€â  ¦L   ÿÿ0 ªL   ÿÿ0 ÂL   ÿÿ<Ý  ÆL   ÿÿ<Ý  ÐL   ÿÿâ  ÔL   ÿÿâ  ÚL   ÿÿˆâ  ÞL   ÿÿˆâ  6N   ÿÿ‰ã  <N   ÿÿ‰ã  ÎN   ÿÿã  ÖN   ÿÿã  ÚN   	     àN   ÿÿà äN   ÿÿà zO   ÿÿà ~O   ÿÿà ˆO   ÿÿd –O   ÿÿd ªO   ÿÿ¥ã  °O   ÿÿ¥ã  øO   
+     P        P        RP        ZP   ÿÿà ^P   ÿÿà jP        
+Q        Q   ÿÿà Q   ÿÿà  Q        pQ        xQ   ÿÿà |Q   ÿÿà „Q        R        (R        6R   ÿÿà :R   ÿÿà ÂR   ÿÿà ÆR   ÿÿà àR   ÿÿà äR   ÿÿà ˜S   ÿÿà ¤S   ÿÿà ¨S        ÎS   ÿÿà ÔS   ÿÿà 6T        žT        ÞT   ÿÿ¥ã  äT   ÿÿ¥ã  (U   
+     >U        jU   ÿÿ0 nU   ÿÿ0 ˜U   ÿÿH œU   ÿÿH 
+V   ÿÿ0 V   ÿÿ0  V   ÿÿà $V   ÿÿà 8V        NV   ÿÿà RV   ÿÿà ¢V   ÿÿä  ¦V   ÿÿä  ºV   ÿÿü ¾V   ÿÿü ÄV   ÿÿø ÈV   ÿÿø ÖV   ÿÿô ÜV   ÿÿô êV   ÿÿü îV   ÿÿü úV   ÿÿü  W   ÿÿü W   ÿÿø W   ÿÿø W   ÿÿä  W   ÿÿä  "W   ÿÿô *W   ÿÿô fW   ÿÿô jW   ÿÿô zW   ÿÿøã  ~W   ÿÿ¸ã  „W   ÿÿøã  ŠW   ÿÿ¸ã  ŽW        šW   ÿÿèã  žW   ÿÿÄã  ¢W   ÿÿèã  ¨W   ÿÿÄã  ¬W        ÀW   ÿÿÐã  ÊW   ÿÿÐã  ÎW        ðW   ÿÿ ôW   ÿÿÜã  øW   ÿÿ  X   ÿÿÜã  X        :X   ÿÿ  >X   ÿÿ  RX   ÿÿ  XX   ÿÿ  fX   ÿÿ lX   ÿÿ šX   ÿÿ  žX   ÿÿ  ¨X   ÿÿ ®X   ÿÿ ´Ð   ÿÿô`  ¸Ð   ÿÿ a  ¼Ð   ÿÿa  ÀÐ   ÿÿa  ÄÐ   ÿÿ(a  ÈÐ   ÿÿ,a  ÌÐ   ÿÿ0a  ÐÐ   ÿÿ4a  ÔÐ   ÿÿ8a  ØÐ   ÿÿ<a  ÜÐ   ÿÿ@a  àÐ   ÿÿDa  äÐ   ÿÿHa  èÐ   ÿÿLa  ìÐ   ÿÿPa  ðÐ   ÿÿTa  ôÐ   ÿÿXa  øÐ   ÿÿ`a  üÐ   ÿÿla   Ñ   ÿÿta  Ñ   ÿÿ|a  Ñ   ÿÿ„a  Ñ   ÿÿa  Ñ   ÿÿ˜a  Ñ   ÿÿ¤a  Ñ   ÿÿ¨a  Ñ   ÿÿ¬a   Ñ   ÿÿ´a  $Ñ   ÿÿ¸a  DÑ   ÿÿ\Y  XÑ   ÿÿ<  pÑ   ÿÿÄ  tÑ   ÿÿ<  €Ñ   ÿÿ˜Ñ  ”Ñ   ÿÿ Ñ  ˜Ñ   ÿÿÀa  ¤Ñ   ÿÿ\Y  ¨Ñ   ÿÿÌa  ¬Ñ   ÿÿp  °Ñ   ÿÿ@  ´Ñ   ÿÿØ	  ¸Ñ   ÿÿ   ¼Ñ   ÿÿü  ÀÑ   ÿÿ(
+  ÄÑ   ÿÿ    ÈÑ   ÿÿ   ÌÑ   ÿÿt	  ÐÑ   ÿÿp  ÔÑ   ÿÿH  ØÑ   ÿÿ  øÑ   ÿÿÈ  üÑ   ÿÿL   Ò   ÿÿp	  Ò   ÿÿ$  ¼Ò   ÿÿØa  ÄÒ   ÿÿäa  ÌÒ   ÿÿða  ÔÒ   ÿÿüa  ÜÒ   ÿÿb  äÒ   ÿÿb  ìÒ   ÿÿ b  ôÒ   ÿÿ,b  üÒ   ÿÿ8b  Ó   ÿÿDb  Ó   ÿÿPb  Ó   ÿÿ\b  Ó   ÿÿhb  $Ó   ÿÿtb  ,Ó   ÿÿ€b  4Ó   ÿÿŒb  <Ó   ÿÿ˜b  DÓ   ÿÿ¤b  LÓ   ÿÿ°b  TÓ   ÿÿ¼b  \Ó   ÿÿÈb  dÓ   ÿÿÔb  lÓ   ÿÿàb  tÓ   ÿÿìb  |Ó   ÿÿøb  „Ó   ÿÿc  ŒÓ   ÿÿc  ”Ó   ÿÿc  œÓ   ÿÿ(c  ¤Ó   ÿÿ4c  ¬Ó   ÿÿ@c  ´Ó   ÿÿLc  ¼Ó   ÿÿXc  ÄÓ   ÿÿdc  ÌÓ   ÿÿpc  ÔÓ   ÿÿ|c  ÜÓ   ÿÿˆc  äÓ   ÿÿ”c  ìÓ   ÿÿ c  ôÓ   ÿÿ¬c  üÓ   ÿÿ¸c  Ô   ÿÿÄc  Ô   ÿÿÐc  Ô   ÿÿÜc  Ô   ÿÿèc  $Ô   ÿÿôc  ,Ô   ÿÿ d  4Ô   ÿÿd  <Ô   ÿÿd  DÔ   ÿÿ$d  LÔ   ÿÿ0d  TÔ   ÿÿ<d  \Ô   ÿÿHd  dÔ   ÿÿTd  lÔ   ÿÿ`d  tÔ   ÿÿld  |Ô   ÿÿxd  „Ô   ÿÿ„d  ŒÔ   ÿÿd  ”Ô   ÿÿœd  œÔ   ÿÿ¨d  ¤Ô   ÿÿ´d  ¬Ô   ÿÿÀd  ´Ô   ÿÿÌd  ¼Ô   ÿÿØd  ÄÔ   ÿÿäd  ÌÔ   ÿÿðd  ÔÔ   ÿÿüd  ÜÔ   ÿÿe  äÔ   ÿÿe  ìÔ   ÿÿ e  ôÔ   ÿÿ,e  üÔ   ÿÿ8e  Õ   ÿÿDe  Õ   ÿÿPe  Õ   ÿÿ\e  Õ   ÿÿhe  $Õ   ÿÿte  ,Õ   ÿÿ€e  4Õ   ÿÿŒe  <Õ   ÿÿ˜e  DÕ   ÿÿ¤e  LÕ   ÿÿ°e  TÕ   ÿÿ¼e  \Õ   ÿÿÈe  dÕ   ÿÿÔe  lÕ   ÿÿàe  tÕ   ÿÿìe  |Õ   ÿÿøe  „Õ   ÿÿf  ŒÕ   ÿÿf  ”Õ   ÿÿf  œÕ   ÿÿ(f  ¤Õ   ÿÿ4f  ¬Õ   ÿÿ@f  ´Õ   ÿÿLf  ¼Õ   ÿÿXf  ÄÕ   ÿÿdf  ÌÕ   ÿÿpf  ÔÕ   ÿÿ|f  ÜÕ   ÿÿˆf  äÕ   ÿÿ”f  ìÕ   ÿÿ f  ôÕ   ÿÿ¬f  üÕ   ÿÿ¸f  Ö   ÿÿÄf  Ö   ÿÿÐf  Ö   ÿÿÜf  Ö   ÿÿèf  $Ö   ÿÿôf  ,Ö   ÿÿ g  4Ö   ÿÿg  <Ö   ÿÿg  DÖ   ÿÿ$g  LÖ   ÿÿ0g  TÖ   ÿÿ<g  \Ö   ÿÿHg  dÖ   ÿÿTg  lÖ   ÿÿ`g  tÖ   ÿÿlg  |Ö   ÿÿxg  „Ö   ÿÿ„g  ŒÖ   ÿÿg  ”Ö   ÿÿœg  œÖ   ÿÿ¨g  ¤Ö   ÿÿ´g  °Ö   ÿÿÀg  ¼Ö   ÿÿÌg  ÈÖ   ÿÿÔg  ÔÖ   ÿÿàg  àÖ   ÿÿìg  ìÖ   ÿÿôg  øÖ   ÿÿüg  ×   ÿÿh  ×   ÿÿh  ×   ÿÿ h  (×   ÿÿ(h  4×   ÿÿ4h  @×   ÿÿ<h  L×   ÿÿDh  X×   ÿÿLh  d×   ÿÿTh  p×   ÿÿ Y  t×   ÿÿ`h  x×   ÿÿüm  |×   ÿÿœs  €×   ÿÿ<y  „×   ÿÿ4  ˆ×   ÿÿ,…  Œ×   ÿÿÈŠ  ×   ÿÿd  ”×   ÿÿ –  ˜×   ÿÿŒ›  œ×   ÿÿ,¡   ×   ÿÿÈ¦  ¤×   ÿÿ°¬  ¨×   ÿÿ¸²  ¬×   ÿÿˆ¸  °×   ÿÿ˜¾  ´×   ÿÿˆÄ  ¸×   ÿÿLÊ  ÀØ   ÿÿ<Ð  ÄØ   ÿÿ„a  ÈØ   ÿÿa  ÌØ   ÿÿ˜a  ÐØ   ÿÿXa  ÔØ   ÿÿDÐ  ØØ   ÿÿ<Ð  ÜØ   ÿÿta  àÙ   ÿÿÀB  äÙ   ÿÿ
+?  èÙ   ÿÿ.9  ìÙ   ÿÿ~7  ðÙ   ÿÿ~7  ôÙ   ÿÿä<  øÙ   ÿÿ¤;  üÙ   ÿÿª5   Ú   ÿÿŒ4  Ú   ÿÿ^3  Ú   ÿÿª5  Ú   ÿÿ2  Ú   ÿÿŒ4  Ú   ÿÿ2  Ú   ÿÿ2  Ú   ÿÿPE   Ú   ÿÿ^3  $Ú   ÿÿ â  (Ú   ÿÿ¨â  ,Ú   ÿÿ°â  0Ú   ÿÿ¸â  4Ú   ÿÿ¸â  8Ú   ÿÿÄâ  <Ú   ÿÿ€â  @Ú   ÿÿ€â  DÚ   ÿÿ€â  HÚ   ÿÿ€â  LÚ   ÿÿÌâ  ¬Û   ÿÿÔâ  °Û   ÿÿÜâ  ´Û   ÿÿèâ  ¸Û   ÿÿôâ  <Ý   ÿÿˆâ  @Ý   ÿÿ ã  DÝ   ÿÿã  HÝ   ÿÿã  LÝ   ÿÿã  PÝ   ÿÿ ã  TÝ   ÿÿ(ã  XÝ   ÿÿ0ã  \Ý   ÿÿ<ã  `Ý   ÿÿHã  dÝ   ÿÿPã  hÝ   ÿÿ\ã  lÝ   ÿÿdã  pÝ   ÿÿlã  tÝ   ÿÿpã  xÝ   ÿÿ|ã  |Ý   ÿÿ€ã  ðã   ÿÿ\V  ôã   ÿÿŒV   ä   ÿÿlV  ä   ÿÿÐ&        0   E   V   i   ‚   •   ¦   ±   À   Ï   Þ   î   ý        _op1_drum_synth_stock_type _op1_drum_synth_svg _op1_drum_select_key _op1_setting_set _op1_setting_value _op1_drum_synth_register _op1_drum_bus_hook _op1_db_last_err _op1_toast _op1_file_list _op1_file_open _op1_file_seek _op1_file_close _op1_file_read _op1_alloc _op1_link_publish _op1_link_get   drum:hits    , Volker Junginger; kennel port by Hundekraft   1.5.0    Â                      decimate_scope GLOBAL DECIMATE decimate_scope   ÿ                        decimate_depth DECIMATE decimate_depth   ÿ PER PAD OFF     12 BIT    8 BIT    4 BIT       t decimate_depth PER PAD lets each pad keep its own decimate depth. The others set one depth for the whole drum bus.      

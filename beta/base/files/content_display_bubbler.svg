@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="320" height="160" viewBox="0 0 320 160">
+<!-- Bubbler: Volker Junginger (ESC_CODE), Delay Trio 1.1.0 (Source/Bubbler/plugin/native_svg.h, his original artwork, GPL-3.0-or-later with the OP-1 firmware permission); ids and paths unchanged -->
+<rect x="0" y="0" width="320" height="160" fill="#000000"/>
+<path id="boy0" d="M151 62 C148 61 151 56 155 53 C161 46 173 42 183 44 C191 44 197 46 201 50 C200 46 201 43 203 46 C205 47 206 50 206 52 C209 50 214 52 214 54 C215 56 211 57 209 57 C214 63 215 70 212 77 C211 81 209 83 207 84 C208 77 203 75 200 77 C199 73 200 69 200 66 C198 70 196 69 194 61 C188 65 181 64 182 61 C178 65 172 65 173 61 C169 64 162 66 161 62 C158 63 154 64 151 62 Z" fill="none" stroke="#FF3A5D" stroke-width="1.25"/>
+<path id="boy1" d="M152 63 C152 69 150 74 148 77" fill="none" stroke="#FF3A5D" stroke-width="1.25"/>
+<path id="boy2" d="M149 83 C154 91 166 94 178 93 C188 94 198 91 201 87 C205 91 211 87 211 83 C212 78 207 75 202 78" fill="none" stroke="#FF3A5D" stroke-width="1.25"/>
+<path id="boy3" d="M156 68 C157 66 160 66 161 67" fill="none" stroke="#FF3A5D" stroke-width="1.25"/>
+<path id="boy4" d="M180 68 C183 67 186 69 187 71" fill="none" stroke="#FF3A5D" stroke-width="1.25"/>
+<path id="boy5" d="M158 72 C160 71 161 74 160 76 C158 79 156 77 157 74 C157 73 157 72 158 72 Z" fill="#FF3A5D"/>
+<path id="boy6" d="M184 74 C186 74 187 77 185 79 C183 81 182 79 182 77 C182 76 183 74 184 74 Z" fill="#FF3A5D"/>
+<path id="boy7" d="M168 77 C165 75 162 78 165 80" fill="none" stroke="#FF3A5D" stroke-width="1.25"/>
+<path id="boy8" d="M163 81 C160 80 160 83 162 84 C159 85 161 88 163 86" fill="none" stroke="#FF3A5D" stroke-width="1.25"/>
+<path id="boy9" d="M203 82 C205 79 208 80 208 82" fill="none" stroke="#FF3A5D" stroke-width="1.25"/>
+<path id="boy10" d="M169 94 C161 95 155 99 153 103 L159 109 L161 106 L161 118 C169 122 187 122 194 117 L192 107 L196 108 C194 101 187 96 181 94" fill="none" stroke="#FF3A5D" stroke-width="1.25"/>
+<path id="boy11" d="M169 94 C169 101 180 100 181 94" fill="none" stroke="#FF3A5D" stroke-width="1.25"/>
+<path id="boy12" d="M154 103 L148 96 C145 97 143 96 141 95 C143 103 148 111 157 109" fill="none" stroke="#FF3A5D" stroke-width="1.25"/>
+<path id="boy13" d="M141 95 C137 93 137 87 139 85 C141 84 144 85 144 87 C144 89 141 89 140 88" fill="none" stroke="#FF3A5D" stroke-width="1.25"/>
+<path id="boy14" d="M140 90 C144 91 145 88 147 89 C148 91 148 95 148 96" fill="none" stroke="#FF3A5D" stroke-width="1.25"/>
+<path id="boy15" d="M140 92 L143 93" fill="none" stroke="#FF3A5D" stroke-width="1.25"/>
+<path id="boy16" d="M172 105 C172 104 181 104 181 106 C181 108 172 108 172 106 Z" fill="none" stroke="#FF3A5D" stroke-width="1.25"/>
+<path id="boy17" d="M172 107 L170 111 L170 120 C173 121 179 121 181 120 L181 110 L180 108" fill="none" stroke="#FF3A5D" stroke-width="1.25"/>
+<path id="boy18" d="M190 107 L187 113 C183 111 179 110 177 111 C174 110 172 112 175 113 C172 114 173 116 176 116 C173 117 175 119 178 119 C188 122 196 118 195 112 L194 109" fill="none" stroke="#FF3A5D" stroke-width="1.25"/>
+<path id="boy19" d="M162 119 L160 126 C164 127.625 168 128.375 172 127.625 L175 123.625 L179 127.625 C183 128.375 188 126.8125 191 125.1875 L190 119" fill="none" stroke="#FF3A5D" stroke-width="1.25"/>
+<path id="boy20" d="M171 122 L175 123.625" fill="none" stroke="#FF3A5D" stroke-width="1.25"/>
+<path id="boy21" d="M163 126.8125 L163 129.1875 L170 129.1875 L171 127.625" fill="none" stroke="#FF3A5D" stroke-width="1.25"/>
+<path id="boy22" d="M180 127.625 L182 129.1875 L189 128.375 L188 126.8125" fill="none" stroke="#FF3A5D" stroke-width="1.25"/>
+<path id="boy23" d="M163 128.375 C159 127.625 154 130 155 131.625 C159 133.1875 168 133.1875 172 131.625 L171 129.1875 C169 130 166 130 164 129.1875" fill="none" stroke="#FF3A5D" stroke-width="1.25"/>
+<path id="boy24" d="M155 130.8125 C160 132.375 167 131.625 172 130.8125" fill="none" stroke="#FF3A5D" stroke-width="1.25"/>
+<path id="boy25" d="M182 129.1875 C180 130 179 131.625 181 132.375 C185 134 193 133.1875 196 131.625 C196 130 192 127.625 189 128.375" fill="none" stroke="#FF3A5D" stroke-width="1.25"/>
+<path id="boy26" d="M180 131.625 C185 133.1875 192 132.375 196 130.8125" fill="none" stroke="#FF3A5D" stroke-width="1.25"/>
+</svg>

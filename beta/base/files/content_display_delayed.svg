@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="320" height="160" viewBox="0 0 320 160">
+<!-- Delayed: Volker Junginger (ESC_CODE), Delay Trio 1.1.0 (Source/Delayed/plugin/native_svg.h, his original artwork, GPL-3.0-or-later with the OP-1 firmware permission); ids and paths unchanged -->
+<rect x="0" y="0" width="320" height="160" fill="#000000"/>
+<g id="figures">
+<path id="figure0" d="M160 74 C156 66 162 57 170 55 C181 50 194 56 199 66 C203 77 199 86 191 90 C182 94 167 89 163 84 C157 84 155 78 160 77 C162 76 164 78 164 80" fill="none" stroke="#FF3A5D" stroke-width="1.375"/>
+<path id="figure1" d="M160 74 C166 69 173 67 176 61 C177 66 174 70 172 72 C180 72 185 67 188 62 C190 68 194 71 200 73" fill="none" stroke="#FF3A5D" stroke-width="1.375"/>
+<path id="figure2" d="M171 55 C161 49 154 54 150 60 C145 65 137 63 132 67 C137 72 145 72 151 67 C147 74 140 75 137 74 C146 81 154 75 158 68 C161 62 165 58 171 55" fill="none" stroke="#FF3A5D" stroke-width="1.375"/>
+<path id="figure3" d="M173 75 C176 75 178 74 179 72" fill="none" stroke="#FF3A5D" stroke-width="1.375"/>
+<path id="figure4" d="M187 72 C189 74 191 75 193 75" fill="none" stroke="#FF3A5D" stroke-width="1.375"/>
+<path id="figure5" d="M176 78 C174 78 174 81 176 81 C178 81 178 78 176 78 Z" fill="#FF3A5D"/>
+<path id="figure6" d="M190 78 C188 78 188 81 190 81 C192 81 192 78 190 78 Z" fill="#FF3A5D"/>
+<path id="figure7" d="M180 86 C182 83 185 83 187 86" fill="none" stroke="#FF3A5D" stroke-width="1.375"/>
+<path id="figure8" d="M171 90 C169 94 167 97 164 101 L157 96 L153 99 L149 97 L150 94 L157 89 C162 87 167 88 171 90" fill="none" stroke="#FF3A5D" stroke-width="1.375"/>
+<path id="figure9" d="M171 90 C173 95 177 95 179 92 L186 98 L179 108 L165 105 L169 97" fill="none" stroke="#FF3A5D" stroke-width="1.375"/>
+<path id="figure10" d="M184 94 L189 98 L193 94 C191 91 194 89 196 91 C199 91 200 95 197 97 L189 103 L182 99" fill="none" stroke="#FF3A5D" stroke-width="1.375"/>
+<path id="figure11" d="M165 105 C170 106 175 107 179 108 L183 113 L176 118 L167 114 L161 116 L156 112 Z" fill="none" stroke="#FF3A5D" stroke-width="1.375"/>
+<path id="figure12" d="M159 114 L152 120 L142 120 L139 117 L136 118 L132 128 C130 132 134 135 137 132 L142 127 L156 126 L168 117" fill="none" stroke="#FF3A5D" stroke-width="1.375"/>
+<path id="figure13" d="M141 120 L140 125 L143 127" fill="none" stroke="#FF3A5D" stroke-width="1.375"/>
+<path id="figure14" d="M178 116 L184 122 L188 129 L194 127 C198 126 201 130 197 132 L187 136 L182 133 L178 125 L171 121" fill="none" stroke="#FF3A5D" stroke-width="1.375"/>
+<path id="figure15" d="M182 128 L187 126" fill="none" stroke="#FF3A5D" stroke-width="1.375"/>
+</g>
+</svg>

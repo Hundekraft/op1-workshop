@@ -1,0 +1,6202 @@
+{
+  "schema": 1,
+  "release": {
+    "id": "a0f6a94ba3f66737",
+    "product": {
+      "name": "hundekraft",
+      "version": "3.4 beta 21",
+      "label": "hundekraft 3.4 beta 21",
+      "slug": "hundekraft-3.4-beta-21"
+    },
+    "op1r_commit": "6b77bf3fe2a0a006dc79750b34c03c9ba8d8fe01",
+    "experimental": true,
+    "compiler": "bfin-elf-gcc (GCC) 13.3.0"
+  },
+  "catalog": {
+    "schema": 1,
+    "base": "kennel30-plugins",
+    "synths": [
+      {
+        "id": "wavetable",
+        "marker": 21252,
+        "name": "Wavetable",
+        "description": "Morphing waves. Analog ladder filter.",
+        "color": "blue",
+        "type": "wavetable + analog filter",
+        "controls": [
+          {
+            "name": "Wave",
+            "description": "Morph through eight wave shapes"
+          },
+          {
+            "name": "Detune",
+            "description": "Spread the two oscillators"
+          },
+          {
+            "name": "Cutoff",
+            "description": "Open the low-pass filter"
+          },
+          {
+            "name": "Resonance",
+            "description": "Add resonance and drive"
+          }
+        ],
+        "screen_bytes": 143048,
+        "file": "wavetable.knl",
+        "needs": []
+      },
+      {
+        "id": "taffy",
+        "marker": 21253,
+        "name": "Taffy",
+        "description": "Elastic, CZ-style phase distortion.",
+        "color": "green",
+        "type": "phase distortion synthesizer",
+        "controls": [
+          {
+            "name": "Wave",
+            "description": "Morph the CZ-style wave shape"
+          },
+          {
+            "name": "Distortion",
+            "description": "Bend the phase for brighter harmonics"
+          },
+          {
+            "name": "Envelope",
+            "description": "Add a bright attack to each note"
+          },
+          {
+            "name": "Resonance",
+            "description": "Blend in a resonant wave"
+          }
+        ],
+        "screen_bytes": 24336,
+        "file": "taffy.knl",
+        "needs": []
+      },
+      {
+        "id": "pew",
+        "marker": 21254,
+        "name": "Pew",
+        "description": "Drawbar organ. Rotary speaker.",
+        "color": "orange",
+        "type": "drawbar organ + rotary speaker",
+        "controls": [
+          {
+            "name": "Low bars",
+            "description": "Sub, fundamental and fifth"
+          },
+          {
+            "name": "Mid bars",
+            "description": "Octave and upper harmonics"
+          },
+          {
+            "name": "High bars",
+            "description": "High harmonics and key click"
+          },
+          {
+            "name": "Rotor",
+            "description": "Slow chorale to fast rotation"
+          }
+        ],
+        "screen_bytes": 130248,
+        "file": "pew.knl",
+        "needs": []
+      },
+      {
+        "id": "elg",
+        "marker": 21255,
+        "name": "Elg",
+        "description": "Slow-moving drones with a low growl.",
+        "color": "red",
+        "type": "three-oscillator drone synthesizer",
+        "controls": [
+          {
+            "name": "Interval",
+            "description": "Choose the third oscillator\u2019s interval"
+          },
+          {
+            "name": "Detune",
+            "description": "Set the beating between voices"
+          },
+          {
+            "name": "Timbre",
+            "description": "Shape the filter and growl"
+          },
+          {
+            "name": "Movement",
+            "description": "Sweep and swell with slow modulation"
+          }
+        ],
+        "screen_bytes": 77944,
+        "file": "elg.knl",
+        "needs": []
+      }
+    ],
+    "effects": [
+      {
+        "id": "washer",
+        "marker": 21252,
+        "name": "Washer",
+        "description": "Chorus, ensemble and flanger.",
+        "color": "blue",
+        "type": "chorus / ensemble / flanger",
+        "controls": [
+          {
+            "name": "Spin",
+            "description": "Set the modulation speed"
+          },
+          {
+            "name": "Depth",
+            "description": "Widen the delay sweep"
+          },
+          {
+            "name": "Foam",
+            "description": "Move from chorus into flanging"
+          },
+          {
+            "name": "Mix",
+            "description": "Blend the wet signal with the dry"
+          }
+        ],
+        "screen_bytes": 21152,
+        "file": "washer.knl",
+        "needs": []
+      },
+      {
+        "id": "snowglobe",
+        "marker": 21253,
+        "name": "Snowglobe",
+        "description": "Shimmer reverb with a frozen heart.",
+        "color": "orange",
+        "type": "shimmer reverb + freeze",
+        "controls": [
+          {
+            "name": "Decay",
+            "description": "Lengthen the reverb tail"
+          },
+          {
+            "name": "Shimmer",
+            "description": "Feed octave-up echoes into the tail"
+          },
+          {
+            "name": "Size",
+            "description": "Change the space around the sound"
+          },
+          {
+            "name": "Mix / freeze",
+            "description": "Add reverb; turn fully up to freeze"
+          }
+        ],
+        "screen_bytes": 46496,
+        "file": "snowglobe.knl",
+        "needs": []
+      }
+    ],
+    "preset_caps": [
+      300,
+      1024
+    ],
+    "utilities": [
+      {
+        "id": "file",
+        "name": "File / storage",
+        "description": "See how much space tape, sounds, factory content and the system use. Press Shift + COM twice. Push blue there for a flash check.",
+        "color": "blue",
+        "type": "storage overview",
+        "screen": "files.png",
+        "file": "file.knl",
+        "needs": [],
+        "saved": "file"
+      },
+      {
+        "id": "scale",
+        "name": "Scale mode",
+        "description": "Play scales on the white keys. In synth mode, press T2 and hold Shift: white chooses the key, orange chooses the scale. Select OFF to play normally.",
+        "color": "orange",
+        "type": "key + scale quantization",
+        "screen": "scale.png",
+        "file": "scale.knl",
+        "needs": []
+      },
+      {
+        "id": "naming",
+        "name": "Snapshot naming",
+        "description": "Name synth and drum snapshots with up to 12 letters or digits. Hold a sound-slot key, choose characters with blue and green, push blue to insert, and use the left arrow to delete. Press the same slot to save.",
+        "color": "green",
+        "type": "name your sounds",
+        "screen": "naming.png",
+        "file": "naming.knl",
+        "needs": []
+      },
+      {
+        "id": "undo",
+        "name": "Tape undo / redo",
+        "description": "Hold TAPE and press left to undo or right to redo recordings and tape edits. Keeps up to seven history levels across restarts; available history depends on free storage.",
+        "color": "orange",
+        "type": "record, edit, undo",
+        "screen": "undo.png",
+        "file": "undo.knl",
+        "needs": []
+      }
+    ],
+    "op1r_plugins_bit": 11,
+    "op1r_plugins": [
+      {
+        "id": "supersaw",
+        "kind": "synth",
+        "name": "Supersaw",
+        "type": "supersaw synth",
+        "description": "Detuned saw stack.",
+        "screen_bytes": 8936,
+        "file": "supersaw.knl",
+        "needs": []
+      },
+      {
+        "id": "fmbell",
+        "kind": "synth",
+        "name": "FM Bell",
+        "type": "FM bell synth",
+        "description": "FM bells.",
+        "screen_bytes": 7616,
+        "file": "fmbell.knl",
+        "needs": []
+      },
+      {
+        "id": "granular",
+        "kind": "synth",
+        "name": "Granular",
+        "type": "granular sampler",
+        "description": "Plays the slot's sample as grains.",
+        "screen_bytes": 240,
+        "file": "granular.knl",
+        "needs": []
+      },
+      {
+        "id": "tape",
+        "kind": "fx",
+        "name": "Tape",
+        "type": "tape echo",
+        "description": "Vintage tape echo.",
+        "screen_bytes": 14760,
+        "file": "tape.knl",
+        "needs": []
+      },
+      {
+        "id": "clouds",
+        "kind": "fx",
+        "name": "Clouds",
+        "type": "granular effect",
+        "description": "Granular textures, after Mutable Instruments Clouds.",
+        "screen_bytes": 5976,
+        "file": "clouds.knl",
+        "needs": []
+      },
+      {
+        "id": "reverb",
+        "kind": "fx",
+        "name": "Reverb",
+        "type": "plate / hall reverb",
+        "description": "Plate and hall reverb, after Mutable Instruments Elements.",
+        "screen_bytes": 68192,
+        "file": "reverb.knl",
+        "needs": []
+      },
+      {
+        "id": "mixtur",
+        "kind": "synth",
+        "name": "Mixtur",
+        "type": "subharmonic organ",
+        "description": "Undertones below every key, after Oskar Sala's Mixtur-Trautonium. By ultralazr.",
+        "image": "mo-images/synth_mixtur.png",
+        "bases": [
+          "op1r30mo-chord-plugins"
+        ],
+        "screen_bytes": 9448,
+        "file": "mixtur.knl",
+        "needs": []
+      },
+      {
+        "id": "arc",
+        "kind": "synth",
+        "name": "Arc",
+        "type": "singing arc lamp",
+        "description": "Duddell's singing arc from 1899: an unstable, buzzing oscillator with a second lamp to couple. By ultralazr.",
+        "image": "mo-images/synth_arc.png",
+        "bases": [
+          "op1r30mo-chord-plugins"
+        ],
+        "screen_bytes": 7176,
+        "file": "arc.knl",
+        "needs": []
+      },
+      {
+        "id": "palme",
+        "kind": "fx",
+        "name": "Palme",
+        "type": "sympathetic strings",
+        "description": "Twelve tuned strings that ring along and turn into a gong, after the Ondes Martenot. Push orange for an endless drone. By ultralazr.",
+        "image": "mo-images/fx_palme.png",
+        "bases": [
+          "op1r30mo-chord-plugins"
+        ],
+        "screen_bytes": 14024,
+        "file": "palme.knl",
+        "needs": []
+      },
+      {
+        "id": "in_a_room",
+        "kind": "fx",
+        "name": "In a room",
+        "type": "room loop",
+        "description": "Every pass of the loop goes through a room, after Alvin Lucier's I am sitting in a room. By ultralazr.",
+        "image": "mo-images/fx_in_a_room.png",
+        "bases": [
+          "op1r30mo-chord-plugins"
+        ],
+        "screen_bytes": 1632,
+        "file": "in_a_room.knl",
+        "needs": [],
+        "saved": "in a room"
+      },
+      {
+        "id": "eva",
+        "kind": "synth",
+        "name": "EVA",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 144408,
+        "file": "eva.knl",
+        "needs": []
+      },
+      {
+        "id": "mbira",
+        "kind": "synth",
+        "name": "MBIRA",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 110720,
+        "file": "mbira.knl",
+        "needs": []
+      },
+      {
+        "id": "stutter",
+        "kind": "fx",
+        "name": "STUTTER",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 170808,
+        "file": "stutter.knl",
+        "needs": []
+      },
+      {
+        "id": "hail",
+        "kind": "fx",
+        "name": "HAIL",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 134408,
+        "file": "hail.knl",
+        "needs": []
+      },
+      {
+        "id": "tapes",
+        "kind": "feature",
+        "name": "Four tapes",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "tapes.knl",
+        "needs": []
+      },
+      {
+        "id": "sampletools",
+        "kind": "feature",
+        "name": "Sampler tools",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "sampletools.knl",
+        "needs": []
+      },
+      {
+        "id": "barcount",
+        "kind": "feature",
+        "name": "Bar counter",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "reserved": true
+      },
+      {
+        "id": "harmout",
+        "kind": "feature",
+        "name": "Harm out",
+        "reserved": true,
+        "bases": [
+          "kennel30-plugins"
+        ]
+      },
+      {
+        "id": "midiseq",
+        "kind": "feature",
+        "name": "MIDI sequencer",
+        "always": true,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "midiseq.knl",
+        "needs": []
+      },
+      {
+        "id": "midicc",
+        "kind": "feature",
+        "name": "MIDI CC control",
+        "always": true,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "midicc.knl",
+        "needs": []
+      },
+      {
+        "id": "chord",
+        "kind": "feature",
+        "name": "Chord mode",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "chord.knl",
+        "needs": []
+      },
+      {
+        "id": "drumplus",
+        "kind": "feature",
+        "name": "Drum+",
+        "always": true,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "drumplus.knl",
+        "needs": [],
+        "saved": "drum+"
+      },
+      {
+        "id": "euclid",
+        "kind": "feature",
+        "name": "Euclid",
+        "always": true,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 2616,
+        "file": "euclid.knl",
+        "needs": []
+      },
+      {
+        "id": "dots",
+        "kind": "feature",
+        "name": "Dots",
+        "always": true,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 128,
+        "file": "dots.knl",
+        "needs": []
+      },
+      {
+        "id": "oracle",
+        "kind": "feature",
+        "name": "Oracle",
+        "always": true,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 4640,
+        "file": "oracle.knl",
+        "needs": []
+      },
+      {
+        "id": "peal",
+        "kind": "feature",
+        "name": "Peal",
+        "always": true,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 400,
+        "file": "peal.knl",
+        "needs": []
+      },
+      {
+        "id": "quad",
+        "kind": "feature",
+        "name": "Quad LFO",
+        "always": true,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 3488,
+        "file": "quad.knl",
+        "needs": []
+      },
+      {
+        "id": "countin",
+        "kind": "feature",
+        "name": "Count-in",
+        "always": true,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "countin.knl",
+        "needs": []
+      },
+      {
+        "id": "markers",
+        "kind": "feature",
+        "name": "Tape markers",
+        "always": true,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "markers.knl",
+        "needs": []
+      },
+      {
+        "id": "punch",
+        "kind": "feature",
+        "name": "Punch in",
+        "always": true,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "punch.knl",
+        "needs": []
+      },
+      {
+        "id": "fasterase",
+        "kind": "feature",
+        "name": "Fast tape erase",
+        "always": true,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "fasterase.knl",
+        "needs": []
+      },
+      {
+        "id": "oblique",
+        "kind": "feature",
+        "name": "Oblique strategies",
+        "always": true,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "oblique.knl",
+        "needs": []
+      },
+      {
+        "id": "sysmon",
+        "kind": "feature",
+        "name": "System monitor",
+        "always": true,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 7184,
+        "file": "sysmon.knl",
+        "needs": []
+      },
+      {
+        "id": "usbout",
+        "kind": "feature",
+        "name": "USB out",
+        "reserved": true,
+        "bases": [
+          "kennel30-plugins"
+        ]
+      },
+      {
+        "id": "oxbow",
+        "kind": "synth",
+        "name": "Oxbow",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 32808,
+        "file": "oxbow.knl",
+        "needs": []
+      },
+      {
+        "id": "crush",
+        "kind": "fx",
+        "name": "Crush",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 48888,
+        "file": "crush.knl",
+        "needs": []
+      },
+      {
+        "id": "warble",
+        "kind": "fx",
+        "name": "Warble",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 125632,
+        "file": "warble.knl",
+        "needs": []
+      },
+      {
+        "id": "plate",
+        "kind": "fx",
+        "name": "Plate",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 128,
+        "file": "plate.knl",
+        "needs": []
+      },
+      {
+        "id": "sid",
+        "kind": "synth",
+        "name": "SID",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 64672,
+        "file": "sid.knl",
+        "needs": []
+      },
+      {
+        "id": "c64arp",
+        "kind": "seq",
+        "name": "C64 arpeggiator",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 47760,
+        "file": "c64arp.knl",
+        "needs": []
+      },
+      {
+        "id": "father",
+        "kind": "fx",
+        "name": "Father",
+        "default": false,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 39352,
+        "file": "father.knl",
+        "needs": []
+      },
+      {
+        "id": "randomiser",
+        "kind": "feature",
+        "name": "Randomiser",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "randomiser.knl",
+        "needs": []
+      },
+      {
+        "id": "aether",
+        "kind": "synth",
+        "name": "Aether",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 24496,
+        "file": "aether.knl",
+        "needs": []
+      },
+      {
+        "id": "samplerplus",
+        "kind": "feature",
+        "name": "Sampler+",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "samplerplus.knl",
+        "needs": []
+      },
+      {
+        "id": "gin",
+        "kind": "drum",
+        "name": "Gin",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 25928,
+        "file": "gin.knl",
+        "needs": []
+      },
+      {
+        "id": "amp",
+        "kind": "synth",
+        "name": "Amp",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 91368,
+        "file": "amp.knl",
+        "needs": []
+      },
+      {
+        "id": "trail",
+        "kind": "seq",
+        "name": "Trail",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 240,
+        "file": "trail.knl",
+        "needs": []
+      },
+      {
+        "id": "grids",
+        "kind": "seq",
+        "name": "Grids",
+        "default": false,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 128,
+        "file": "grids.knl",
+        "needs": []
+      },
+      {
+        "id": "brassophone",
+        "kind": "synth",
+        "name": "Brassophone",
+        "default": false,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 21008,
+        "file": "brassophone.knl",
+        "needs": []
+      },
+      {
+        "id": "dddd",
+        "kind": "synth",
+        "name": "dddd",
+        "default": false,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 128,
+        "file": "dddd.knl",
+        "needs": []
+      },
+      {
+        "id": "steve",
+        "kind": "fx",
+        "name": "Steve",
+        "default": false,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 136,
+        "file": "steve.knl",
+        "needs": []
+      },
+      {
+        "id": "nostromo",
+        "kind": "fx",
+        "name": "Nostromo",
+        "default": false,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 136728,
+        "file": "nostromo.knl",
+        "needs": []
+      },
+      {
+        "id": "juni",
+        "kind": "synth",
+        "name": "JUNI",
+        "default": false,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 38000,
+        "file": "juni.knl",
+        "needs": []
+      },
+      {
+        "id": "lander_bit",
+        "kind": "feature",
+        "name": "(bit 64: reserved, was the Lander core option; removed 2026-11-15)",
+        "reserved": true,
+        "bases": [
+          "kennel30-plugins"
+        ]
+      },
+      {
+        "id": "juni_chorus",
+        "kind": "fx",
+        "name": "JUNI chorus",
+        "id_bit": "juni_chorus_bit",
+        "default": false,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 20744,
+        "file": "juni_chorus.knl",
+        "needs": [],
+        "saved": "juni chorus"
+      },
+      {
+        "id": "monolit",
+        "kind": "synth",
+        "name": "MONOLIT",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 3032,
+        "file": "monolit.knl",
+        "needs": []
+      },
+      {
+        "id": "sister",
+        "kind": "fx",
+        "name": "SISTER",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 19328,
+        "file": "sister.knl",
+        "needs": []
+      },
+      {
+        "id": "outatime",
+        "kind": "synth",
+        "name": "outatime",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 82752,
+        "file": "outatime.knl",
+        "needs": []
+      },
+      {
+        "id": "hollowsaint",
+        "kind": "synth",
+        "name": "Hollow Saint",
+        "default": false,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 70760,
+        "file": "hollowsaint.knl",
+        "needs": []
+      },
+      {
+        "id": "bloodmoon",
+        "kind": "synth",
+        "name": "Bloodmoon",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 32232,
+        "file": "bloodmoon.knl",
+        "needs": []
+      },
+      {
+        "id": "blot",
+        "kind": "synth",
+        "name": "blot",
+        "default": false,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 128,
+        "file": "blot.knl",
+        "needs": []
+      },
+      {
+        "id": "vapora",
+        "kind": "synth",
+        "name": "VAPORA",
+        "default": false,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 1152,
+        "file": "vapora.knl",
+        "needs": []
+      },
+      {
+        "id": "composer",
+        "kind": "seq",
+        "name": "Composer",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 240,
+        "file": "composer.knl",
+        "needs": []
+      },
+      {
+        "id": "strum",
+        "kind": "synth",
+        "name": "Strum",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 248,
+        "file": "strum.knl",
+        "needs": []
+      },
+      {
+        "id": "reactor",
+        "kind": "synth",
+        "name": "REACTOR",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 36808,
+        "file": "reactor.knl",
+        "needs": []
+      },
+      {
+        "id": "lineclock",
+        "kind": "feature",
+        "name": "Line clock",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 13744,
+        "file": "lineclock.knl",
+        "needs": []
+      },
+      {
+        "id": "hold",
+        "kind": "seq",
+        "name": "HOLD",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 240,
+        "file": "hold.knl",
+        "needs": []
+      },
+      {
+        "id": "latch",
+        "kind": "feature",
+        "name": "Latch",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "latch.knl",
+        "needs": []
+      },
+      {
+        "id": "moai",
+        "kind": "synth",
+        "name": "Moai",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 128,
+        "file": "moai.knl",
+        "needs": []
+      },
+      {
+        "id": "vox",
+        "kind": "synth",
+        "name": "VOX",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 768,
+        "file": "vox.knl",
+        "needs": []
+      },
+      {
+        "id": "snap",
+        "kind": "synth",
+        "name": "SNAP",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 248,
+        "file": "snap.knl",
+        "needs": []
+      },
+      {
+        "id": "rackverb",
+        "kind": "fx",
+        "name": "rackverb",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 31096,
+        "file": "rackverb.knl",
+        "needs": []
+      },
+      {
+        "id": "ente",
+        "kind": "fx",
+        "name": "ENTE",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 400,
+        "file": "ente.knl",
+        "needs": []
+      },
+      {
+        "id": "strip",
+        "kind": "feature",
+        "name": "Channel strip",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "strip.knl",
+        "needs": []
+      },
+      {
+        "id": "dimension",
+        "kind": "synth",
+        "name": "(reserved: was the DIMENSION port; retired for the bundled dimension_o file, owner 2026-11-17)",
+        "reserved": true,
+        "replaced_by": "dimension_o",
+        "bases": [
+          "kennel30-plugins"
+        ]
+      },
+      {
+        "id": "him",
+        "kind": "drum",
+        "name": "(reserved: was the HIM port; retired for the bundled sim file, owner 2026-11-17)",
+        "reserved": true,
+        "replaced_by": "sim",
+        "bases": [
+          "kennel30-plugins"
+        ]
+      },
+      {
+        "id": "khorus",
+        "kind": "fx",
+        "name": "(reserved: was the KHORUS port; retired for the bundled chorus file, owner 2026-11-17)",
+        "reserved": true,
+        "replaced_by": "chorus",
+        "bases": [
+          "kennel30-plugins"
+        ]
+      },
+      {
+        "id": "kastle",
+        "kind": "synth",
+        "name": "(reserved: was the KASTLE port; retired with nothing replacing it, owner 2026-11-19)",
+        "reserved": true,
+        "retired": true,
+        "bases": [
+          "kennel30-plugins"
+        ]
+      },
+      {
+        "id": "matrix",
+        "kind": "feature",
+        "name": "(reserved: was the MATRIX port; retired for the bundled matrix file, owner 2026-11-17)",
+        "reserved": true,
+        "replaced_by": "matrix_o",
+        "bases": [
+          "kennel30-plugins"
+        ]
+      },
+      {
+        "id": "keyvel",
+        "kind": "feature",
+        "name": "Key velocity",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "keyvel.knl",
+        "needs": []
+      },
+      {
+        "id": "trigguard",
+        "kind": "feature",
+        "name": "Trigger guard",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "trigguard.knl",
+        "needs": []
+      },
+      {
+        "id": "dx",
+        "kind": "synth",
+        "name": "(reserved: was the DX port; retired for the bundled dx_o file, owner 2026-11-17)",
+        "reserved": true,
+        "replaced_by": "dx_o",
+        "bases": [
+          "kennel30-plugins"
+        ]
+      },
+      {
+        "id": "drift",
+        "kind": "synth",
+        "name": "DRIFT",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 592,
+        "file": "drift.knl",
+        "needs": []
+      },
+      {
+        "id": "ludwig",
+        "kind": "synth",
+        "name": "LUDWIG",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 128,
+        "file": "ludwig.knl",
+        "needs": []
+      },
+      {
+        "id": "windwood",
+        "kind": "synth",
+        "name": "Windwood",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 59712,
+        "file": "windwood.knl",
+        "needs": []
+      },
+      {
+        "id": "pinboard",
+        "kind": "synth",
+        "name": "PINBOARD",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 128,
+        "file": "pinboard.knl",
+        "needs": []
+      },
+      {
+        "id": "dimension_o",
+        "kind": "synth",
+        "name": "(reserved: was the bundled dimension file; fetched from oplug1 since 3.4, owner 2026-11-30)",
+        "reserved": true,
+        "retired": true,
+        "oplug1": "lizardman/dimension",
+        "bases": [
+          "kennel30-plugins"
+        ]
+      },
+      {
+        "id": "outatime_o",
+        "kind": "synth",
+        "name": "(reserved: was the bundled outatime file; not bundled, owner 2026-11-17)",
+        "reserved": true,
+        "bases": [
+          "kennel30-plugins"
+        ]
+      },
+      {
+        "id": "dx_o",
+        "kind": "synth",
+        "name": "(reserved: was the bundled dx file; fetched from oplug1 since 3.4, owner 2026-11-30)",
+        "reserved": true,
+        "retired": true,
+        "oplug1": "lizardman/dx",
+        "bases": [
+          "kennel30-plugins"
+        ]
+      },
+      {
+        "id": "amp_o",
+        "kind": "synth",
+        "name": "(reserved: was the bundled amp file; not bundled, our Amp stays, owner 2026-11-17)",
+        "reserved": true,
+        "bases": [
+          "kennel30-plugins"
+        ]
+      },
+      {
+        "id": "sim",
+        "kind": "drum",
+        "name": "(reserved: was the bundled sim file; fetched from oplug1 since 3.4, owner 2026-11-30)",
+        "reserved": true,
+        "retired": true,
+        "oplug1": "lizardman/sim",
+        "bases": [
+          "kennel30-plugins"
+        ]
+      },
+      {
+        "id": "bitcrush",
+        "kind": "fx",
+        "name": "(reserved: was the bundled bitcrush file; fetched from oplug1 since 3.4, owner 2026-11-30)",
+        "reserved": true,
+        "retired": true,
+        "oplug1": "lizardman/bitcrush",
+        "bases": [
+          "kennel30-plugins"
+        ]
+      },
+      {
+        "id": "chorus",
+        "kind": "fx",
+        "name": "(reserved: was the bundled chorus file; fetched from oplug1 since 3.4, owner 2026-11-30)",
+        "reserved": true,
+        "retired": true,
+        "oplug1": "lizardman/chorus",
+        "bases": [
+          "kennel30-plugins"
+        ]
+      },
+      {
+        "id": "plate_o",
+        "kind": "fx",
+        "name": "(reserved: was the bundled plate file; fetched from oplug1 since 3.4, owner 2026-11-30)",
+        "reserved": true,
+        "retired": true,
+        "oplug1": "lizardman/plate",
+        "bases": [
+          "kennel30-plugins"
+        ]
+      },
+      {
+        "id": "castle",
+        "kind": "synth",
+        "name": "(reserved: was the bundled castle file; not bundled since 3.4, a castle file you send yourself still loads, owner 2026-11-19)",
+        "reserved": true,
+        "bases": [
+          "kennel30-plugins"
+        ]
+      },
+      {
+        "id": "ploc",
+        "kind": "synth",
+        "name": "PLOC",
+        "default": false,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 28992,
+        "file": "ploc.knl",
+        "needs": []
+      },
+      {
+        "id": "matrix_o",
+        "kind": "feature",
+        "name": "(reserved: was the bundled matrix file; fetched from oplug1 since 3.4, owner 2026-11-30)",
+        "reserved": true,
+        "retired": true,
+        "oplug1": "lizardman/matrix",
+        "bases": [
+          "kennel30-plugins"
+        ]
+      },
+      {
+        "id": "quant",
+        "kind": "seq",
+        "name": "QUANT",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 240,
+        "file": "quant.knl",
+        "needs": []
+      },
+      {
+        "id": "fluke",
+        "kind": "seq",
+        "name": "FLUKE",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 247872,
+        "file": "fluke.knl",
+        "needs": []
+      },
+      {
+        "id": "hits",
+        "kind": "drum",
+        "name": "HITS",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 168608,
+        "file": "hits.knl",
+        "needs": []
+      },
+      {
+        "id": "flux",
+        "kind": "feature",
+        "name": "FLUX",
+        "needs": [
+          "hits"
+        ],
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "flux.knl"
+      },
+      {
+        "id": "grip",
+        "kind": "fx",
+        "name": "GRIP",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 15584,
+        "file": "grip.knl",
+        "needs": []
+      },
+      {
+        "id": "bubbler",
+        "kind": "fx",
+        "name": "bubbler",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 9176,
+        "file": "bubbler.knl",
+        "needs": []
+      },
+      {
+        "id": "delayed",
+        "kind": "fx",
+        "name": "delayed",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 6328,
+        "file": "delayed.knl",
+        "needs": []
+      },
+      {
+        "id": "pitch_dly",
+        "kind": "fx",
+        "name": "pitch dly",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 42720,
+        "file": "pitch_dly.knl",
+        "needs": [],
+        "saved": "pitch dly"
+      },
+      {
+        "id": "bark",
+        "kind": "drum",
+        "name": "BARK",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 488,
+        "file": "bark.knl",
+        "needs": []
+      },
+      {
+        "id": "infekt",
+        "kind": "synth",
+        "name": "INFEKT",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 128,
+        "file": "infekt.knl",
+        "needs": []
+      },
+      {
+        "id": "infekt_fx",
+        "kind": "fx",
+        "name": "INFEKT FX",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 128,
+        "file": "infekt_fx.knl",
+        "needs": [],
+        "saved": "infekt fx"
+      },
+      {
+        "id": "bellows",
+        "kind": "synth",
+        "name": "BELLOWS",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 30104,
+        "file": "bellows.knl",
+        "needs": []
+      },
+      {
+        "id": "yokai",
+        "kind": "synth",
+        "name": "YOKAI",
+        "default": false,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 128,
+        "file": "yokai.knl",
+        "needs": []
+      },
+      {
+        "id": "humanize",
+        "kind": "feature",
+        "name": "HUMANIZE",
+        "default": false,
+        "reserved": true,
+        "held": "3.5",
+        "bases": [
+          "kennel30-plugins"
+        ]
+      },
+      {
+        "id": "smartchop",
+        "kind": "feature",
+        "name": "Smart chop",
+        "default": false,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "smartchop.knl",
+        "needs": []
+      },
+      {
+        "id": "morph",
+        "kind": "feature",
+        "name": "MORPH",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "morph.knl",
+        "needs": []
+      },
+      {
+        "id": "denoise",
+        "kind": "feature",
+        "name": "Denoise",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "denoise.knl",
+        "needs": []
+      },
+      {
+        "id": "engplus",
+        "kind": "feature",
+        "name": "engine+",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "engplus.knl",
+        "needs": []
+      },
+      {
+        "id": "kaze",
+        "kind": "fx",
+        "name": "KAZE",
+        "default": false,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 128,
+        "file": "kaze.knl",
+        "needs": []
+      },
+      {
+        "id": "hvnsg8s",
+        "kind": "feature",
+        "name": "HEAVENS GATES",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "hvnsg8s.knl",
+        "needs": []
+      },
+      {
+        "id": "sketchplus",
+        "kind": "feature",
+        "name": "SKETCH+",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 240,
+        "file": "sketchplus.knl",
+        "needs": []
+      },
+      {
+        "id": "juni_chorus_bit",
+        "kind": "feature",
+        "name": "(reserved: the hidden flag of 'juni chorus' sits here, its own position would be bit 65, the 1,024 presets bit; owner 2026-12-03)",
+        "reserved": true,
+        "bases": [
+          "kennel30-plugins"
+        ]
+      },
+      {
+        "id": "reedie",
+        "kind": "synth",
+        "name": "Reedie",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 128,
+        "file": "reedie.knl",
+        "needs": []
+      },
+      {
+        "id": "tilttwist",
+        "kind": "feature",
+        "name": "TILT / TWIST",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "tilttwist.knl",
+        "needs": []
+      },
+      {
+        "id": "perform",
+        "kind": "feature",
+        "name": "PERFORM",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "perform.knl",
+        "needs": []
+      },
+      {
+        "id": "fxpresets",
+        "kind": "feature",
+        "always": true,
+        "name": "FX presets",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "fxpresets.knl",
+        "needs": []
+      },
+      {
+        "id": "scenes",
+        "kind": "feature",
+        "always": true,
+        "name": "SCENES",
+        "description": "Eight snapshots of what's playing. Hold TAPE and press 1 to 8 to bring one back (on the next bar if a sequencer is playing); add SHIFT to save.",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "scenes.knl",
+        "needs": []
+      },
+      {
+        "id": "mince",
+        "kind": "seq",
+        "name": "MINCE",
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 240,
+        "file": "mince.knl",
+        "needs": []
+      },
+      {
+        "id": "chopunch",
+        "kind": "feature",
+        "name": "CHOP AND PUNCH",
+        "default": false,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "chopunch.knl",
+        "needs": []
+      },
+      {
+        "id": "cross",
+        "kind": "synth",
+        "name": "CROSS",
+        "default": false,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 128,
+        "file": "cross.knl",
+        "needs": []
+      },
+      {
+        "id": "tapeedit",
+        "kind": "feature",
+        "name": "TAPEEDIT",
+        "default": false,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "tapeedit.knl",
+        "needs": []
+      },
+      {
+        "id": "platter",
+        "kind": "synth",
+        "name": "PLATTER",
+        "default": false,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "screen_bytes": 2448,
+        "file": "platter.knl",
+        "needs": []
+      }
+    ],
+    "everyday": [
+      "utilities:undo",
+      "utilities:file",
+      "utilities:naming",
+      "utilities:scale",
+      "plugin:tapes",
+      "plugin:sampletools",
+      "plugin:chord",
+      "plugin:latch",
+      "plugin:keyvel",
+      "plugin:trigguard"
+    ],
+    "bundles": [
+      {
+        "id": "beats",
+        "name": "Beats",
+        "line": "HITS, Gin and sim drum kits, with FLUKE and QUANT to play them",
+        "since": "3.4",
+        "picks": [
+          "plugin:hits",
+          "plugin:flux",
+          "plugin:gin",
+          "plugin:fluke",
+          "plugin:quant",
+          "plugin:grids",
+          "plugin:blot",
+          "plugin:stutter",
+          "plugin:ente",
+          "plugin:grip",
+          "plugin:strip",
+          "plugin:crush",
+          "plugin:delayed",
+          "plugin:samplerplus",
+          "plugin:tape",
+          "plugin:lineclock",
+          "plugin:monolit"
+        ],
+        "thumbs": [
+          "hits",
+          "fluke",
+          "gin"
+        ]
+      },
+      {
+        "id": "ambient",
+        "name": "Ambient",
+        "line": "slow pads and drones, and reverbs that ring for 20 seconds",
+        "since": "3.4",
+        "picks": [
+          "synths:elg",
+          "plugin:eva",
+          "plugin:vapora",
+          "plugin:drift",
+          "plugin:aether",
+          "plugin:granular",
+          "plugin:ploc",
+          "plugin:mbira",
+          "effects:snowglobe",
+          "plugin:sister",
+          "plugin:father",
+          "plugin:reverb",
+          "plugin:clouds",
+          "plugin:hail",
+          "plugin:bubbler",
+          "plugin:pitch_dly",
+          "plugin:palme",
+          "plugin:in_a_room",
+          "plugin:hold",
+          "plugin:trail"
+        ],
+        "thumbs": [
+          "eva",
+          "snowglobe",
+          "sister"
+        ]
+      },
+      {
+        "id": "vintage",
+        "name": "Vintage",
+        "line": "polysynths, basses and FM keys from the 70s and 80s, with their choruses",
+        "since": "3.4",
+        "picks": [
+          "plugin:oxbow",
+          "plugin:juni",
+          "plugin:juni_chorus",
+          "plugin:monolit",
+          "plugin:moai",
+          "plugin:supersaw",
+          "synths:wavetable",
+          "synths:taffy",
+          "synths:pew",
+          "plugin:fmbell",
+          "plugin:ludwig",
+          "effects:washer",
+          "plugin:warble",
+          "plugin:tape",
+          "plugin:rackverb",
+          "plugin:plate",
+          "plugin:hold"
+        ],
+        "thumbs": [
+          "oxbow",
+          "juni",
+          "dx"
+        ]
+      },
+      {
+        "id": "voice",
+        "name": "Voice and guitar",
+        "line": "your voice through VOX and SNAP, your guitar through Amp",
+        "since": "3.4",
+        "picks": [
+          "plugin:vox",
+          "plugin:snap",
+          "plugin:amp",
+          "plugin:strum",
+          "plugin:ludwig",
+          "plugin:windwood",
+          "plugin:brassophone",
+          "synths:pew",
+          "plugin:composer",
+          "plugin:quant",
+          "plugin:grip",
+          "plugin:strip",
+          "plugin:ente",
+          "plugin:plate",
+          "plugin:rackverb",
+          "plugin:delayed"
+        ],
+        "thumbs": [
+          "vox",
+          "amp",
+          "strum"
+        ]
+      },
+      {
+        "id": "chip",
+        "name": "Chip and lo-fi",
+        "line": "SID and its arpeggiator, bit crushers and worn tape",
+        "since": "3.4",
+        "picks": [
+          "plugin:sid",
+          "plugin:c64arp",
+          "plugin:blot",
+          "plugin:dddd",
+          "plugin:crush",
+          "plugin:warble",
+          "plugin:stutter",
+          "plugin:tape",
+          "plugin:granular",
+          "plugin:grids",
+          "plugin:gin"
+        ],
+        "thumbs": [
+          "sid",
+          "c64arp",
+          "crush"
+        ]
+      },
+      {
+        "id": "strange",
+        "name": "Strange machines",
+        "line": "a reactor, a pinboard synth, an arc lamp from 1899 and other odd instruments",
+        "since": "3.4",
+        "picks": [
+          "plugin:pinboard",
+          "plugin:reactor",
+          "plugin:arc",
+          "plugin:mixtur",
+          "plugin:outatime",
+          "plugin:bloodmoon",
+          "plugin:hollowsaint",
+          "plugin:aether",
+          "plugin:ploc",
+          "plugin:dddd",
+          "plugin:palme",
+          "plugin:in_a_room",
+          "plugin:steve",
+          "plugin:hail",
+          "plugin:clouds",
+          "plugin:nostromo",
+          "plugin:randomiser",
+          "plugin:trail"
+        ],
+        "thumbs": [
+          "reactor",
+          "pinboard",
+          "arc"
+        ]
+      },
+      {
+        "id": "generative",
+        "name": "Generative",
+        "line": "sequencers that write the part for you, or answer what you play",
+        "since": "3.4",
+        "picks": [
+          "plugin:fluke",
+          "plugin:trail",
+          "plugin:composer",
+          "plugin:grids",
+          "plugin:hold",
+          "plugin:quant",
+          "plugin:c64arp",
+          "plugin:randomiser",
+          "plugin:lineclock",
+          "plugin:hits",
+          "plugin:flux",
+          "plugin:strum"
+        ],
+        "thumbs": [
+          "fluke",
+          "trail",
+          "composer"
+        ]
+      },
+      {
+        "id": "lean",
+        "name": "Lean",
+        "line": "the everyday tools only, so most plugin memory is free for your own files",
+        "since": "3.4",
+        "picks": [],
+        "thumbs": []
+      },
+      {
+        "id": "everything",
+        "name": "(reserved: was Everything, every plugin ticked; removed before release, owner 2026-11-26: it never fits the plugin memory)",
+        "line": "",
+        "since": "3.4",
+        "reserved": true,
+        "picks": [],
+        "thumbs": []
+      }
+    ],
+    "screen_budget": {
+      "limit": 8000000,
+      "margin": 65536,
+      "base": 4409868,
+      "worst_screen": 250000,
+      "lazy_cap": 409600,
+      "per_preset": 188,
+      "own_min": 16384,
+      "own_svg_factor": 5.1,
+      "own_size_factor": 2.25
+    }
+  },
+  "devupd": true,
+  "runtime_sha256": "75efbbe71184743226c714c2f32b96b39e3cae455dd9acf5c581ed6f33ac38a2",
+  "base_sha256": "10a1de0adc6054366e6aad16e99e01f7a2af783cce19b392c727a40679f28811",
+  "variants": {
+    "200000000000007ff": {
+      "sha256": "d75ead21a6c6ddf677b585aaba276d10b3360650ba03c74b3b5a12570d2484a9",
+      "sizes": {
+        "image_bytes": 0,
+        "memory_bytes": 70728,
+        "plugin_arena_bytes": 8374404,
+        "plugin_arena_estimate": 8388608,
+        "plugin_arena_room": 6291456,
+        "plugin_arena_foreign": 0,
+        "plugin_cold_estimate": 723108,
+        "plugin_cold_room": 1572864,
+        "plugin_arena_percent": 133.3,
+        "plugin_arena_over_budget": true,
+        "plugin_decl_bytes": 1048576,
+        "plugin_decl_room": 1048576,
+        "plugin_fx_lease_bytes": 1048576,
+        "plugin_file_max": 1048576,
+        "plugin_file_bytes": 8598432,
+        "branding_bytes": 68,
+        "branding_address": "0x1f37f00"
+      },
+      "presets": {
+        "count": 500,
+        "by_engine": {
+          "supersaw": 12,
+          "fmbell": 12,
+          "granular": 12,
+          "wavetable": 16,
+          "taffy": 16,
+          "pew": 16,
+          "elg": 16,
+          "iter": 12,
+          "aether": 12,
+          "amp": 12,
+          "arc": 12,
+          "bellows": 8,
+          "bloodmoon": 12,
+          "blot": 12,
+          "brassophone": 12,
+          "dddd": 12,
+          "drift": 27,
+          "eva": 12,
+          "hollowsaint": 12,
+          "infekt": 16,
+          "juni": 12,
+          "ludwig": 12,
+          "mbira": 12,
+          "mixtur": 12,
+          "monolit": 12,
+          "outatime": 12,
+          "oxbow": 16,
+          "pinboard": 13,
+          "platter": 9,
+          "ploc": 8,
+          "reactor": 12,
+          "reedie": 12,
+          "sid": 12,
+          "snap": 12,
+          "strum": 12,
+          "vapora": 15,
+          "vox": 12,
+          "windwood": 12,
+          "yokai": 12
+        },
+        "sha256": "c150cfed0c557ecf0724ca7f84b615fa29874cc46d601fc42edd3195f32d725c",
+        "exceeds_cap": false,
+        "items": [
+          [
+            "supersaw",
+            "delay"
+          ],
+          [
+            "supersaw",
+            "warble"
+          ],
+          [
+            "supersaw",
+            "plate"
+          ],
+          [
+            "supersaw",
+            "nitro"
+          ],
+          [
+            "fmbell",
+            "plate"
+          ],
+          [
+            "fmbell",
+            "delay"
+          ],
+          [
+            "fmbell",
+            "phone"
+          ],
+          [
+            "fmbell",
+            "plate"
+          ],
+          [
+            "granular",
+            "spring"
+          ],
+          [
+            "granular",
+            "delay"
+          ],
+          [
+            "granular",
+            "clouds"
+          ],
+          [
+            "granular",
+            "delay"
+          ],
+          [
+            "supersaw",
+            "nitro"
+          ],
+          [
+            "supersaw",
+            "father"
+          ],
+          [
+            "supersaw",
+            "punch"
+          ],
+          [
+            "supersaw",
+            "spring"
+          ],
+          [
+            "supersaw",
+            "delay"
+          ],
+          [
+            "supersaw",
+            "grid"
+          ],
+          [
+            "supersaw",
+            "delay"
+          ],
+          [
+            "supersaw",
+            "crush"
+          ],
+          [
+            "fmbell",
+            "warble"
+          ],
+          [
+            "fmbell",
+            "delay"
+          ],
+          [
+            "fmbell",
+            "cwo"
+          ],
+          [
+            "fmbell",
+            ""
+          ],
+          [
+            "fmbell",
+            "spring"
+          ],
+          [
+            "fmbell",
+            "snowglobe"
+          ],
+          [
+            "fmbell",
+            "in a room"
+          ],
+          [
+            "fmbell",
+            "nitro"
+          ],
+          [
+            "granular",
+            "spring"
+          ],
+          [
+            "granular",
+            "delay"
+          ],
+          [
+            "granular",
+            "father"
+          ],
+          [
+            "granular",
+            "delay"
+          ],
+          [
+            "granular",
+            ""
+          ],
+          [
+            "granular",
+            "phone"
+          ],
+          [
+            "granular",
+            "cwo"
+          ],
+          [
+            "granular",
+            ""
+          ],
+          [
+            "wavetable",
+            "father"
+          ],
+          [
+            "wavetable",
+            "delay"
+          ],
+          [
+            "wavetable",
+            "delay"
+          ],
+          [
+            "wavetable",
+            "spring"
+          ],
+          [
+            "wavetable",
+            "nitro"
+          ],
+          [
+            "wavetable",
+            "delay"
+          ],
+          [
+            "wavetable",
+            "spring"
+          ],
+          [
+            "wavetable",
+            "delay"
+          ],
+          [
+            "wavetable",
+            "delay"
+          ],
+          [
+            "wavetable",
+            "cwo"
+          ],
+          [
+            "wavetable",
+            "plate"
+          ],
+          [
+            "wavetable",
+            "delay"
+          ],
+          [
+            "taffy",
+            "delay"
+          ],
+          [
+            "taffy",
+            "nitro"
+          ],
+          [
+            "taffy",
+            "delay"
+          ],
+          [
+            "taffy",
+            "warble"
+          ],
+          [
+            "taffy",
+            "delay"
+          ],
+          [
+            "taffy",
+            "punch"
+          ],
+          [
+            "taffy",
+            "delay"
+          ],
+          [
+            "taffy",
+            "spring"
+          ],
+          [
+            "taffy",
+            "cwo"
+          ],
+          [
+            "taffy",
+            "spring"
+          ],
+          [
+            "taffy",
+            ""
+          ],
+          [
+            "taffy",
+            "crush"
+          ],
+          [
+            "pew",
+            "spring"
+          ],
+          [
+            "pew",
+            ""
+          ],
+          [
+            "pew",
+            "warble"
+          ],
+          [
+            "pew",
+            "nitro"
+          ],
+          [
+            "pew",
+            "spring"
+          ],
+          [
+            "pew",
+            ""
+          ],
+          [
+            "pew",
+            "delay"
+          ],
+          [
+            "pew",
+            "spring"
+          ],
+          [
+            "pew",
+            "nitro"
+          ],
+          [
+            "pew",
+            "phone"
+          ],
+          [
+            "pew",
+            "delay"
+          ],
+          [
+            "pew",
+            "nostromo"
+          ],
+          [
+            "elg",
+            "spring"
+          ],
+          [
+            "elg",
+            "delay"
+          ],
+          [
+            "elg",
+            "nitro"
+          ],
+          [
+            "elg",
+            "spring"
+          ],
+          [
+            "elg",
+            "cwo"
+          ],
+          [
+            "elg",
+            "delay"
+          ],
+          [
+            "elg",
+            "punch"
+          ],
+          [
+            "elg",
+            "delay"
+          ],
+          [
+            "elg",
+            "warble"
+          ],
+          [
+            "elg",
+            "spring"
+          ],
+          [
+            "elg",
+            "delay"
+          ],
+          [
+            "elg",
+            "grid"
+          ],
+          [
+            "iter",
+            "spring"
+          ],
+          [
+            "iter",
+            ""
+          ],
+          [
+            "iter",
+            "delay"
+          ],
+          [
+            "iter",
+            "nitro"
+          ],
+          [
+            "iter",
+            "spring"
+          ],
+          [
+            "iter",
+            "spring"
+          ],
+          [
+            "iter",
+            "cwo"
+          ],
+          [
+            "iter",
+            "delay"
+          ],
+          [
+            "iter",
+            "punch"
+          ],
+          [
+            "iter",
+            "cwo"
+          ],
+          [
+            "iter",
+            "spring"
+          ],
+          [
+            "iter",
+            "hail"
+          ],
+          [
+            "wavetable",
+            "washer"
+          ],
+          [
+            "wavetable",
+            "washer"
+          ],
+          [
+            "wavetable",
+            "snowglobe"
+          ],
+          [
+            "wavetable",
+            "plate"
+          ],
+          [
+            "taffy",
+            "washer"
+          ],
+          [
+            "taffy",
+            "washer"
+          ],
+          [
+            "taffy",
+            "snowglobe"
+          ],
+          [
+            "taffy",
+            "snowglobe"
+          ],
+          [
+            "pew",
+            "washer"
+          ],
+          [
+            "pew",
+            "washer"
+          ],
+          [
+            "pew",
+            "father"
+          ],
+          [
+            "pew",
+            "snowglobe"
+          ],
+          [
+            "elg",
+            "washer"
+          ],
+          [
+            "elg",
+            "washer"
+          ],
+          [
+            "elg",
+            "snowglobe"
+          ],
+          [
+            "elg",
+            "snowglobe"
+          ],
+          [
+            "aether",
+            "spring"
+          ],
+          [
+            "aether",
+            "spring"
+          ],
+          [
+            "aether",
+            "nitro"
+          ],
+          [
+            "aether",
+            "delay"
+          ],
+          [
+            "aether",
+            "phone"
+          ],
+          [
+            "aether",
+            "delay"
+          ],
+          [
+            "aether",
+            "cwo"
+          ],
+          [
+            "aether",
+            "delay"
+          ],
+          [
+            "aether",
+            "punch"
+          ],
+          [
+            "aether",
+            ""
+          ],
+          [
+            "aether",
+            "spring"
+          ],
+          [
+            "aether",
+            "delay"
+          ],
+          [
+            "amp",
+            ""
+          ],
+          [
+            "amp",
+            ""
+          ],
+          [
+            "amp",
+            "spring"
+          ],
+          [
+            "amp",
+            "spring"
+          ],
+          [
+            "amp",
+            ""
+          ],
+          [
+            "amp",
+            ""
+          ],
+          [
+            "amp",
+            ""
+          ],
+          [
+            "amp",
+            ""
+          ],
+          [
+            "amp",
+            ""
+          ],
+          [
+            "amp",
+            "delay"
+          ],
+          [
+            "amp",
+            "phone"
+          ],
+          [
+            "amp",
+            "spring"
+          ],
+          [
+            "arc",
+            ""
+          ],
+          [
+            "arc",
+            "spring"
+          ],
+          [
+            "arc",
+            "punch"
+          ],
+          [
+            "arc",
+            "delay"
+          ],
+          [
+            "arc",
+            ""
+          ],
+          [
+            "arc",
+            "spring"
+          ],
+          [
+            "arc",
+            ""
+          ],
+          [
+            "arc",
+            "cwo"
+          ],
+          [
+            "arc",
+            "delay"
+          ],
+          [
+            "arc",
+            "spring"
+          ],
+          [
+            "arc",
+            "spring"
+          ],
+          [
+            "arc",
+            ""
+          ],
+          [
+            "bellows",
+            "delay"
+          ],
+          [
+            "bellows",
+            ""
+          ],
+          [
+            "bellows",
+            ""
+          ],
+          [
+            "bellows",
+            "spring"
+          ],
+          [
+            "bellows",
+            "spring"
+          ],
+          [
+            "bellows",
+            "spring"
+          ],
+          [
+            "bellows",
+            "delay"
+          ],
+          [
+            "bellows",
+            "delay"
+          ],
+          [
+            "bloodmoon",
+            "delay"
+          ],
+          [
+            "bloodmoon",
+            "delay"
+          ],
+          [
+            "bloodmoon",
+            "sister"
+          ],
+          [
+            "bloodmoon",
+            ""
+          ],
+          [
+            "bloodmoon",
+            "delay"
+          ],
+          [
+            "bloodmoon",
+            "delay"
+          ],
+          [
+            "bloodmoon",
+            ""
+          ],
+          [
+            "bloodmoon",
+            ""
+          ],
+          [
+            "bloodmoon",
+            ""
+          ],
+          [
+            "bloodmoon",
+            "delay"
+          ],
+          [
+            "bloodmoon",
+            "delay"
+          ],
+          [
+            "bloodmoon",
+            "delay"
+          ],
+          [
+            "blot",
+            "delay"
+          ],
+          [
+            "blot",
+            ""
+          ],
+          [
+            "blot",
+            ""
+          ],
+          [
+            "blot",
+            "delay"
+          ],
+          [
+            "blot",
+            ""
+          ],
+          [
+            "blot",
+            "spring"
+          ],
+          [
+            "blot",
+            "delay"
+          ],
+          [
+            "blot",
+            ""
+          ],
+          [
+            "blot",
+            "delay"
+          ],
+          [
+            "blot",
+            ""
+          ],
+          [
+            "blot",
+            "spring"
+          ],
+          [
+            "blot",
+            ""
+          ],
+          [
+            "brassophone",
+            "spring"
+          ],
+          [
+            "brassophone",
+            "spring"
+          ],
+          [
+            "brassophone",
+            ""
+          ],
+          [
+            "brassophone",
+            ""
+          ],
+          [
+            "brassophone",
+            "delay"
+          ],
+          [
+            "brassophone",
+            ""
+          ],
+          [
+            "brassophone",
+            ""
+          ],
+          [
+            "brassophone",
+            "delay"
+          ],
+          [
+            "brassophone",
+            ""
+          ],
+          [
+            "brassophone",
+            ""
+          ],
+          [
+            "brassophone",
+            "delay"
+          ],
+          [
+            "brassophone",
+            ""
+          ],
+          [
+            "dddd",
+            ""
+          ],
+          [
+            "dddd",
+            ""
+          ],
+          [
+            "dddd",
+            "spring"
+          ],
+          [
+            "dddd",
+            ""
+          ],
+          [
+            "dddd",
+            ""
+          ],
+          [
+            "dddd",
+            ""
+          ],
+          [
+            "dddd",
+            "delay"
+          ],
+          [
+            "dddd",
+            ""
+          ],
+          [
+            "dddd",
+            ""
+          ],
+          [
+            "dddd",
+            ""
+          ],
+          [
+            "dddd",
+            ""
+          ],
+          [
+            "dddd",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "drift",
+            ""
+          ],
+          [
+            "eva",
+            "spring"
+          ],
+          [
+            "eva",
+            "delay"
+          ],
+          [
+            "eva",
+            "spring"
+          ],
+          [
+            "eva",
+            "delay"
+          ],
+          [
+            "eva",
+            "spring"
+          ],
+          [
+            "eva",
+            "delay"
+          ],
+          [
+            "eva",
+            "delay"
+          ],
+          [
+            "eva",
+            "spring"
+          ],
+          [
+            "eva",
+            "spring"
+          ],
+          [
+            "eva",
+            ""
+          ],
+          [
+            "eva",
+            "spring"
+          ],
+          [
+            "eva",
+            "spring"
+          ],
+          [
+            "hollowsaint",
+            "spring"
+          ],
+          [
+            "hollowsaint",
+            "delay"
+          ],
+          [
+            "hollowsaint",
+            "spring"
+          ],
+          [
+            "hollowsaint",
+            ""
+          ],
+          [
+            "hollowsaint",
+            "delay"
+          ],
+          [
+            "hollowsaint",
+            ""
+          ],
+          [
+            "hollowsaint",
+            "spring"
+          ],
+          [
+            "hollowsaint",
+            ""
+          ],
+          [
+            "hollowsaint",
+            ""
+          ],
+          [
+            "hollowsaint",
+            "sister"
+          ],
+          [
+            "hollowsaint",
+            "spring"
+          ],
+          [
+            "hollowsaint",
+            "delay"
+          ],
+          [
+            "infekt",
+            ""
+          ],
+          [
+            "infekt",
+            "infekt fx"
+          ],
+          [
+            "infekt",
+            "infekt fx"
+          ],
+          [
+            "infekt",
+            "infekt fx"
+          ],
+          [
+            "infekt",
+            ""
+          ],
+          [
+            "infekt",
+            "infekt fx"
+          ],
+          [
+            "infekt",
+            ""
+          ],
+          [
+            "infekt",
+            ""
+          ],
+          [
+            "infekt",
+            ""
+          ],
+          [
+            "infekt",
+            "infekt fx"
+          ],
+          [
+            "infekt",
+            ""
+          ],
+          [
+            "infekt",
+            "infekt fx"
+          ],
+          [
+            "infekt",
+            ""
+          ],
+          [
+            "infekt",
+            "infekt fx"
+          ],
+          [
+            "infekt",
+            "infekt fx"
+          ],
+          [
+            "infekt",
+            ""
+          ],
+          [
+            "juni",
+            "tape"
+          ],
+          [
+            "juni",
+            ""
+          ],
+          [
+            "juni",
+            "sister"
+          ],
+          [
+            "juni",
+            "juni chorus"
+          ],
+          [
+            "juni",
+            "nostromo"
+          ],
+          [
+            "juni",
+            "juni chorus"
+          ],
+          [
+            "juni",
+            "juni chorus"
+          ],
+          [
+            "juni",
+            "tape"
+          ],
+          [
+            "juni",
+            "juni chorus"
+          ],
+          [
+            "juni",
+            "juni chorus"
+          ],
+          [
+            "juni",
+            "spring"
+          ],
+          [
+            "juni",
+            ""
+          ],
+          [
+            "ludwig",
+            ""
+          ],
+          [
+            "ludwig",
+            ""
+          ],
+          [
+            "ludwig",
+            ""
+          ],
+          [
+            "ludwig",
+            ""
+          ],
+          [
+            "ludwig",
+            ""
+          ],
+          [
+            "ludwig",
+            ""
+          ],
+          [
+            "ludwig",
+            ""
+          ],
+          [
+            "ludwig",
+            ""
+          ],
+          [
+            "ludwig",
+            ""
+          ],
+          [
+            "ludwig",
+            ""
+          ],
+          [
+            "ludwig",
+            ""
+          ],
+          [
+            "ludwig",
+            ""
+          ],
+          [
+            "mbira",
+            "crush"
+          ],
+          [
+            "mbira",
+            ""
+          ],
+          [
+            "mbira",
+            "warble"
+          ],
+          [
+            "mbira",
+            "delay"
+          ],
+          [
+            "mbira",
+            "spring"
+          ],
+          [
+            "mbira",
+            "palme"
+          ],
+          [
+            "mbira",
+            ""
+          ],
+          [
+            "mbira",
+            "stutter"
+          ],
+          [
+            "mbira",
+            "steve"
+          ],
+          [
+            "mbira",
+            "delay"
+          ],
+          [
+            "mbira",
+            "plate"
+          ],
+          [
+            "mbira",
+            "delay"
+          ],
+          [
+            "mixtur",
+            "delay"
+          ],
+          [
+            "mixtur",
+            "punch"
+          ],
+          [
+            "mixtur",
+            "spring"
+          ],
+          [
+            "mixtur",
+            "spring"
+          ],
+          [
+            "mixtur",
+            ""
+          ],
+          [
+            "mixtur",
+            "cwo"
+          ],
+          [
+            "mixtur",
+            "spring"
+          ],
+          [
+            "mixtur",
+            ""
+          ],
+          [
+            "mixtur",
+            ""
+          ],
+          [
+            "mixtur",
+            ""
+          ],
+          [
+            "mixtur",
+            "spring"
+          ],
+          [
+            "mixtur",
+            "delay"
+          ],
+          [
+            "monolit",
+            "delay"
+          ],
+          [
+            "monolit",
+            "spring"
+          ],
+          [
+            "monolit",
+            "spring"
+          ],
+          [
+            "monolit",
+            "delay"
+          ],
+          [
+            "monolit",
+            "delay"
+          ],
+          [
+            "monolit",
+            ""
+          ],
+          [
+            "monolit",
+            ""
+          ],
+          [
+            "monolit",
+            "delay"
+          ],
+          [
+            "monolit",
+            ""
+          ],
+          [
+            "monolit",
+            ""
+          ],
+          [
+            "monolit",
+            "spring"
+          ],
+          [
+            "monolit",
+            "delay"
+          ],
+          [
+            "outatime",
+            "spring"
+          ],
+          [
+            "outatime",
+            "delay"
+          ],
+          [
+            "outatime",
+            "tape"
+          ],
+          [
+            "outatime",
+            "delay"
+          ],
+          [
+            "outatime",
+            "delay"
+          ],
+          [
+            "outatime",
+            ""
+          ],
+          [
+            "outatime",
+            "spring"
+          ],
+          [
+            "outatime",
+            ""
+          ],
+          [
+            "outatime",
+            "spring"
+          ],
+          [
+            "outatime",
+            ""
+          ],
+          [
+            "outatime",
+            ""
+          ],
+          [
+            "outatime",
+            "spring"
+          ],
+          [
+            "oxbow",
+            "spring"
+          ],
+          [
+            "oxbow",
+            "crush"
+          ],
+          [
+            "oxbow",
+            "plate"
+          ],
+          [
+            "oxbow",
+            ""
+          ],
+          [
+            "oxbow",
+            ""
+          ],
+          [
+            "oxbow",
+            "delay"
+          ],
+          [
+            "oxbow",
+            "spring"
+          ],
+          [
+            "oxbow",
+            ""
+          ],
+          [
+            "oxbow",
+            ""
+          ],
+          [
+            "oxbow",
+            "warble"
+          ],
+          [
+            "oxbow",
+            "delay"
+          ],
+          [
+            "oxbow",
+            "spring"
+          ],
+          [
+            "oxbow",
+            "delay"
+          ],
+          [
+            "oxbow",
+            "spring"
+          ],
+          [
+            "oxbow",
+            ""
+          ],
+          [
+            "oxbow",
+            ""
+          ],
+          [
+            "pinboard",
+            "spring"
+          ],
+          [
+            "pinboard",
+            "spring"
+          ],
+          [
+            "pinboard",
+            ""
+          ],
+          [
+            "pinboard",
+            "spring"
+          ],
+          [
+            "pinboard",
+            "spring"
+          ],
+          [
+            "pinboard",
+            "spring"
+          ],
+          [
+            "pinboard",
+            "spring"
+          ],
+          [
+            "pinboard",
+            "spring"
+          ],
+          [
+            "pinboard",
+            "spring"
+          ],
+          [
+            "pinboard",
+            "spring"
+          ],
+          [
+            "pinboard",
+            "spring"
+          ],
+          [
+            "pinboard",
+            "spring"
+          ],
+          [
+            "pinboard",
+            "spring"
+          ],
+          [
+            "platter",
+            ""
+          ],
+          [
+            "platter",
+            ""
+          ],
+          [
+            "platter",
+            ""
+          ],
+          [
+            "platter",
+            ""
+          ],
+          [
+            "platter",
+            ""
+          ],
+          [
+            "platter",
+            ""
+          ],
+          [
+            "platter",
+            ""
+          ],
+          [
+            "platter",
+            ""
+          ],
+          [
+            "platter",
+            ""
+          ],
+          [
+            "ploc",
+            "reverb"
+          ],
+          [
+            "ploc",
+            "reverb"
+          ],
+          [
+            "ploc",
+            "spring"
+          ],
+          [
+            "ploc",
+            "snowglobe"
+          ],
+          [
+            "ploc",
+            "spring"
+          ],
+          [
+            "ploc",
+            "snowglobe"
+          ],
+          [
+            "ploc",
+            "delay"
+          ],
+          [
+            "ploc",
+            "delay"
+          ],
+          [
+            "reactor",
+            "spring"
+          ],
+          [
+            "reactor",
+            ""
+          ],
+          [
+            "reactor",
+            "spring"
+          ],
+          [
+            "reactor",
+            ""
+          ],
+          [
+            "reactor",
+            ""
+          ],
+          [
+            "reactor",
+            "delay"
+          ],
+          [
+            "reactor",
+            "spring"
+          ],
+          [
+            "reactor",
+            "delay"
+          ],
+          [
+            "reactor",
+            ""
+          ],
+          [
+            "reactor",
+            "spring"
+          ],
+          [
+            "reactor",
+            "delay"
+          ],
+          [
+            "reactor",
+            "delay"
+          ],
+          [
+            "reedie",
+            "spring"
+          ],
+          [
+            "reedie",
+            ""
+          ],
+          [
+            "reedie",
+            ""
+          ],
+          [
+            "reedie",
+            ""
+          ],
+          [
+            "reedie",
+            ""
+          ],
+          [
+            "reedie",
+            "spring"
+          ],
+          [
+            "reedie",
+            "delay"
+          ],
+          [
+            "reedie",
+            "spring"
+          ],
+          [
+            "reedie",
+            "delay"
+          ],
+          [
+            "reedie",
+            ""
+          ],
+          [
+            "reedie",
+            ""
+          ],
+          [
+            "reedie",
+            ""
+          ],
+          [
+            "sid",
+            ""
+          ],
+          [
+            "sid",
+            ""
+          ],
+          [
+            "sid",
+            ""
+          ],
+          [
+            "sid",
+            "warble"
+          ],
+          [
+            "sid",
+            "spring"
+          ],
+          [
+            "sid",
+            "spring"
+          ],
+          [
+            "sid",
+            ""
+          ],
+          [
+            "sid",
+            ""
+          ],
+          [
+            "sid",
+            "plate"
+          ],
+          [
+            "sid",
+            "delay"
+          ],
+          [
+            "sid",
+            "crush"
+          ],
+          [
+            "sid",
+            "spring"
+          ],
+          [
+            "snap",
+            ""
+          ],
+          [
+            "snap",
+            "delay"
+          ],
+          [
+            "snap",
+            "spring"
+          ],
+          [
+            "snap",
+            "spring"
+          ],
+          [
+            "snap",
+            "delay"
+          ],
+          [
+            "snap",
+            ""
+          ],
+          [
+            "snap",
+            ""
+          ],
+          [
+            "snap",
+            ""
+          ],
+          [
+            "snap",
+            ""
+          ],
+          [
+            "snap",
+            ""
+          ],
+          [
+            "snap",
+            ""
+          ],
+          [
+            "snap",
+            ""
+          ],
+          [
+            "strum",
+            ""
+          ],
+          [
+            "strum",
+            "delay"
+          ],
+          [
+            "strum",
+            "spring"
+          ],
+          [
+            "strum",
+            "delay"
+          ],
+          [
+            "strum",
+            ""
+          ],
+          [
+            "strum",
+            ""
+          ],
+          [
+            "strum",
+            "delay"
+          ],
+          [
+            "strum",
+            "spring"
+          ],
+          [
+            "strum",
+            ""
+          ],
+          [
+            "strum",
+            ""
+          ],
+          [
+            "strum",
+            "delay"
+          ],
+          [
+            "strum",
+            "spring"
+          ],
+          [
+            "vapora",
+            ""
+          ],
+          [
+            "vapora",
+            ""
+          ],
+          [
+            "vapora",
+            ""
+          ],
+          [
+            "vapora",
+            "juni chorus"
+          ],
+          [
+            "vapora",
+            ""
+          ],
+          [
+            "vapora",
+            "reverb"
+          ],
+          [
+            "vapora",
+            ""
+          ],
+          [
+            "vapora",
+            ""
+          ],
+          [
+            "vapora",
+            ""
+          ],
+          [
+            "vapora",
+            ""
+          ],
+          [
+            "vapora",
+            ""
+          ],
+          [
+            "vapora",
+            ""
+          ],
+          [
+            "vapora",
+            ""
+          ],
+          [
+            "vapora",
+            ""
+          ],
+          [
+            "vapora",
+            ""
+          ],
+          [
+            "vox",
+            ""
+          ],
+          [
+            "vox",
+            "spring"
+          ],
+          [
+            "vox",
+            "delay"
+          ],
+          [
+            "vox",
+            "phone"
+          ],
+          [
+            "vox",
+            "delay"
+          ],
+          [
+            "vox",
+            "phone"
+          ],
+          [
+            "vox",
+            "delay"
+          ],
+          [
+            "vox",
+            "spring"
+          ],
+          [
+            "vox",
+            ""
+          ],
+          [
+            "vox",
+            "delay"
+          ],
+          [
+            "vox",
+            ""
+          ],
+          [
+            "vox",
+            "spring"
+          ],
+          [
+            "windwood",
+            "delay"
+          ],
+          [
+            "windwood",
+            ""
+          ],
+          [
+            "windwood",
+            ""
+          ],
+          [
+            "windwood",
+            ""
+          ],
+          [
+            "windwood",
+            ""
+          ],
+          [
+            "windwood",
+            ""
+          ],
+          [
+            "windwood",
+            "spring"
+          ],
+          [
+            "windwood",
+            "spring"
+          ],
+          [
+            "windwood",
+            "delay"
+          ],
+          [
+            "windwood",
+            "spring"
+          ],
+          [
+            "windwood",
+            "spring"
+          ],
+          [
+            "windwood",
+            "delay"
+          ],
+          [
+            "yokai",
+            ""
+          ],
+          [
+            "yokai",
+            ""
+          ],
+          [
+            "yokai",
+            ""
+          ],
+          [
+            "yokai",
+            "delay"
+          ],
+          [
+            "yokai",
+            ""
+          ],
+          [
+            "yokai",
+            ""
+          ],
+          [
+            "yokai",
+            ""
+          ],
+          [
+            "yokai",
+            ""
+          ],
+          [
+            "yokai",
+            "spring"
+          ],
+          [
+            "yokai",
+            ""
+          ],
+          [
+            "yokai",
+            ""
+          ],
+          [
+            "yokai",
+            ""
+          ]
+        ]
+      },
+      "core": {
+        "start": 31457280,
+        "len": 735936,
+        "crc": 1234675653
+      }
+    }
+  },
+  "plugin_metadata": {
+    "schema": 1,
+    "complete": true,
+    "plugins": [
+      {
+        "name": "aether",
+        "savedName": "aether",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 9598,
+        "artCache": false,
+        "path": "content/aether.knl",
+        "packed": 8559
+      },
+      {
+        "name": "amp",
+        "savedName": "amp",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 152422,
+        "artCache": false,
+        "path": "content/amp.knl",
+        "packed": 77350
+      },
+      {
+        "name": "arc",
+        "savedName": "arc",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 19182,
+        "artCache": false,
+        "path": "content/arc.knl",
+        "packed": 8739
+      },
+      {
+        "name": "bark",
+        "savedName": "bark",
+        "kind": "feature",
+        "claims": [
+          "drum:bark"
+        ],
+        "claimsKnown": true,
+        "priority": 50,
+        "source": "knl",
+        "arena": 61758,
+        "artCache": true,
+        "path": "content/bark.knl",
+        "packed": 27964
+      },
+      {
+        "name": "bellows",
+        "savedName": "bellows",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 10374,
+        "artCache": false,
+        "path": "content/bellows.knl",
+        "packed": 6467
+      },
+      {
+        "name": "bloodmoon",
+        "savedName": "bloodmoon",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 4710,
+        "artCache": false,
+        "path": "content/bloodmoon.knl",
+        "packed": 4514
+      },
+      {
+        "name": "blot",
+        "savedName": "blot",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 10130,
+        "artCache": false,
+        "path": "content/blot.knl",
+        "packed": 6784
+      },
+      {
+        "name": "brassophone",
+        "savedName": "brassophone",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 36154,
+        "artCache": false,
+        "path": "content/brassophone.knl",
+        "packed": 21327
+      },
+      {
+        "name": "bubbler",
+        "savedName": "bubbler",
+        "kind": "fx",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 135334,
+        "artCache": false,
+        "path": "content/bubbler.knl",
+        "packed": 96081
+      },
+      {
+        "name": "c64arp",
+        "savedName": "c64arp",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 1000,
+        "source": "knl",
+        "arena": 10598,
+        "artCache": true,
+        "path": "content/c64arp.knl",
+        "packed": 10621
+      },
+      {
+        "name": "chimera",
+        "savedName": "chimera",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 55902,
+        "artCache": false,
+        "path": "content/chimera.knl",
+        "packed": 35362
+      },
+      {
+        "name": "chopunch",
+        "savedName": "chopunch",
+        "kind": "feature",
+        "claims": [
+          "key:tape:s6",
+          "key:mixer:s6"
+        ],
+        "claimsKnown": true,
+        "priority": 880,
+        "source": "knl",
+        "arena": 143378,
+        "artCache": false,
+        "path": "content/chopunch.knl",
+        "packed": 48750
+      },
+      {
+        "name": "chord",
+        "savedName": "chord",
+        "kind": "feature",
+        "claims": [
+          "kbarea:chords"
+        ],
+        "claimsKnown": true,
+        "priority": 200,
+        "source": "knl",
+        "arena": 96770,
+        "artCache": false,
+        "path": "content/chord.knl",
+        "packed": 57525
+      },
+      {
+        "name": "clouds",
+        "savedName": "clouds",
+        "kind": "fx",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 49446,
+        "artCache": false,
+        "path": "content/clouds.knl",
+        "packed": 23642
+      },
+      {
+        "name": "composer",
+        "savedName": "composer",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 1000,
+        "source": "knl",
+        "arena": 98718,
+        "artCache": false,
+        "path": "content/composer.knl",
+        "packed": 49256
+      },
+      {
+        "name": "countin",
+        "savedName": "countin",
+        "kind": "feature",
+        "claims": [
+          "tape.metro"
+        ],
+        "claimsKnown": true,
+        "priority": 420,
+        "source": "knl",
+        "arena": 10818,
+        "artCache": false,
+        "path": "content/countin.knl",
+        "packed": 8964
+      },
+      {
+        "name": "cross",
+        "savedName": "cross",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 19346,
+        "artCache": false,
+        "path": "content/cross.knl",
+        "packed": 12262
+      },
+      {
+        "name": "crush",
+        "savedName": "crush",
+        "kind": "fx",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 5790,
+        "artCache": false,
+        "path": "content/crush.knl",
+        "packed": 7607
+      },
+      {
+        "name": "dddd",
+        "savedName": "dddd",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 25742,
+        "artCache": false,
+        "path": "content/dddd.knl",
+        "packed": 6517
+      },
+      {
+        "name": "delayed",
+        "savedName": "delayed",
+        "kind": "fx",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 134886,
+        "artCache": false,
+        "path": "content/delayed.knl",
+        "packed": 91879
+      },
+      {
+        "name": "denoise",
+        "savedName": "denoise",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 900,
+        "source": "knl",
+        "arena": 58526,
+        "artCache": false,
+        "settings": [
+          {
+            "label": "MIC",
+            "type": "onoff",
+            "choices": [
+              "OFF",
+              "ON"
+            ],
+            "default": "OFF",
+            "restart": false,
+            "push": null
+          },
+          {
+            "label": "LINE IN",
+            "type": "onoff",
+            "choices": [
+              "OFF",
+              "ON"
+            ],
+            "default": "OFF",
+            "restart": false,
+            "push": null
+          },
+          {
+            "label": "RADIO",
+            "type": "onoff",
+            "choices": [
+              "OFF",
+              "ON"
+            ],
+            "default": "OFF",
+            "restart": false,
+            "push": null
+          },
+          {
+            "label": "USB AUDIO",
+            "type": "onoff",
+            "choices": [
+              "OFF",
+              "ON"
+            ],
+            "default": "OFF",
+            "restart": false,
+            "push": null
+          },
+          {
+            "label": "DENOISE",
+            "type": "choice",
+            "choices": [
+              "LOW",
+              "MID",
+              "HIGH"
+            ],
+            "default": "MID",
+            "restart": false,
+            "push": "HUM"
+          }
+        ],
+        "path": "content/denoise.knl",
+        "packed": 21606
+      },
+      {
+        "name": "dots",
+        "savedName": "dots",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 1000,
+        "source": "knl",
+        "arena": 103398,
+        "artCache": false,
+        "path": "content/dots.knl",
+        "packed": 16258
+      },
+      {
+        "name": "drift",
+        "savedName": "drift",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 108242,
+        "artCache": false,
+        "path": "content/drift.knl",
+        "packed": 41879
+      },
+      {
+        "name": "drumplus",
+        "savedName": "drum+",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 500,
+        "source": "knl",
+        "arena": 39722,
+        "artCache": false,
+        "path": "content/drumplus.knl",
+        "packed": 12940
+      },
+      {
+        "name": "elg",
+        "savedName": "elg",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 34366,
+        "artCache": true,
+        "path": "content/elg.knl",
+        "packed": 25138
+      },
+      {
+        "name": "engplus",
+        "savedName": "engplus",
+        "kind": "feature",
+        "claims": [
+          "stock:post"
+        ],
+        "claimsKnown": true,
+        "priority": 960,
+        "source": "knl",
+        "arena": 4674,
+        "artCache": false,
+        "path": "content/engplus.knl",
+        "packed": 2874
+      },
+      {
+        "name": "ente",
+        "savedName": "ente",
+        "kind": "fx",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 12606,
+        "artCache": false,
+        "path": "content/ente.knl",
+        "packed": 7703
+      },
+      {
+        "name": "euclid",
+        "savedName": "euclid",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 1000,
+        "source": "knl",
+        "arena": 23262,
+        "artCache": false,
+        "path": "content/euclid.knl",
+        "packed": 12949
+      },
+      {
+        "name": "eva",
+        "savedName": "eva",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 19726,
+        "artCache": false,
+        "path": "content/eva.knl",
+        "packed": 21703
+      },
+      {
+        "name": "fasterase",
+        "savedName": "fasterase",
+        "kind": "feature",
+        "claims": [
+          "tape.erase"
+        ],
+        "claimsKnown": true,
+        "priority": 430,
+        "source": "knl",
+        "arena": 838,
+        "artCache": false,
+        "path": "content/fasterase.knl",
+        "packed": 567
+      },
+      {
+        "name": "father",
+        "savedName": "father",
+        "kind": "fx",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 16138,
+        "artCache": false,
+        "path": "content/father.knl",
+        "packed": 15195
+      },
+      {
+        "name": "file",
+        "savedName": "file",
+        "kind": "feature",
+        "claims": [
+          "view:com"
+        ],
+        "claimsKnown": true,
+        "priority": 500,
+        "source": "knl",
+        "arena": 5642,
+        "artCache": false,
+        "cold": true,
+        "path": "content/file.knl",
+        "packed": 3759
+      },
+      {
+        "name": "fluke",
+        "savedName": "fluke",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 1000,
+        "source": "knl",
+        "arena": 75182,
+        "artCache": true,
+        "settings": [
+          {
+            "label": "GLOBAL KEY",
+            "type": "onoff",
+            "choices": [
+              "OFF",
+              "ON"
+            ],
+            "default": "ON",
+            "restart": false,
+            "push": null
+          },
+          {
+            "label": "DRUM KEYS",
+            "type": "choice",
+            "choices": [
+              "PREVIEW",
+              "TRANSPOSE"
+            ],
+            "default": "TRANSPOSE",
+            "restart": false,
+            "push": null
+          },
+          {
+            "label": "AUTOSTART",
+            "type": "choice",
+            "choices": [
+              "PLAY+REC",
+              "REC",
+              "OFF"
+            ],
+            "default": "REC",
+            "restart": false,
+            "push": null
+          },
+          {
+            "label": "HITS OVERLAY",
+            "type": "onoff",
+            "choices": [
+              "OFF",
+              "ON"
+            ],
+            "default": "ON",
+            "restart": false,
+            "push": null
+          },
+          {
+            "label": "LINK START/STOP",
+            "type": "onoff",
+            "choices": [
+              "OFF",
+              "ON"
+            ],
+            "default": "OFF",
+            "restart": false,
+            "push": null
+          }
+        ],
+        "path": "content/fluke.knl",
+        "packed": 34232
+      },
+      {
+        "name": "flux",
+        "savedName": "flux",
+        "kind": "feature",
+        "claims": [
+          "lfo:flux"
+        ],
+        "claimsKnown": true,
+        "priority": 520,
+        "source": "knl",
+        "arena": 19730,
+        "artCache": false,
+        "path": "content/flux.knl",
+        "packed": 8453
+      },
+      {
+        "name": "fmbell",
+        "savedName": "fmbell",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 1842,
+        "artCache": false,
+        "path": "content/fmbell.knl",
+        "packed": 2691
+      },
+      {
+        "name": "fxpresets",
+        "savedName": "fxpresets",
+        "kind": "feature",
+        "claims": [
+          "fx.presets"
+        ],
+        "claimsKnown": true,
+        "priority": 610,
+        "source": "knl",
+        "arena": 61598,
+        "artCache": false,
+        "cold": true,
+        "path": "content/fxpresets.knl",
+        "packed": 17688
+      },
+      {
+        "name": "gin",
+        "savedName": "gin",
+        "kind": "feature",
+        "claims": [
+          "drum:gin"
+        ],
+        "claimsKnown": true,
+        "priority": 50,
+        "source": "knl",
+        "arena": 421818,
+        "artCache": false,
+        "path": "content/gin.knl",
+        "packed": 118479
+      },
+      {
+        "name": "granular",
+        "savedName": "granular",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 41050,
+        "artCache": false,
+        "path": "content/granular.knl",
+        "packed": 23046
+      },
+      {
+        "name": "grids",
+        "savedName": "grids",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 1000,
+        "source": "knl",
+        "arena": 13770,
+        "artCache": false,
+        "path": "content/grids.knl",
+        "packed": 7295
+      },
+      {
+        "name": "grip",
+        "savedName": "grip",
+        "kind": "fx",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 12938,
+        "artCache": true,
+        "path": "content/grip.knl",
+        "packed": 8032
+      },
+      {
+        "name": "hail",
+        "savedName": "hail",
+        "kind": "fx",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 25926,
+        "artCache": true,
+        "path": "content/hail.knl",
+        "packed": 28441
+      },
+      {
+        "name": "hits",
+        "savedName": "hits",
+        "kind": "feature",
+        "claims": [
+          "drum:hits"
+        ],
+        "claimsKnown": true,
+        "priority": 50,
+        "source": "knl",
+        "arena": 72666,
+        "artCache": false,
+        "settings": [
+          {
+            "label": "DECIMATE",
+            "type": "choice",
+            "choices": [
+              "OFF",
+              "12 BIT",
+              "8 BIT",
+              "4 BIT"
+            ],
+            "default": "OFF",
+            "restart": false,
+            "push": null
+          }
+        ],
+        "path": "content/hits.knl",
+        "packed": 30122
+      },
+      {
+        "name": "hold",
+        "savedName": "hold",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 1000,
+        "source": "knl",
+        "arena": 14186,
+        "artCache": false,
+        "path": "content/hold.knl",
+        "packed": 8294
+      },
+      {
+        "name": "hollowsaint",
+        "savedName": "hollowsaint",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 37438,
+        "artCache": false,
+        "path": "content/hollowsaint.knl",
+        "packed": 18267
+      },
+      {
+        "name": "humanize",
+        "savedName": "humanize",
+        "kind": "feature",
+        "claims": [
+          "note:take",
+          "key:drum:shift+t2"
+        ],
+        "claimsKnown": true,
+        "priority": 960,
+        "source": "knl",
+        "arena": 26362,
+        "artCache": false,
+        "path": "content/humanize.knl",
+        "packed": 14927
+      },
+      {
+        "name": "hvnsg8s",
+        "savedName": "hvnsg8s",
+        "kind": "feature",
+        "claims": [
+          "lfo:hvnsg8s"
+        ],
+        "claimsKnown": true,
+        "priority": 500,
+        "source": "knl",
+        "arena": 161530,
+        "artCache": false,
+        "path": "content/hvnsg8s.knl",
+        "packed": 34303
+      },
+      {
+        "name": "in_a_room",
+        "savedName": "in a room",
+        "kind": "fx",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 20002,
+        "artCache": false,
+        "path": "content/in_a_room.knl",
+        "packed": 12865
+      },
+      {
+        "name": "infekt",
+        "savedName": "infekt",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 399402,
+        "artCache": true,
+        "path": "content/infekt.knl",
+        "packed": 281110
+      },
+      {
+        "name": "infekt_fx",
+        "savedName": "infekt fx",
+        "kind": "fx",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 120714,
+        "artCache": false,
+        "path": "content/infekt_fx.knl",
+        "packed": 65055
+      },
+      {
+        "name": "juni",
+        "savedName": "juni",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 37518,
+        "artCache": true,
+        "path": "content/juni.knl",
+        "packed": 26706
+      },
+      {
+        "name": "juni_chorus",
+        "savedName": "juni chorus",
+        "kind": "fx",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 21078,
+        "artCache": true,
+        "path": "content/juni_chorus.knl",
+        "packed": 12279
+      },
+      {
+        "name": "kaze",
+        "savedName": "kaze",
+        "kind": "fx",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 202074,
+        "artCache": false,
+        "path": "content/kaze.knl",
+        "packed": 79017
+      },
+      {
+        "name": "keyvel",
+        "savedName": "keyvel",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 1000,
+        "source": "knl",
+        "arena": 4610,
+        "artCache": false,
+        "settings": [
+          {
+            "label": "VELOCITY",
+            "type": "number",
+            "choices": [
+              "1",
+              "16"
+            ],
+            "default": "8",
+            "restart": false,
+            "push": null
+          },
+          {
+            "label": "CURVE",
+            "type": "choice",
+            "choices": [
+              "SOFT",
+              "LINEAR",
+              "HARD"
+            ],
+            "default": "LINEAR",
+            "restart": false,
+            "push": null
+          },
+          {
+            "label": "MIN VELOCITY",
+            "type": "number",
+            "choices": [
+              "0",
+              "120"
+            ],
+            "default": "16",
+            "restart": false,
+            "push": null
+          }
+        ],
+        "path": "content/keyvel.knl",
+        "packed": 4037
+      },
+      {
+        "name": "latch",
+        "savedName": "latch",
+        "kind": "feature",
+        "claims": [
+          "key:synth:t2+orange",
+          "key:synth:shift+t2+green"
+        ],
+        "claimsKnown": true,
+        "priority": 950,
+        "source": "knl",
+        "arena": 4962,
+        "artCache": false,
+        "path": "content/latch.knl",
+        "packed": 2904
+      },
+      {
+        "name": "lineclock",
+        "savedName": "lineclock",
+        "kind": "feature",
+        "claims": [
+          "key:tempo:shift+blue-push",
+          "key:tempo:shift+green-push",
+          "key:tempo:shift+white",
+          "key:tempo:shift+white-push",
+          "key:tempo:shift+red",
+          "input:observer"
+        ],
+        "claimsKnown": true,
+        "priority": 1000,
+        "source": "knl",
+        "arena": 10302,
+        "artCache": false,
+        "path": "content/lineclock.knl",
+        "packed": 7051
+      },
+      {
+        "name": "ludwig",
+        "savedName": "ludwig",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 807518,
+        "artCache": true,
+        "path": "content/ludwig.knl",
+        "packed": 486234
+      },
+      {
+        "name": "markers",
+        "savedName": "markers",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 400,
+        "source": "knl",
+        "arena": 6910,
+        "artCache": false,
+        "path": "content/markers.knl",
+        "packed": 4543
+      },
+      {
+        "name": "mbira",
+        "savedName": "mbira",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 23730,
+        "artCache": true,
+        "path": "content/mbira.knl",
+        "packed": 15057
+      },
+      {
+        "name": "midicc",
+        "savedName": "midicc",
+        "kind": "feature",
+        "claims": [
+          "midi:cc53-60",
+          "midi:cc72-79"
+        ],
+        "claimsKnown": true,
+        "priority": 1000,
+        "source": "knl",
+        "arena": 294,
+        "artCache": false,
+        "path": "content/midicc.knl",
+        "packed": 330
+      },
+      {
+        "name": "midiseq",
+        "savedName": "midiseq",
+        "kind": "feature",
+        "claims": [
+          "view:seqtape"
+        ],
+        "claimsKnown": true,
+        "priority": 1000,
+        "source": "knl",
+        "arena": 37130,
+        "artCache": false,
+        "path": "content/midiseq.knl",
+        "packed": 16904
+      },
+      {
+        "name": "mince",
+        "savedName": "mince",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 1000,
+        "source": "knl",
+        "arena": 124570,
+        "artCache": false,
+        "settings": [
+          {
+            "label": "STEPS",
+            "type": "number",
+            "choices": [
+              "1",
+              "64"
+            ],
+            "default": "32",
+            "restart": false,
+            "push": null
+          }
+        ],
+        "path": "content/mince.knl",
+        "packed": 25206
+      },
+      {
+        "name": "mixtur",
+        "savedName": "mixtur",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 6418,
+        "artCache": false,
+        "path": "content/mixtur.knl",
+        "packed": 5616
+      },
+      {
+        "name": "moai",
+        "savedName": "moai",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 56262,
+        "artCache": false,
+        "path": "content/moai.knl",
+        "packed": 30327
+      },
+      {
+        "name": "monolit",
+        "savedName": "monolit",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 14170,
+        "artCache": false,
+        "path": "content/monolit.knl",
+        "packed": 7683
+      },
+      {
+        "name": "morph",
+        "savedName": "morph",
+        "kind": "feature",
+        "claims": [
+          "lfo:morph"
+        ],
+        "claimsKnown": true,
+        "priority": 530,
+        "source": "knl",
+        "arena": 45326,
+        "artCache": false,
+        "path": "content/morph.knl",
+        "packed": 33333
+      },
+      {
+        "name": "naming",
+        "savedName": "naming",
+        "kind": "feature",
+        "claims": [
+          "snapshot.save",
+          "key:browser:white",
+          "key:browser:shift+white",
+          "key:browser:red",
+          "key:browser:turn"
+        ],
+        "claimsKnown": true,
+        "priority": 600,
+        "source": "knl",
+        "arena": 12974,
+        "artCache": false,
+        "cold": true,
+        "settings": [
+          {
+            "label": "RENAME",
+            "type": "choice",
+            "choices": [
+              "GRID",
+              "IN PLACE"
+            ],
+            "default": "GRID",
+            "restart": false,
+            "push": null
+          }
+        ],
+        "path": "content/naming.knl",
+        "packed": 9443
+      },
+      {
+        "name": "nostromo",
+        "savedName": "nostromo",
+        "kind": "fx",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 52650,
+        "artCache": false,
+        "path": "content/nostromo.knl",
+        "packed": 31566
+      },
+      {
+        "name": "oblique",
+        "savedName": "oblique",
+        "kind": "feature",
+        "claims": [
+          "view:oblique"
+        ],
+        "claimsKnown": true,
+        "priority": 1000,
+        "source": "knl",
+        "arena": 13658,
+        "artCache": false,
+        "cold": true,
+        "path": "content/oblique.knl",
+        "packed": 5885
+      },
+      {
+        "name": "oracle",
+        "savedName": "oracle",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 1000,
+        "source": "knl",
+        "arena": 12834,
+        "artCache": false,
+        "path": "content/oracle.knl",
+        "packed": 8671
+      },
+      {
+        "name": "outatime",
+        "savedName": "outatime",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 34446,
+        "artCache": true,
+        "path": "content/outatime.knl",
+        "packed": 32103
+      },
+      {
+        "name": "oxbow",
+        "savedName": "oxbow",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 24642,
+        "artCache": false,
+        "path": "content/oxbow.knl",
+        "packed": 18072
+      },
+      {
+        "name": "palme",
+        "savedName": "palme",
+        "kind": "fx",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 12810,
+        "artCache": false,
+        "path": "content/palme.knl",
+        "packed": 8313
+      },
+      {
+        "name": "peal",
+        "savedName": "peal",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 1000,
+        "source": "knl",
+        "arena": 12462,
+        "artCache": false,
+        "path": "content/peal.knl",
+        "packed": 8358
+      },
+      {
+        "name": "perform",
+        "savedName": "perform",
+        "kind": "feature",
+        "claims": [
+          "key:tape:s4",
+          "key:tape:s5",
+          "key:tape:s6",
+          "key:tape:s7",
+          "key:tape:s8",
+          "key:mixer:s4",
+          "key:mixer:s5",
+          "key:mixer:s6",
+          "out:post"
+        ],
+        "claimsKnown": true,
+        "priority": 500,
+        "source": "knl",
+        "arena": 14214,
+        "artCache": false,
+        "settings": [
+          {
+            "label": "KEY 4",
+            "type": "choice",
+            "choices": [
+              "TAPE STOP",
+              "ROLL 1/4",
+              "ROLL 1/8",
+              "ROLL 1/16",
+              "ROLL 1/32",
+              "BRAKE BEAT",
+              "BRAKE BAR",
+              "REV BEAT",
+              "REV BAR",
+              "GATE 1/8",
+              "GATE 1/16",
+              "LP SWEEP",
+              "HP SWEEP",
+              "MEMO"
+            ],
+            "default": "TAPE STOP",
+            "restart": false,
+            "push": null
+          },
+          {
+            "label": "KEY 5",
+            "type": "choice",
+            "choices": [
+              "TAPE REV",
+              "ROLL 1/4",
+              "ROLL 1/8",
+              "ROLL 1/16",
+              "ROLL 1/32",
+              "BRAKE BEAT",
+              "BRAKE BAR",
+              "REV BEAT",
+              "REV BAR",
+              "GATE 1/8",
+              "GATE 1/16",
+              "LP SWEEP",
+              "HP SWEEP",
+              "MEMO"
+            ],
+            "default": "TAPE REV",
+            "restart": false,
+            "push": null
+          },
+          {
+            "label": "KEY 6",
+            "type": "choice",
+            "choices": [
+              "STUTTER",
+              "ROLL 1/4",
+              "ROLL 1/8",
+              "ROLL 1/16",
+              "ROLL 1/32",
+              "BRAKE BEAT",
+              "BRAKE BAR",
+              "REV BEAT",
+              "REV BAR",
+              "GATE 1/8",
+              "GATE 1/16",
+              "LP SWEEP",
+              "HP SWEEP",
+              "MEMO"
+            ],
+            "default": "STUTTER",
+            "restart": false,
+            "push": null
+          },
+          {
+            "label": "KEY 7",
+            "type": "choice",
+            "choices": [
+              "MEMO 1",
+              "ROLL 1/4",
+              "ROLL 1/8",
+              "ROLL 1/16",
+              "ROLL 1/32",
+              "BRAKE BEAT",
+              "BRAKE BAR",
+              "REV BEAT",
+              "REV BAR",
+              "GATE 1/8",
+              "GATE 1/16",
+              "LP SWEEP",
+              "HP SWEEP"
+            ],
+            "default": "MEMO 1",
+            "restart": false,
+            "push": null
+          },
+          {
+            "label": "KEY 8",
+            "type": "choice",
+            "choices": [
+              "MEMO 2",
+              "ROLL 1/4",
+              "ROLL 1/8",
+              "ROLL 1/16",
+              "ROLL 1/32",
+              "BRAKE BEAT",
+              "BRAKE BAR",
+              "REV BEAT",
+              "REV BAR",
+              "GATE 1/8",
+              "GATE 1/16",
+              "LP SWEEP",
+              "HP SWEEP"
+            ],
+            "default": "MEMO 2",
+            "restart": false,
+            "push": null
+          }
+        ],
+        "path": "content/perform.knl",
+        "packed": 9532
+      },
+      {
+        "name": "pew",
+        "savedName": "pew",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 18850,
+        "artCache": true,
+        "path": "content/pew.knl",
+        "packed": 17899
+      },
+      {
+        "name": "pinboard",
+        "savedName": "pinboard",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 33782,
+        "artCache": true,
+        "path": "content/pinboard.knl",
+        "packed": 19821
+      },
+      {
+        "name": "pitch_dly",
+        "savedName": "pitch dly",
+        "kind": "fx",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 22350,
+        "artCache": false,
+        "path": "content/pitch_dly.knl",
+        "packed": 17682
+      },
+      {
+        "name": "plate",
+        "savedName": "plate",
+        "kind": "fx",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 27942,
+        "artCache": true,
+        "path": "content/plate.knl",
+        "packed": 13686
+      },
+      {
+        "name": "platter",
+        "savedName": "platter",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 807290,
+        "artCache": true,
+        "path": "content/platter.knl",
+        "packed": 531741
+      },
+      {
+        "name": "ploc",
+        "savedName": "ploc",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 26654,
+        "artCache": true,
+        "path": "content/ploc.knl",
+        "packed": 15686
+      },
+      {
+        "name": "punch",
+        "savedName": "punch",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 410,
+        "source": "knl",
+        "arena": 4466,
+        "artCache": false,
+        "settings": [
+          {
+            "label": "PUNCH GRID",
+            "type": "choice",
+            "choices": [
+              "BAR",
+              "1/4",
+              "1/8",
+              "1/16"
+            ],
+            "default": "BAR",
+            "restart": false,
+            "push": null
+          }
+        ],
+        "path": "content/punch.knl",
+        "packed": 3435
+      },
+      {
+        "name": "quad",
+        "savedName": "quad",
+        "kind": "feature",
+        "claims": [
+          "lfo:quad",
+          "lfo:pond"
+        ],
+        "claimsKnown": true,
+        "priority": 500,
+        "source": "knl",
+        "arena": 25078,
+        "artCache": false,
+        "path": "content/quad.knl",
+        "packed": 15466
+      },
+      {
+        "name": "quant",
+        "savedName": "quant",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 150,
+        "source": "knl",
+        "arena": 28434,
+        "artCache": false,
+        "path": "content/quant.knl",
+        "packed": 8573
+      },
+      {
+        "name": "rackverb",
+        "savedName": "rackverb",
+        "kind": "fx",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 58102,
+        "artCache": false,
+        "path": "content/rackverb.knl",
+        "packed": 30787
+      },
+      {
+        "name": "randomiser",
+        "savedName": "randomiser",
+        "kind": "feature",
+        "claims": [
+          "key:synth:shift+drop",
+          "key:synth:shift+lift"
+        ],
+        "claimsKnown": true,
+        "priority": 600,
+        "source": "knl",
+        "arena": 53654,
+        "artCache": false,
+        "cold": true,
+        "settings": [
+          {
+            "label": "SYNTH",
+            "type": "onoff",
+            "choices": [
+              "OFF",
+              "ON"
+            ],
+            "default": "ON",
+            "restart": false,
+            "push": null
+          },
+          {
+            "label": "ENV",
+            "type": "onoff",
+            "choices": [
+              "OFF",
+              "ON"
+            ],
+            "default": "ON",
+            "restart": false,
+            "push": null
+          },
+          {
+            "label": "LFO",
+            "type": "choice",
+            "choices": [
+              "OFF",
+              "KEEP TYPE",
+              "NEW TYPE"
+            ],
+            "default": "NEW TYPE",
+            "restart": false,
+            "push": null
+          },
+          {
+            "label": "FX",
+            "type": "choice",
+            "choices": [
+              "OFF",
+              "KEEP TYPE",
+              "NEW TYPE"
+            ],
+            "default": "NEW TYPE",
+            "restart": false,
+            "push": null
+          },
+          {
+            "label": "MODE",
+            "type": "choice",
+            "choices": [
+              "RANDOM",
+              "LEARNED"
+            ],
+            "default": "RANDOM",
+            "restart": false,
+            "push": null
+          }
+        ],
+        "path": "content/randomiser.knl",
+        "packed": 32404
+      },
+      {
+        "name": "reactor",
+        "savedName": "reactor",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 17158,
+        "artCache": false,
+        "path": "content/reactor.knl",
+        "packed": 14817
+      },
+      {
+        "name": "reedie",
+        "savedName": "reedie",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 74114,
+        "artCache": false,
+        "path": "content/reedie.knl",
+        "packed": 9900
+      },
+      {
+        "name": "reverb",
+        "savedName": "reverb",
+        "kind": "fx",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 4414,
+        "artCache": false,
+        "path": "content/reverb.knl",
+        "packed": 11189
+      },
+      {
+        "name": "samplerplus",
+        "savedName": "samplerplus",
+        "kind": "feature",
+        "claims": [
+          "sampler:synth"
+        ],
+        "claimsKnown": true,
+        "priority": 550,
+        "source": "knl",
+        "arena": 41466,
+        "artCache": false,
+        "path": "content/samplerplus.knl",
+        "packed": 16514
+      },
+      {
+        "name": "sampletools",
+        "savedName": "sampletools",
+        "kind": "feature",
+        "claims": [
+          "key:synth:white",
+          "key:synth:shift+white",
+          "key:synth:blue",
+          "key:synth:shift+green",
+          "key:synth:orange",
+          "key:drum:white",
+          "key:drum:shift+white",
+          "key:drum:orange"
+        ],
+        "claimsKnown": true,
+        "priority": 600,
+        "source": "knl",
+        "arena": 25414,
+        "artCache": false,
+        "cold": true,
+        "path": "content/sampletools.knl",
+        "packed": 15476
+      },
+      {
+        "name": "scale",
+        "savedName": "scale",
+        "kind": "feature",
+        "claims": [
+          "kbarea:scale"
+        ],
+        "claimsKnown": true,
+        "priority": 100,
+        "source": "knl",
+        "arena": 25370,
+        "artCache": false,
+        "path": "content/scale.knl",
+        "packed": 11960
+      },
+      {
+        "name": "scenes",
+        "savedName": "scenes",
+        "kind": "feature",
+        "claims": [
+          "key:tape:tape+s1",
+          "key:tape:tape+s2",
+          "key:tape:tape+s3",
+          "key:tape:tape+s4",
+          "key:tape:tape+s5",
+          "key:tape:tape+s6",
+          "key:tape:tape+s7",
+          "key:tape:tape+s8",
+          "key:tape:tape+shift",
+          "key:tape:scenes+blue-turn",
+          "key:tape:scenes+shift+orange"
+        ],
+        "claimsKnown": true,
+        "priority": 445,
+        "source": "knl",
+        "arena": 72622,
+        "artCache": false,
+        "cold": true,
+        "settings": [
+          {
+            "label": "SCENE MIXER",
+            "type": "onoff",
+            "choices": [
+              "OFF",
+              "ON"
+            ],
+            "default": "OFF",
+            "restart": false,
+            "push": null
+          }
+        ],
+        "path": "content/scenes.knl",
+        "packed": 11472
+      },
+      {
+        "name": "sid",
+        "savedName": "sid",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 23978,
+        "artCache": false,
+        "path": "content/sid.knl",
+        "packed": 16504
+      },
+      {
+        "name": "sister",
+        "savedName": "sister",
+        "kind": "fx",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 38866,
+        "artCache": true,
+        "path": "content/sister.knl",
+        "packed": 23782
+      },
+      {
+        "name": "sketchplus",
+        "savedName": "sketchplus",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 250,
+        "source": "knl",
+        "arena": 221950,
+        "artCache": true,
+        "path": "content/sketchplus.knl",
+        "packed": 30953
+      },
+      {
+        "name": "smartchop",
+        "savedName": "smartchop",
+        "kind": "feature",
+        "claims": [
+          "key:drum:shift+blue"
+        ],
+        "claimsKnown": true,
+        "priority": 590,
+        "source": "knl",
+        "arena": 53306,
+        "artCache": false,
+        "cold": true,
+        "path": "content/smartchop.knl",
+        "packed": 42847
+      },
+      {
+        "name": "snap",
+        "savedName": "snap",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 65338,
+        "artCache": false,
+        "path": "content/snap.knl",
+        "packed": 21139
+      },
+      {
+        "name": "snowglobe",
+        "savedName": "snowglobe",
+        "kind": "fx",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 4350,
+        "artCache": false,
+        "path": "content/snowglobe.knl",
+        "packed": 5795
+      },
+      {
+        "name": "steve",
+        "savedName": "steve",
+        "kind": "fx",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 11938,
+        "artCache": false,
+        "path": "content/steve.knl",
+        "packed": 7245
+      },
+      {
+        "name": "strip",
+        "savedName": "strip",
+        "kind": "feature",
+        "claims": [
+          "key:mixer:shift+t2",
+          "key:synth-fx:shift+t2",
+          "key:drum-fx:shift+t2",
+          "key:mixer-fx:shift+t2",
+          "bus:insert",
+          "tape:insert"
+        ],
+        "claimsKnown": true,
+        "priority": 1100,
+        "source": "knl",
+        "arena": 56698,
+        "artCache": false,
+        "path": "content/strip.knl",
+        "packed": 34113
+      },
+      {
+        "name": "strum",
+        "savedName": "strum",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 265394,
+        "artCache": false,
+        "path": "content/strum.knl",
+        "packed": 176895
+      },
+      {
+        "name": "stutter",
+        "savedName": "stutter",
+        "kind": "fx",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 5034,
+        "artCache": true,
+        "path": "content/stutter.knl",
+        "packed": 14264
+      },
+      {
+        "name": "supersaw",
+        "savedName": "supersaw",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 5450,
+        "artCache": false,
+        "path": "content/supersaw.knl",
+        "packed": 4994
+      },
+      {
+        "name": "sysmon",
+        "savedName": "sysmon",
+        "kind": "feature",
+        "claims": [
+          "page:t1"
+        ],
+        "claimsKnown": true,
+        "priority": 1000,
+        "source": "knl",
+        "arena": 20398,
+        "artCache": false,
+        "cold": true,
+        "path": "content/sysmon.knl",
+        "packed": 10011
+      },
+      {
+        "name": "taffy",
+        "savedName": "taffy",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 21726,
+        "artCache": true,
+        "path": "content/taffy.knl",
+        "packed": 15494
+      },
+      {
+        "name": "tape",
+        "savedName": "tape",
+        "kind": "fx",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 8082,
+        "artCache": false,
+        "path": "content/tape.knl",
+        "packed": 6826
+      },
+      {
+        "name": "tapeedit",
+        "savedName": "tapeedit",
+        "kind": "feature",
+        "claims": [
+          "key:tape:tape+scissors"
+        ],
+        "claimsKnown": true,
+        "priority": 450,
+        "source": "knl",
+        "arena": 33546,
+        "artCache": false,
+        "path": "content/tapeedit.knl",
+        "packed": 16948
+      },
+      {
+        "name": "tapes",
+        "savedName": "tapes",
+        "kind": "feature",
+        "claims": [
+          "key:tape:tape+t1",
+          "key:tape:tape+t2",
+          "key:tape:tape+t3",
+          "key:tape:tape+t4"
+        ],
+        "claimsKnown": true,
+        "priority": 440,
+        "source": "knl",
+        "arena": 4534,
+        "artCache": false,
+        "path": "content/tapes.knl",
+        "packed": 2812
+      },
+      {
+        "name": "tilttwist",
+        "savedName": "tilttwist",
+        "kind": "feature",
+        "claims": [
+          "lfo:tilt",
+          "lfo:twist"
+        ],
+        "claimsKnown": true,
+        "priority": 540,
+        "source": "knl",
+        "arena": 56494,
+        "artCache": false,
+        "path": "content/tilttwist.knl",
+        "packed": 22592
+      },
+      {
+        "name": "tine",
+        "savedName": "tine",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 778990,
+        "artCache": false,
+        "path": "content/tine.knl",
+        "packed": 514050
+      },
+      {
+        "name": "trail",
+        "savedName": "trail",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 1000,
+        "source": "knl",
+        "arena": 20126,
+        "artCache": false,
+        "path": "content/trail.knl",
+        "packed": 12903
+      },
+      {
+        "name": "trigguard",
+        "savedName": "trigguard",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 1000,
+        "source": "knl",
+        "arena": 2434,
+        "artCache": false,
+        "cold": true,
+        "settings": [
+          {
+            "label": "TRIG GUARD",
+            "type": "number",
+            "choices": [
+              "10",
+              "300"
+            ],
+            "default": "50",
+            "restart": false,
+            "push": null
+          },
+          {
+            "label": "WINDOWS",
+            "type": "choice",
+            "choices": [
+              "PER NOTE",
+              "ALL"
+            ],
+            "default": "PER NOTE",
+            "restart": false,
+            "push": null
+          },
+          {
+            "label": "HOLD RELEASE",
+            "type": "onoff",
+            "choices": [
+              "OFF",
+              "ON"
+            ],
+            "default": "ON",
+            "restart": false,
+            "push": null
+          }
+        ],
+        "path": "content/trigguard.knl",
+        "packed": 2155
+      },
+      {
+        "name": "undo",
+        "savedName": "undo",
+        "kind": "feature",
+        "claims": [
+          "key:tape:tape+left",
+          "key:tape:tape+right",
+          "key:tape:tape+shift+drop",
+          "key:tape:shift+drop",
+          "key:tape:tape+drop",
+          "key:tape:tape+lift"
+        ],
+        "claimsKnown": true,
+        "priority": 450,
+        "source": "knl",
+        "arena": 16534,
+        "artCache": false,
+        "path": "content/undo.knl",
+        "packed": 11084
+      },
+      {
+        "name": "vapora",
+        "savedName": "vapora",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 477270,
+        "artCache": false,
+        "path": "content/vapora.knl",
+        "packed": 391631
+      },
+      {
+        "name": "vox",
+        "savedName": "vox",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 44246,
+        "artCache": false,
+        "path": "content/vox.knl",
+        "packed": 18165
+      },
+      {
+        "name": "warble",
+        "savedName": "warble",
+        "kind": "fx",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 6714,
+        "artCache": true,
+        "path": "content/warble.knl",
+        "packed": 20988
+      },
+      {
+        "name": "washer",
+        "savedName": "washer",
+        "kind": "fx",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 15874,
+        "artCache": false,
+        "path": "content/washer.knl",
+        "packed": 4531
+      },
+      {
+        "name": "wavetable",
+        "savedName": "wavetable",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 28718,
+        "artCache": true,
+        "path": "content/wavetable.knl",
+        "packed": 23826
+      },
+      {
+        "name": "windwood",
+        "savedName": "windwood",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 49274,
+        "artCache": false,
+        "path": "content/windwood.knl",
+        "packed": 20749
+      },
+      {
+        "name": "yokai",
+        "savedName": "yokai",
+        "kind": "synth",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": null,
+        "source": "knl",
+        "arena": 905090,
+        "artCache": false,
+        "path": "content/yokai.knl",
+        "packed": 168263
+      }
+    ],
+    "builtins": [
+      {
+        "name": "kbarea",
+        "kind": "feature",
+        "claims": [
+          "key:synth:shift+synth",
+          "key:drum:shift+drum"
+        ],
+        "claimsKnown": true,
+        "priority": 20,
+        "source": "builtin"
+      },
+      {
+        "name": "radio",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 900,
+        "source": "builtin"
+      },
+      {
+        "name": "seqpre",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 20,
+        "source": "builtin"
+      },
+      {
+        "name": "settings",
+        "kind": "feature",
+        "claims": [
+          "page:t3"
+        ],
+        "claimsKnown": true,
+        "priority": 1000,
+        "source": "builtin"
+      },
+      {
+        "name": "sustain",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 1900,
+        "source": "builtin"
+      },
+      {
+        "name": "tapemidi",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 2000,
+        "source": "builtin"
+      },
+      {
+        "name": "tuner",
+        "kind": "feature",
+        "claims": [
+          "pitch:table",
+          "kbarea:tuner"
+        ],
+        "claimsKnown": true,
+        "priority": 30,
+        "source": "builtin"
+      }
+    ]
+  },
+  "plugin_arena": {
+    "fixed": 200704,
+    "per_file": 1024,
+    "align": 16384,
+    "max": 6291456,
+    "art_cache": 196608,
+    "art_cold": 1,
+    "cold_size": 1572864,
+    "ss_layer": 73728,
+    "col_lut": 131072,
+    "budget_pct": 100
+  },
+  "core": {
+    "start": 31457280,
+    "len": 735936,
+    "crc": 1234675653
+  },
+  "plugin_max": 1048576,
+  "cores_sha256": "db254720f6696caf77bf7265889c6904fd39085998557e961a5efa487b59cc76"
+}

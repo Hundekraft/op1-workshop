@@ -1,0 +1,1688 @@
+{
+ "schema": 1,
+ "source": "https://oplug1.dev",
+ "date": "2026-12-20",
+ "note": "oplug1.dev plugins the workshop lists; the files are fetched from oplug1 when ticked (tools/firmware/oplug1.py, web/firmware/oplug1.js). replaces: the former bundled files, fetched from oplug1 on the catalog cards (active true) or still bundled (active false)",
+ "plugins": [
+  {
+   "owner": "lsf",
+   "slug": "bitsy",
+   "page": "https://oplug1.dev/lsf/bitsy/",
+   "name": "Bitsy",
+   "by": "lessavyfav",
+   "oplug1_type": "Effects",
+   "category": "effects",
+   "type": "Delay & loop",
+   "line": "a lo-fi delay whose echoes stutter, skip and flip with the bits you set",
+   "summary": "A lo-fi delay whose read head is wired through logic gates: echoes stutter, skip, flip and buzz in time with the bits you set.",
+   "licence": "GPL 3.0 or later",
+   "version": "v0.12",
+   "file": {
+    "name": "bitsy.knl",
+    "format": "knl",
+    "size": 20868,
+    "sha256": "8d9b5daf5d63562695418f96430db2eedd977662109ffda5f304779531354077",
+    "d_url": "https://oplug1.dev/d/264/bitsy.knl",
+    "op1_name": "bitsy",
+    "arena": 72826
+   },
+   "cover": "oplug1/lsf-bitsy.webp",
+   "date": "2026-12-17",
+   "since": "3.4"
+  },
+  {
+   "owner": "lsf",
+   "slug": "woof",
+   "page": "https://oplug1.dev/lsf/woof/",
+   "name": "Woof",
+   "by": "lessavyfav",
+   "oplug1_type": "Effects",
+   "category": "effects",
+   "type": "Drive & colour",
+   "line": "overdrive, distortion and fuzz in seven models, from tape grit to a whining feedback loop",
+   "summary": "Overdrive, distortion and fuzz in seven models, from tape grit to a feedback loop that whines and chokes, plus a bit mangler.",
+   "licence": "GPL 3.0 or later",
+   "version": "v0.25",
+   "file": {
+    "name": "woof.knl",
+    "format": "knl",
+    "size": 93068,
+    "sha256": "f4d5b941109a8a97045801792d54f63fdc6daa92070aca977be0ff3f731e9186",
+    "d_url": "https://oplug1.dev/d/263/woof.knl",
+    "op1_name": "woof",
+    "arena": 112938
+   },
+   "cover": "oplug1/lsf-woof.webp",
+   "date": "2026-12-17",
+   "since": "3.4"
+  },
+  {
+   "owner": "grifty",
+   "slug": "uz1",
+   "page": "https://oplug1.dev/grifty/uz1/",
+   "name": "UZ1",
+   "by": "grifty",
+   "oplug1_type": "Synth engines",
+   "category": "synths",
+   "type": "Drums",
+   "line": "a sample player that ratchets its hits",
+   "summary": "Racheting Sample Player",
+   "licence": "GPL 3.0 or later",
+   "version": "v0.3.10",
+   "file": {
+    "name": "uz1.knl",
+    "format": "knl",
+    "size": 40172,
+    "sha256": "98a17d7ad8b6b73334c9ca53f4e94f997e308002589b04508f6aa499e24dbee7",
+    "d_url": "https://oplug1.dev/d/203/uz1.knl",
+    "op1_name": "uz1",
+    "arena": 40822
+   },
+   "cover": "oplug1/grifty-uz1.webp",
+   "date": "2026-11-29",
+   "since": "3.4"
+  },
+  {
+   "owner": "grifty",
+   "slug": "tyr8",
+   "page": "https://oplug1.dev/grifty/tyr8/",
+   "name": "TYR8",
+   "by": "grifty",
+   "oplug1_type": "Synth engines",
+   "category": "synths",
+   "type": "Drums",
+   "line": "an 808-style kick drum synth",
+   "summary": "808-style Kick Drum Synth",
+   "licence": "GPL 3.0 or later",
+   "version": "0.9.40",
+   "file": {
+    "name": "tyr8.knl",
+    "format": "knl",
+    "size": 62196,
+    "sha256": "3031eace471d079ecd0368b4ddb2e0d7ff04208589ad6bc79b0f67280fd3fdd1",
+    "d_url": "https://oplug1.dev/d/200/tyr8.knl",
+    "op1_name": "tyr8",
+    "arena": 57006
+   },
+   "cover": "oplug1/grifty-tyr8.webp",
+   "date": "2026-11-29",
+   "since": "3.4"
+  },
+  {
+   "owner": "coldsoldr",
+   "slug": "ensemble",
+   "page": "https://oplug1.dev/coldsoldr/ensemble/",
+   "name": "ensemble",
+   "by": "coldsoldr",
+   "oplug1_type": "Effects",
+   "category": "effects",
+   "type": "Modulation",
+   "line": "a stereo chorus that turns into a string ensemble",
+   "summary": "A stereo chorus that morphs into a string ensemble.",
+   "licence": "GPL 3.0 or later",
+   "version": "0.4",
+   "file": {
+    "name": "ensemble.knl",
+    "format": "knl",
+    "size": 27592,
+    "sha256": "e850d338ab21410698e4e1b7b91a05f224e3da8d110c51b279ed1f9c6f06391d",
+    "d_url": "https://oplug1.dev/d/194/ensemble.knl",
+    "op1_name": "ensemble",
+    "arena": 15674
+   },
+   "cover": "oplug1/coldsoldr-ensemble.webp",
+   "date": "2026-11-29",
+   "since": "3.4"
+  },
+  {
+   "owner": "coldsoldr",
+   "slug": "freq-shift",
+   "page": "https://oplug1.dev/coldsoldr/freq-shift/",
+   "name": "freq shift",
+   "by": "coldsoldr",
+   "oplug1_type": "Effects",
+   "category": "effects",
+   "type": "Modulation",
+   "line": "a frequency shifter after Warps, with barber-pole feedback, stereo spread and a ring modulator",
+   "summary": "Frequency shifter with barber-pole feedback and stereo spread, and a ring modulator, after Warps.",
+   "licence": "GPL 3.0 or later",
+   "version": "0.2",
+   "file": {
+    "name": "freq_shift.knl",
+    "format": "knl",
+    "size": 35784,
+    "sha256": "d4902576e2ec77da6889ec69a71f0563161fb30be2d024689eb2dbb029bf9200",
+    "d_url": "https://oplug1.dev/d/192/freq_shift.knl",
+    "op1_name": "freq shift",
+    "arena": 16996
+   },
+   "cover": "oplug1/coldsoldr-freq-shift.webp",
+   "date": "2026-11-29",
+   "since": "3.4"
+  },
+  {
+   "owner": "coldsoldr",
+   "slug": "wavefolder",
+   "page": "https://oplug1.dev/coldsoldr/wavefolder/",
+   "name": "wavefolder",
+   "by": "coldsoldr",
+   "oplug1_type": "Effects",
+   "category": "effects",
+   "type": "Drive & colour",
+   "line": "a stereo sine wavefolder with anti-aliasing, symmetry and tone",
+   "summary": "A sine wavefolder with anti-aliasing, symmetry and tone, in stereo.",
+   "licence": "GPL 3.0 or later",
+   "version": "0.2",
+   "file": {
+    "name": "wavefolder.knl",
+    "format": "knl",
+    "size": 30472,
+    "sha256": "e5285aba57166fcefc094845e4ab450ef2f1c0dcd8764f87e594a34944e7e0e9",
+    "d_url": "https://oplug1.dev/d/190/wavefolder.knl",
+    "op1_name": "wavefolder",
+    "arena": 12826
+   },
+   "cover": "oplug1/coldsoldr-wavefolder.webp",
+   "date": "2026-11-29",
+   "since": "3.4"
+  },
+  {
+   "owner": "coldsoldr",
+   "slug": "tape-drive",
+   "page": "https://oplug1.dev/coldsoldr/tape-drive/",
+   "name": "tape drive",
+   "by": "coldsoldr",
+   "oplug1_type": "Effects",
+   "category": "effects",
+   "type": "Drive & colour",
+   "line": "stereo tape saturation with wow, flutter and age",
+   "summary": "Tape saturation, wow and flutter, and age, in stereo.",
+   "licence": "GPL 3.0 or later",
+   "version": "0.5",
+   "file": {
+    "name": "tape_drive.knl",
+    "format": "knl",
+    "size": 32460,
+    "sha256": "e3b835fb906f24fc12e032feb9d859d2eef15ee8759bfa648aa4cfadff74a772",
+    "d_url": "https://oplug1.dev/d/188/tape_drive.knl",
+    "op1_name": "tape drive",
+    "arena": 15690
+   },
+   "cover": "oplug1/coldsoldr-tape-drive.webp",
+   "date": "2026-11-29",
+   "since": "3.4"
+  },
+  {
+   "owner": "coldsoldr",
+   "slug": "bitcrusher",
+   "page": "https://oplug1.dev/coldsoldr/bitcrusher/",
+   "name": "bitcrusher",
+   "by": "coldsoldr",
+   "oplug1_type": "Effects",
+   "category": "effects",
+   "type": "Drive & colour",
+   "line": "stereo bit crushing: lower sample rate and bit depth, with jitter",
+   "summary": "Sample-rate and bit-depth reduction with jitter and input gain, in stereo.",
+   "licence": "GPL 3.0 or later",
+   "version": "0.2",
+   "file": {
+    "name": "bitcrusher.knl",
+    "format": "knl",
+    "size": 37408,
+    "sha256": "497f346e58d9f72cfe73b3b4888c212dca1f8f251d07c4f2bdca3ada2759aa1b",
+    "d_url": "https://oplug1.dev/d/186/bitcrusher.knl",
+    "op1_name": "bitcrusher",
+    "arena": 6050
+   },
+   "cover": "oplug1/coldsoldr-bitcrusher.webp",
+   "date": "2026-11-29",
+   "since": "3.4"
+  },
+  {
+   "owner": "coldsoldr",
+   "slug": "petri",
+   "page": "https://oplug1.dev/coldsoldr/petri/",
+   "name": "petri",
+   "by": "coldsoldr",
+   "oplug1_type": "Effects",
+   "category": "effects",
+   "type": "Texture",
+   "line": "eleven granular micro-loop effects on a buffer that never stops recording",
+   "summary": "Granular micro-loop: eleven effects play a continuously recorded buffer, with filter, space, hold and reverse.",
+   "licence": "GPL 3.0 or later",
+   "version": "0.1",
+   "file": {
+    "name": "petri.knl",
+    "format": "knl",
+    "size": 37992,
+    "sha256": "c321d5f14956ca4674c4ec8a41441d08dff30b27810a6ddd89fe337dc3c859c1",
+    "d_url": "https://oplug1.dev/d/184/petri.knl",
+    "op1_name": "petri",
+    "arena": 29355
+   },
+   "cover": "oplug1/coldsoldr-petri.webp",
+   "date": "2026-11-29",
+   "since": "3.4"
+  },
+  {
+   "owner": "coldsoldr",
+   "slug": "fickle",
+   "page": "https://oplug1.dev/coldsoldr/fickle/",
+   "name": "fickle",
+   "by": "coldsoldr",
+   "oplug1_type": "Effects",
+   "category": "effects",
+   "type": "Delay & loop",
+   "line": "reverb, delay and slip, and a micro-looper that’s always listening, on one clock from 2 to 32 kHz",
+   "summary": "A wet channel (reverb, delay, slip) and an always-listening micro-looper on one clock, 2 to 32 kHz.",
+   "licence": "GPL 3.0 or later",
+   "version": "0.1",
+   "file": {
+    "name": "fickle.knl",
+    "format": "knl",
+    "size": 37648,
+    "sha256": "b7eec6b23e484de60ab18954b1e8dfeed832cd3b7eee3988563c6fb55559ff6c",
+    "d_url": "https://oplug1.dev/d/182/fickle.knl",
+    "op1_name": "fickle",
+    "arena": 26839
+   },
+   "cover": "oplug1/coldsoldr-fickle.webp",
+   "date": "2026-11-29",
+   "since": "3.4"
+  },
+  {
+   "owner": "coldsoldr",
+   "slug": "drive",
+   "page": "https://oplug1.dev/coldsoldr/drive/",
+   "name": "drive",
+   "by": "coldsoldr",
+   "oplug1_type": "Effects",
+   "category": "effects",
+   "type": "Drive & colour",
+   "line": "an oversampled soft-clip overdrive with tone, bias and input gain",
+   "summary": "An oversampled soft-clip overdrive with tone, bias and input gain, true stereo.",
+   "licence": "GPL 3.0 or later",
+   "version": "0.2",
+   "file": {
+    "name": "drive.knl",
+    "format": "knl",
+    "size": 31796,
+    "sha256": "34dd95191dfbf4a130fde1b4ad8a71809921bad6e8ed0dcf6d5c941622c9316a",
+    "d_url": "https://oplug1.dev/d/180/drive.knl",
+    "op1_name": "drive",
+    "arena": 11650
+   },
+   "cover": "oplug1/coldsoldr-drive.webp",
+   "date": "2026-11-29",
+   "since": "3.4"
+  },
+  {
+   "owner": "coldsoldr",
+   "slug": "rings",
+   "page": "https://oplug1.dev/coldsoldr/rings/",
+   "name": "rings",
+   "by": "coldsoldr",
+   "oplug1_type": "Synth engines",
+   "category": "synths",
+   "type": "Synths",
+   "line": "Mutable Instruments Rings as a synth: a resonator with six models and polyphony",
+   "summary": "Mutable Instruments Rings in fixed point: a resonator synth engine with six models and polyphony.",
+   "licence": "GPL 3.0 or later",
+   "version": "0.9",
+   "file": {
+    "name": "rings.knl",
+    "format": "knl",
+    "size": 111776,
+    "sha256": "c8ebb465de163237eb9386cf62865480b7e9601cb77dd3bdff404d4a65856722",
+    "d_url": "https://oplug1.dev/d/178/rings.knl",
+    "op1_name": "rings",
+    "arena": 94082
+   },
+   "cover": "oplug1/coldsoldr-rings.webp",
+   "date": "2026-11-29",
+   "since": "3.4"
+  },
+  {
+   "owner": "coldsoldr",
+   "slug": "saw",
+   "page": "https://oplug1.dev/coldsoldr/saw/",
+   "name": "saw",
+   "by": "coldsoldr",
+   "oplug1_type": "Synth engines",
+   "category": "synths",
+   "type": "Synths",
+   "line": "two detuned oscillators, a sub and a low-pass, with its own screen",
+   "summary": "Two detuned oscillators, a sub and a low-pass: a simple synth engine with its own screen.",
+   "licence": "GPL 3.0 or later",
+   "version": "0.2",
+   "file": {
+    "name": "saw.opmod",
+    "format": "opmod",
+    "size": 17008,
+    "sha256": "ddd372c6aa2ad6bf86bf219e4cb0da8c7955192b1ca064eb24e72150dfe228eb",
+    "d_url": "https://oplug1.dev/d/176/saw.opmod",
+    "op1_name": "saw",
+    "arena": 20864
+   },
+   "cover": "oplug1/coldsoldr-saw.webp",
+   "date": "2026-12-20",
+   "since": "3.4"
+  },
+  {
+   "owner": "nvmsocool",
+   "slug": "compactor",
+   "page": "https://oplug1.dev/nvmsocool/compactor/",
+   "name": "compactor",
+   "by": "nvmsocool",
+   "oplug1_type": "Effects",
+   "category": "effects",
+   "type": "Mix & dynamics",
+   "line": "a clean RMS compressor",
+   "summary": "A clean RMS compressor for the FX slot",
+   "licence": "GPL 3.0 or later",
+   "version": "1.0",
+   "file": {
+    "name": "compactor.knl",
+    "format": "knl",
+    "size": 6216,
+    "sha256": "d871b20cb49c99b2195bcf3e91fe6d7b7f3231720df6002d78bf0c75edcc3fda",
+    "d_url": "https://oplug1.dev/d/51/compactor.knl",
+    "op1_name": "compactor",
+    "arena": 4614
+   },
+   "cover": "oplug1/nvmsocool-compactor.webp",
+   "date": "2026-11-29",
+   "since": "3.4"
+  },
+  {
+   "owner": "nvmsocool",
+   "slug": "brick",
+   "page": "https://oplug1.dev/nvmsocool/brick/",
+   "name": "brick",
+   "by": "nvmsocool",
+   "oplug1_type": "Synth engines",
+   "category": "synths",
+   "type": "Synths",
+   "line": "a synth engine that is a brick and makes no sound",
+   "summary": "A synth engine that is a brick. It makes no sound.",
+   "licence": "GPL 3.0 or later",
+   "version": "1.0",
+   "file": {
+    "name": "brick.knl",
+    "format": "knl",
+    "size": 5552,
+    "sha256": "22581b6759708a320f10f746816e70d7df775259254af8af3e0183a5a0abf724",
+    "d_url": "https://oplug1.dev/d/50/brick.knl",
+    "op1_name": "brick",
+    "arena": 1294
+   },
+   "cover": "oplug1/nvmsocool-brick.webp",
+   "date": "2026-11-29",
+   "since": "3.4"
+  },
+  {
+   "owner": "nvmsocool",
+   "slug": "scope-b",
+   "page": "https://oplug1.dev/nvmsocool/scope-b/",
+   "name": "scope-b",
+   "by": "nvmsocool",
+   "oplug1_type": "Effects",
+   "category": "effects",
+   "type": "Mix & dynamics",
+   "line": "an oscilloscope that leaves the sound alone",
+   "summary": "A pass-through oscilloscope effect",
+   "licence": "GPL 3.0 or later",
+   "version": "1.0",
+   "file": {
+    "name": "scope-b.knl",
+    "format": "knl",
+    "size": 5624,
+    "sha256": "13ad7936fe77c655f329b332406fe8ee2828a2958ef2076bc85e5b4cf40cebe1",
+    "d_url": "https://oplug1.dev/d/52/scope-b.knl",
+    "op1_name": "scope-b",
+    "arena": 75130
+   },
+   "cover": "oplug1/nvmsocool-scope-b.webp",
+   "date": "2026-11-29",
+   "since": "3.4"
+  },
+  {
+   "owner": "nvmsocool",
+   "slug": "snake",
+   "page": "https://oplug1.dev/nvmsocool/snake/",
+   "name": "snake",
+   "by": "nvmsocool",
+   "oplug1_type": "Effects",
+   "category": "effects",
+   "type": "Space",
+   "line": "a big room reverb and delay that is also a game of snake",
+   "summary": "A large room reverb/delay effect. Also a game of snake.",
+   "licence": "GPL 3.0 or later",
+   "version": "1.0",
+   "file": {
+    "name": "snake.knl",
+    "format": "knl",
+    "size": 9248,
+    "sha256": "02009fff7d20384c5879ffadb360dce60b63c105c110c7e23aeb23e9798966e8",
+    "d_url": "https://oplug1.dev/d/53/snake.knl",
+    "op1_name": "snake",
+    "arena": 8622
+   },
+   "cover": "oplug1/nvmsocool-snake.webp",
+   "date": "2026-11-29",
+   "since": "3.4"
+  },
+  {
+   "owner": "sammibabe666",
+   "slug": "erdtree",
+   "page": "https://oplug1.dev/sammibabe666/erdtree/",
+   "name": "erdtree",
+   "by": "SammiBabe666",
+   "oplug1_type": "Synth engines",
+   "category": "synths",
+   "type": "Synths",
+   "line": "a small orchestra inspired by Elden Ring; each encoder brings in its own section",
+   "summary": "An Elden Ring-inspired engine that plays like a small orchestra; each encoder brings in its own section.",
+   "licence": "GPL 3.0 only",
+   "version": "2026-11-02-5f6b506",
+   "file": {
+    "name": "erdtree.knl",
+    "format": "knl",
+    "size": 51992,
+    "sha256": "f06807a527f5f54560604f42a8574e67ae32cb9626443c4dce1fedfad4e11bcb",
+    "d_url": "https://oplug1.dev/d/91/erdtree.knl",
+    "op1_name": "erdtree",
+    "arena": 41794
+   },
+   "cover": "oplug1/sammibabe666-erdtree.webp",
+   "date": "2026-11-29",
+   "since": "3.4"
+  },
+  {
+   "owner": "sammibabe666",
+   "slug": "bronze-choir",
+   "page": "https://oplug1.dev/sammibabe666/bronze-choir/",
+   "name": "The Bronze Choir",
+   "by": "SammiBabe666",
+   "oplug1_type": "Synth engines",
+   "category": "synths",
+   "type": "Synths",
+   "line": "four bronze bells made as you play, no samples, with a strike you can shape",
+   "summary": "Four bronze bells synthesized in real time, with no samples: decaying inharmonic partials and an adjustable strike.",
+   "licence": "GPL 3.0 only",
+   "version": "2026-11-06-2655d41",
+   "file": {
+    "name": "bronzechoir.opmod",
+    "format": "opmod",
+    "size": 22388,
+    "sha256": "fe4434187164f90388f9545445530b6ed1e33072b1c7b55afbb4e0b6dd13b90a",
+    "d_url": "https://oplug1.dev/d/93/bronzechoir.opmod",
+    "op1_name": "bronzechoir",
+    "arena": 25248
+   },
+   "cover": "oplug1/sammibabe666-bronze-choir.webp",
+   "date": "2026-11-29",
+   "since": "3.4"
+  },
+  {
+   "owner": "nfpafk",
+   "slug": "shanti",
+   "page": "https://oplug1.dev/nfpafk/shanti/",
+   "name": "shanti",
+   "by": "nfpafk",
+   "oplug1_type": "Synth engines",
+   "category": "synths",
+   "type": "Synths",
+   "line": "six plucked strings and singing drones, with kolam patterns that evolve and drifting smoke",
+   "summary": "Six-voice plucked strings and singing A–AU–MM drones, with evolving kolams and drifting smoke.",
+   "licence": "GPL 3.0 or later",
+   "version": "0.7.2-rc1",
+   "file": {
+    "name": "shanti.knl",
+    "format": "knl",
+    "size": 108980,
+    "sha256": "e59723887b6eedc2b499ea48e580a6d620ae533f7e5134ea747ac220031fd410",
+    "d_url": "https://oplug1.dev/d/262/shanti.knl",
+    "op1_name": "shanti",
+    "arena": 617118
+   },
+   "cover": "oplug1/nfpafk-shanti.webp",
+   "date": "2026-12-17",
+   "since": "3.4"
+  },
+  {
+   "owner": "sammibabe666",
+   "slug": "tarot",
+   "source": "github",
+   "page": "https://github.com/SammiBabe666/op1-tarot-reader-for-HK",
+   "name": "Tarot Oracle",
+   "by": "Nola Drift (SammiBabe666)",
+   "oplug1_type": "Other",
+   "category": "system",
+   "type": "System",
+   "line": "a three-card tarot reading on shift + help, after Oblique Strategies",
+   "summary": "A three-card tarot reading on the Help view: Shift + Help cycles clock, Oblique Strategies, Tarot Oracle.",
+   "licence": "GPL 3.0 or later",
+   "version": "26830b8",
+   "file": {
+    "name": "tarot.knl",
+    "format": "knl",
+    "size": 335112,
+    "sha256": "5e68a4d8a09524afaa4420b032651796e38611d8d6a11207e085920dd391304d",
+    "d_url": "https://raw.githubusercontent.com/SammiBabe666/op1-tarot-reader-for-HK/26830b8f4c9e92bcfbb93b071b142295667afffa/build/tarot.knl",
+    "op1_name": "tarot",
+    "arena": 361230,
+    "cold": true
+   },
+   "cover": "oplug1/sammibabe666-tarot.webp",
+   "date": "2026-12-04",
+   "since": "3.4"
+  },
+  {
+   "owner": "jasonbunting",
+   "slug": "mouth",
+   "source": "github",
+   "page": "https://github.com/JasonBunting/op-1-tools/tree/main/mouth",
+   "name": "Mouth",
+   "by": "Jason Bunting",
+   "oplug1_type": "Other",
+   "category": "synths",
+   "type": "Synths",
+   "line": "a vowel synth that sings and babbles made-up words",
+   "summary": "A synth that sings vowels, from EE through AH to OO, and babbles made-up words in Talk mode. Six voices, each drifting a little in pitch.",
+   "licence": "GPL 3.0 or later",
+   "version": "0.5.3",
+   "file": {
+    "name": "mouth.knl",
+    "format": "knl",
+    "size": 13144,
+    "sha256": "0a881d199a384e45966844c0c59aab1ba1d4370d0682913594ccd5026bb56db2",
+    "d_url": "hosted/jasonbunting/mouth.knl",
+    "op1_name": "mouth",
+    "arena": 13470
+   },
+   "cover": "oplug1/jasonbunting-mouth.webp",
+   "date": "2026-12-05",
+   "since": "3.4"
+  },
+  {
+   "owner": "jasonbunting",
+   "slug": "norn",
+   "source": "github",
+   "page": "https://github.com/JasonBunting/op-1-tools/tree/main/norn",
+   "name": "Norn",
+   "by": "Jason Bunting",
+   "oplug1_type": "Other",
+   "category": "synths",
+   "type": "Synths",
+   "line": "four synth models after Plaits: waveshaper, two-operator FM, formant and wave terrain",
+   "summary": "A synth built from the synthesis models of Mutable Instruments Plaits: a waveshaper, two-operator FM, a formant voice and wave terrain, picked with blue. Not a Mutable Instruments product.",
+   "licence": "GPL 3.0 or later",
+   "version": "0.5.2",
+   "file": {
+    "name": "norn.knl",
+    "format": "knl",
+    "size": 87884,
+    "sha256": "2258f5d17456d44a7b880ca964d3abcb71f61f2446b5e9f1d3e400bab9bd6960",
+    "d_url": "hosted/jasonbunting/norn.knl",
+    "op1_name": "norn",
+    "arena": 78070,
+    "art_cache": true
+   },
+   "cover": "oplug1/jasonbunting-norn.webp",
+   "date": "2026-12-05",
+   "since": "3.4"
+  },
+  {
+   "owner": "jasonbunting",
+   "slug": "ratatoskr",
+   "source": "github",
+   "page": "https://github.com/JasonBunting/op-1-tools/tree/main/ratatoskr",
+   "name": "Ratatoskr",
+   "by": "Jason Bunting",
+   "oplug1_type": "Other",
+   "category": "synths",
+   "type": "Synths",
+   "line": "a granular synth that plays grains from the sampler’s recording",
+   "summary": "A granular synth: overlapping grains read from the sampler’s recording around a playhead that can hold, run forward or backward, bounce, wander or jump. Each key plays at its own pitch, C4 at the recording’s own.",
+   "licence": "GPL 3.0 or later",
+   "version": "0.3.11",
+   "file": {
+    "name": "ratatoskr.knl",
+    "format": "knl",
+    "size": 18420,
+    "sha256": "90b7156fbce9a65e7980617ea7b068a28799671b6ac5e3bcc8167eca21361998",
+    "d_url": "hosted/jasonbunting/ratatoskr.knl",
+    "op1_name": "ratatoskr",
+    "arena": 16026,
+    "art_cache": true
+   },
+   "cover": "oplug1/jasonbunting-ratatoskr.webp",
+   "date": "2026-12-05",
+   "since": "3.4"
+  },
+  {
+   "owner": "jasonbunting",
+   "slug": "rotor147",
+   "source": "github",
+   "page": "https://github.com/JasonBunting/op-1-tools/tree/main/rotor147",
+   "name": "rotor147",
+   "by": "Jason Bunting",
+   "oplug1_type": "Other",
+   "category": "effects",
+   "type": "Modulation",
+   "line": "a rotary speaker: horn and bass rotors with their own speeds, a driven preamp and microphones",
+   "summary": "A rotary speaker effect inspired by the Motion Sound R3-147: a horn and a bass rotor with their own speeds and inertia, a driven preamp and close or distant microphones. Not a Motion Sound product.",
+   "licence": "GPL 3.0 or later",
+   "version": "0.2.3",
+   "file": {
+    "name": "rotor147.knl",
+    "format": "knl",
+    "size": 17148,
+    "sha256": "5dcf573596d797ae88b43ed86044220db58b44ff06aded4e70b629958c23bb33",
+    "d_url": "hosted/jasonbunting/rotor147.knl",
+    "op1_name": "rotor147",
+    "arena": 20014
+   },
+   "cover": "oplug1/jasonbunting-rotor147.webp",
+   "date": "2026-12-17",
+   "since": "3.4"
+  },
+  {
+   "owner": "jasonbunting",
+   "slug": "patternplus",
+   "source": "github",
+   "page": "https://github.com/JasonBunting/op-1-tools/tree/main/patternplus",
+   "name": "Pattern+",
+   "by": "Jason Bunting",
+   "oplug1_type": "Other",
+   "category": "play",
+   "type": "Sequencers",
+   "line": "the stock Pattern sequencer with pages, chains, rhythms and saving",
+   "summary": "A sequencer type that looks and plays like the stock Pattern sequencer and adds pages (Shift + blue and green pushes), chains such as A > B > C > C > D, trigger rhythms and named save slots. Pick it as the sequencer type.",
+   "licence": "GPL 3.0 or later",
+   "version": "0.7.4",
+   "file": {
+    "name": "patternplus.knl",
+    "format": "knl",
+    "size": 58952,
+    "sha256": "54ab4df234f0830b9fcf00409dae9af54086a5bc1eedb80b3917a9263b06445e",
+    "d_url": "hosted/jasonbunting/patternplus.knl",
+    "op1_name": "patternplus",
+    "arena": 116606
+   },
+   "cover": "oplug1/jasonbunting-patternplus.webp",
+   "date": "2026-12-17",
+   "since": "3.4"
+  },
+  {
+   "owner": "kashkovsky",
+   "slug": "arranger",
+   "source": "github",
+   "page": "https://github.com/Kashkovsky/arranger",
+   "name": "arranger",
+   "by": "Denys Kashkovskyi",
+   "oplug1_type": "Other",
+   "category": "play",
+   "type": "Sequencers",
+   "line": "patterns, banks and a song mode, the Digitakt way",
+   "summary": "A pattern and song sequencer: patterns of up to 64 steps with a synth part and a drum part, 8 banks of 16 patterns you can queue, and a song of up to 64 rows. Velocity, length and chance on every step, step or live recording, and the part you are not playing goes out over USB MIDI. Pick it as the sequencer type.",
+   "licence": "GPL 3.0",
+   "version": "0.7.0",
+   "file": {
+    "name": "arranger.knl",
+    "format": "knl",
+    "size": 56120,
+    "sha256": "8f0804cfc19eb897fdf6d4f03d68c5e21d96405c46eb931444d5f85cac8459d8",
+    "d_url": "hosted/kashkovsky/arranger.knl",
+    "op1_name": "arranger",
+    "arena": 43534,
+    "art_cache": true
+   },
+   "cover": "oplug1/kashkovsky-arranger.webp",
+   "date": "2026-12-14",
+   "since": "3.4"
+  },
+  {
+   "owner": "jasonbunting",
+   "slug": "bifrost",
+   "source": "github",
+   "page": "https://github.com/JasonBunting/op-1-tools/tree/main/bifrost",
+   "name": "Bifrost",
+   "by": "Jason Bunting",
+   "oplug1_type": "Other",
+   "category": "system",
+   "type": "System",
+   "line": "plug a USB MIDI keyboard straight into the OP-1",
+   "summary": "Plays the OP-1 from a USB MIDI keyboard plugged into the mini-USB port through an OTG adapter, with the keyboard’s knobs mapped to the OP-1’s encoders. Settings are on the Settings page.",
+   "licence": "GPL 3.0 or later",
+   "version": "0.4.1",
+   "file": {
+    "name": "bifrost.knl",
+    "format": "knl",
+    "size": 14900,
+    "sha256": "93a9358af3e950cfc840d885ca42de8ed8d0b81a98d910fd52a6452b7b6c7577",
+    "d_url": "hosted/jasonbunting/bifrost.knl",
+    "op1_name": "bifrost",
+    "arena": 10846
+   },
+   "cover": "oplug1/jasonbunting-bifrost.webp",
+   "date": "2026-12-17",
+   "since": "3.4"
+  },
+  {
+   "owner": "jasonbunting",
+   "slug": "mirror",
+   "source": "github",
+   "page": "https://github.com/JasonBunting/op-1-tools/releases/tag/mirror-v1.2.3",
+   "name": "Mirror",
+   "by": "Jason Bunting",
+   "oplug1_type": "Other",
+   "category": "system",
+   "type": "System",
+   "line": "shows the OP-1’s screen live on a computer or phone",
+   "summary": "Sends the OP-1’s screen over USB MIDI so you can read it on a big display. The viewer apps for Windows and Android are on the release page, not here.",
+   "licence": "GPL 3.0 or later",
+   "version": "1.2.3",
+   "file": {
+    "name": "mirror.knl",
+    "format": "knl",
+    "size": 6144,
+    "sha256": "26ef5bc07a69e704862ff6071ef4cd9997c51e55955932d672b7dbdf75ec276b",
+    "d_url": "hosted/jasonbunting/mirror.knl",
+    "op1_name": "mirror",
+    "arena": 11318
+   },
+   "cover": "oplug1/jasonbunting-mirror.webp",
+   "date": "2026-12-17",
+   "since": "3.4"
+  }
+ ],
+ "replaces": [
+  {
+   "owner": "lizardman",
+   "slug": "dimension",
+   "page": "https://oplug1.dev/lizardman/dimension/",
+   "name": "dimension",
+   "by": "LizardMan",
+   "oplug1_type": "Synth engines",
+   "replaces": "dimension_o",
+   "active": true,
+   "default": true,
+   "licence": "Free to use and share (source not published)",
+   "version": "v2.0-beta.5",
+   "file": {
+    "name": "dimension.opmod",
+    "format": "opmod",
+    "size": 28800,
+    "sha256": "a524920e90a93241cb2dfca1c39fa459e73307c86ac047b348de09ea0b58561a",
+    "d_url": "https://oplug1.dev/d/211/dimension.opmod",
+    "op1_name": "dimension",
+    "arena": 42368
+   },
+   "cover": "cards/dimension.png",
+   "date": "2026-11-30"
+  },
+  {
+   "owner": "lizardman",
+   "slug": "dx",
+   "page": "https://oplug1.dev/lizardman/dx/",
+   "name": "dx",
+   "by": "LizardMan",
+   "oplug1_type": "Synth engines",
+   "replaces": "dx_o",
+   "active": true,
+   "default": true,
+   "licence": "Free to use and share (source not published)",
+   "version": "v2.0-beta.5",
+   "file": {
+    "name": "dx.opmod",
+    "format": "opmod",
+    "size": 49192,
+    "sha256": "642bc259afd5e1c5ecad7fbfca0b613c4d074cee6e3c10ff8f1d0de9853c8699",
+    "d_url": "https://oplug1.dev/d/212/dx.opmod",
+    "op1_name": "dx",
+    "arena": 49792
+   },
+   "cover": "cards/dx.png",
+   "date": "2026-11-30"
+  },
+  {
+   "owner": "lizardman",
+   "slug": "sim",
+   "page": "https://oplug1.dev/lizardman/sim/",
+   "name": "SIM",
+   "by": "LizardMan",
+   "oplug1_type": "Drum engines",
+   "replaces": "sim",
+   "active": true,
+   "default": true,
+   "licence": "Free to use and share (source not published)",
+   "version": "v2.0-beta.5.1",
+   "file": {
+    "name": "sim.opmod",
+    "format": "opmod",
+    "size": 30296,
+    "sha256": "9fbd451244da8969832c4cd07f725f8894b0e252127e9403f7ba91a6c305d168",
+    "d_url": "https://oplug1.dev/d/233/sim.opmod",
+    "op1_name": "sim",
+    "arena": 53984
+   },
+   "cover": "cards/sim.png",
+   "date": "2026-12-17"
+  },
+  {
+   "owner": "lizardman",
+   "slug": "bitcrush",
+   "page": "https://oplug1.dev/lizardman/bitcrush/",
+   "name": "bitcrush",
+   "by": "LizardMan",
+   "oplug1_type": "Effects",
+   "replaces": "bitcrush",
+   "active": true,
+   "default": false,
+   "licence": "GPL 3.0 only",
+   "version": "v2.0-beta.5",
+   "file": {
+    "name": "bitcrush.opmod",
+    "format": "opmod",
+    "size": 2792,
+    "sha256": "470fd0f35bfffffbf0fab9ab3aef0fe4d6a2ac77e89b2ed3cf8b66d571c71f42",
+    "d_url": "https://oplug1.dev/d/208/bitcrush.opmod",
+    "op1_name": "bitcrush",
+    "arena": 8352
+   },
+   "cover": "cards/bitcrush.png",
+   "date": "2026-11-30"
+  },
+  {
+   "owner": "lizardman",
+   "slug": "chorus",
+   "page": "https://oplug1.dev/lizardman/chorus/",
+   "name": "chorus",
+   "by": "LizardMan",
+   "oplug1_type": "Effects",
+   "replaces": "chorus",
+   "active": true,
+   "default": true,
+   "licence": "Free to use and share (source not published)",
+   "version": "v2.0-beta.5",
+   "file": {
+    "name": "chorus.opmod",
+    "format": "opmod",
+    "size": 35444,
+    "sha256": "3a354a37aa87d5ceca709974f1f513e7f89ad1ac189295598f6a5afbc041bc69",
+    "d_url": "https://oplug1.dev/d/209/chorus.opmod",
+    "op1_name": "chorus",
+    "arena": 56032
+   },
+   "cover": "cards/chorus.png",
+   "date": "2026-11-30"
+  },
+  {
+   "owner": "lizardman",
+   "slug": "plate",
+   "page": "https://oplug1.dev/lizardman/plate/",
+   "name": "plate",
+   "by": "LizardMan",
+   "oplug1_type": "Effects",
+   "replaces": "plate_o",
+   "active": true,
+   "default": false,
+   "licence": "Free to use and share (source not published)",
+   "version": "v2.0-beta.5.1",
+   "file": {
+    "name": "plate.opmod",
+    "format": "opmod",
+    "size": 35028,
+    "sha256": "5650f2c9e225d9af7c3a116e1a7f16ab28f825d1344fc013dfd9110f4679d33e",
+    "d_url": "https://oplug1.dev/d/231/plate.opmod",
+    "op1_name": "plate",
+    "arena": 50848
+   },
+   "cover": "cards/plate_o.png",
+   "date": "2026-12-02"
+  },
+  {
+   "owner": "lizardman",
+   "slug": "matrix",
+   "page": "https://oplug1.dev/lizardman/matrix/",
+   "name": "matrix",
+   "by": "LizardMan",
+   "oplug1_type": "Other",
+   "replaces": "matrix_o",
+   "active": true,
+   "default": true,
+   "licence": "Free to use and share (source not published)",
+   "version": "v2.0-beta.5",
+   "file": {
+    "name": "matrix.opmod",
+    "format": "opmod",
+    "size": 25248,
+    "sha256": "8b5ef2685a67d6e79e957b95f4cd5361860fe596cfc469decd61039afd20f9b4",
+    "d_url": "https://oplug1.dev/d/216/matrix.opmod",
+    "op1_name": "Matrix",
+    "arena": 46944
+   },
+   "cover": "cards/matrix.png",
+   "date": "2026-11-30"
+  }
+ ],
+ "excluded": [
+  {
+   "page": "https://oplug1.dev/aiaaaa/vapora/",
+   "name": "VAPORA",
+   "reason": "already in the catalog"
+  },
+  {
+   "page": "https://oplug1.dev/fungiboletus/moai/",
+   "name": "Moai",
+   "reason": "one of ours is a port of it"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/aether/",
+   "name": "aether",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/amp/",
+   "name": "Amp",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/arc/",
+   "name": "arc",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/blot/",
+   "name": "blot",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/c64arp/",
+   "name": "C64 arpeggiator",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/chord/",
+   "name": "Chord mode",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/clouds/",
+   "name": "clouds",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/composer/",
+   "name": "Composer",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/dddd/",
+   "name": "dddd",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/dots/",
+   "name": "dots",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/drift/",
+   "name": "DRIFT",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/drumplus/",
+   "name": "drum+",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/elg/",
+   "name": "Elg",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/ente/",
+   "name": "ENTE",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/euclid/",
+   "name": "euclid",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/eva/",
+   "name": "EVA",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/father/",
+   "name": "Father",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/file/",
+   "name": "FILE and flash check",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/fmbell/",
+   "name": "fmbell",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/gin/",
+   "name": "Gin",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/grids/",
+   "name": "grids",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/hail/",
+   "name": "HAIL",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/hold/",
+   "name": "HOLD",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/in-a-room/",
+   "name": "in a room",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/juni-chorus/",
+   "name": "JUNI chorus",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/juni/",
+   "name": "JUNI",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/keyvel/",
+   "name": "Key velocity",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/latch/",
+   "name": "Latch",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/lineclock/",
+   "name": "Line clock",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/ludwig/",
+   "name": "LUDWIG",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/mbira/",
+   "name": "MBIRA",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/mixtur/",
+   "name": "mixtur",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/moai/",
+   "name": "Moai",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/monolit/",
+   "name": "MONOLIT",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/naming/",
+   "name": "Name your sounds",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/nostromo/",
+   "name": "nostromo",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/oracle/",
+   "name": "oracle",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/oxbow/",
+   "name": "Oxbow",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/palme/",
+   "name": "palme",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/peal/",
+   "name": "peal",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/pew/",
+   "name": "Pew",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/pinboard/",
+   "name": "PINBOARD",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/rackverb/",
+   "name": "rackverb",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/randomiser/",
+   "name": "randomiser",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/reactor/",
+   "name": "REACTOR",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/reverb/",
+   "name": "reverb",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/samplerplus/",
+   "name": "sampler+",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/sampletools/",
+   "name": "Sampler tools",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/scale/",
+   "name": "Scale mode",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/sid/",
+   "name": "SID",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/sister/",
+   "name": "SISTER",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/snap/",
+   "name": "SNAP",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/snowglobe/",
+   "name": "Snowglobe",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/steve/",
+   "name": "steve",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/strip/",
+   "name": "Channel strip",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/strum/",
+   "name": "Strum",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/stutter/",
+   "name": "STUTTER",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/supersaw/",
+   "name": "supersaw",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/taffy/",
+   "name": "Taffy",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/tape-fx/",
+   "name": "tape",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/tapes/",
+   "name": "Four tapes",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/trail/",
+   "name": "Trail",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/trigguard/",
+   "name": "Trigger guard",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/undo/",
+   "name": "Undo and tape edits",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/vox/",
+   "name": "VOX",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/washer/",
+   "name": "Washer",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/hundekraft/wavetable/",
+   "name": "Wavetable",
+   "reason": "ours (hundekraft)"
+  },
+  {
+   "page": "https://oplug1.dev/lewis-clayton/nostromo/",
+   "name": "nostromo",
+   "reason": "one of ours is a port of it"
+  },
+  {
+   "page": "https://oplug1.dev/lewis-clayton/randomiser/",
+   "name": "randomiser",
+   "reason": "one of ours is a port of it"
+  },
+  {
+   "page": "https://oplug1.dev/lizardman/amp/",
+   "name": "amp",
+   "reason": "reserved in the catalog"
+  },
+  {
+   "page": "https://oplug1.dev/lizardman/bend/",
+   "name": "bend",
+   "reason": "refused by the workshop: it patches the OP-1 firmware itself"
+  },
+  {
+   "page": "https://oplug1.dev/lizardman/bitcrush/",
+   "name": "bitcrush",
+   "reason": "already in the catalog (the LizardMan starter pack)"
+  },
+  {
+   "page": "https://oplug1.dev/lizardman/chorus/",
+   "name": "chorus",
+   "reason": "already in the catalog (the LizardMan starter pack)"
+  },
+  {
+   "page": "https://oplug1.dev/lizardman/dice/",
+   "name": "dice",
+   "reason": "tool, not listed (owner 2026-11-29)"
+  },
+  {
+   "page": "https://oplug1.dev/lizardman/dimension/",
+   "name": "dimension",
+   "reason": "already in the catalog (the LizardMan starter pack)"
+  },
+  {
+   "page": "https://oplug1.dev/lizardman/dx/",
+   "name": "dx",
+   "reason": "already in the catalog (the LizardMan starter pack)"
+  },
+  {
+   "page": "https://oplug1.dev/lizardman/endlesslatch/",
+   "name": "endless latch",
+   "reason": "tool, not listed (owner 2026-11-29)"
+  },
+  {
+   "page": "https://oplug1.dev/lizardman/filter/",
+   "name": "filter",
+   "reason": "no file listed"
+  },
+  {
+   "page": "https://oplug1.dev/lizardman/halloween/",
+   "name": "halloween",
+   "reason": "no file listed"
+  },
+  {
+   "page": "https://oplug1.dev/lizardman/iter/",
+   "name": "iter",
+   "reason": "no file listed"
+  },
+  {
+   "page": "https://oplug1.dev/lizardman/matrix/",
+   "name": "matrix",
+   "reason": "already in the catalog (the LizardMan starter pack)"
+  },
+  {
+   "page": "https://oplug1.dev/lizardman/orbit3d/",
+   "name": "orbit3d",
+   "reason": "a library for other plugins, not a plugin you use on its own"
+  },
+  {
+   "page": "https://oplug1.dev/lizardman/outatime/",
+   "name": "outatime",
+   "reason": "reserved in the catalog"
+  },
+  {
+   "page": "https://oplug1.dev/lizardman/overdrive/",
+   "name": "fx overdrive",
+   "reason": "our bridge refuses it for now: it needs the effect manager (opus_fx_new / run / free, opus_fx_pages, opus_fx_records, post_fx / post_master)"
+  },
+  {
+   "page": "https://oplug1.dev/lizardman/plate/",
+   "name": "plate",
+   "reason": "already in the catalog (the LizardMan starter pack)"
+  },
+  {
+   "page": "https://oplug1.dev/lizardman/playpause/",
+   "name": "play as pause",
+   "reason": "tool, not listed (owner 2026-11-29)"
+  },
+  {
+   "page": "https://oplug1.dev/lizardman/presettools/",
+   "name": "preset tools",
+   "reason": "tool, not listed (owner 2026-11-29)"
+  },
+  {
+   "page": "https://oplug1.dev/lizardman/scales/",
+   "name": "scales and chords",
+   "reason": "refused by the workshop: it patches the OP-1 firmware itself"
+  },
+  {
+   "page": "https://oplug1.dev/lizardman/sim/",
+   "name": "SIM",
+   "reason": "already in the catalog (the LizardMan starter pack)"
+  },
+  {
+   "page": "https://oplug1.dev/lizardman/splash/",
+   "name": "splash",
+   "reason": "tool, not listed (owner 2026-11-29)"
+  },
+  {
+   "page": "https://oplug1.dev/lizardman/stockhelp/",
+   "name": "stock help",
+   "reason": "tool, not listed (owner 2026-11-29)"
+  },
+  {
+   "page": "https://oplug1.dev/lizardman/tapeundo/",
+   "name": "tape undo",
+   "reason": "refused by the workshop: it patches the OP-1 firmware itself"
+  },
+  {
+   "page": "https://oplug1.dev/lizardman/triggerguard/",
+   "name": "trigger guard",
+   "reason": "the catalog has this function (Trigger guard)"
+  },
+  {
+   "page": "https://oplug1.dev/lizardman/zoom/",
+   "name": "zoom",
+   "reason": "tool, not listed (owner 2026-11-29)"
+  },
+  {
+   "page": "https://oplug1.dev/lsf/sketchplus/",
+   "name": "Sketch+",
+   "reason": "already in the catalog"
+  },
+  {
+   "page": "https://oplug1.dev/nfpafk/ploc/",
+   "name": "PLOC",
+   "reason": "already in the catalog"
+  },
+  {
+   "page": "https://oplug1.dev/nvmsocool/brassophone/",
+   "name": "brassophone",
+   "reason": "already in the catalog"
+  },
+  {
+   "page": "https://oplug1.dev/nvmsocool/windwood/",
+   "name": "windwood",
+   "reason": "already in the catalog"
+  },
+  {
+   "page": "https://oplug1.dev/pcppcp/aether/",
+   "name": "aether",
+   "reason": "one of ours is a port of it"
+  },
+  {
+   "page": "https://oplug1.dev/pcppcp/blot/",
+   "name": "blot",
+   "reason": "one of ours is a port of it"
+  },
+  {
+   "page": "https://oplug1.dev/pcppcp/chord/",
+   "name": "chord",
+   "reason": "one of ours is a port of it"
+  },
+  {
+   "page": "https://oplug1.dev/pcppcp/clouds/",
+   "name": "clouds",
+   "reason": "one of ours is a port of it"
+  },
+  {
+   "page": "https://oplug1.dev/pcppcp/dddd/",
+   "name": "dddd",
+   "reason": "one of ours is a port of it"
+  },
+  {
+   "page": "https://oplug1.dev/pcppcp/dots/",
+   "name": "dots",
+   "reason": "one of ours is a port of it"
+  },
+  {
+   "page": "https://oplug1.dev/pcppcp/drumplus/",
+   "name": "drum+",
+   "reason": "one of ours is a port of it"
+  },
+  {
+   "page": "https://oplug1.dev/pcppcp/ente/",
+   "name": "ENTE",
+   "reason": "one of ours is a port of it"
+  },
+  {
+   "page": "https://oplug1.dev/pcppcp/euclid/",
+   "name": "euclid",
+   "reason": "one of ours is a port of it"
+  },
+  {
+   "page": "https://oplug1.dev/pcppcp/fmbell/",
+   "name": "fmbell",
+   "reason": "one of ours is a port of it"
+  },
+  {
+   "page": "https://oplug1.dev/pcppcp/grids/",
+   "name": "grids",
+   "reason": "one of ours is a port of it"
+  },
+  {
+   "page": "https://oplug1.dev/pcppcp/reverb/",
+   "name": "reverb",
+   "reason": "one of ours is a port of it"
+  },
+  {
+   "page": "https://oplug1.dev/pcppcp/samplerplus/",
+   "name": "sampler+",
+   "reason": "one of ours is a port of it"
+  },
+  {
+   "page": "https://oplug1.dev/pcppcp/steve/",
+   "name": "steve",
+   "reason": "one of ours is a port of it"
+  },
+  {
+   "page": "https://oplug1.dev/pcppcp/supersaw/",
+   "name": "supersaw",
+   "reason": "one of ours is a port of it"
+  },
+  {
+   "page": "https://oplug1.dev/pcppcp/tape/",
+   "name": "tape",
+   "reason": "one of ours is a port of it"
+  },
+  {
+   "page": "https://oplug1.dev/robprane/arc/",
+   "name": "arc",
+   "reason": "Opus ports of ours"
+  },
+  {
+   "page": "https://oplug1.dev/robprane/juni/",
+   "name": "JUNI",
+   "reason": "Opus ports of ours"
+  },
+  {
+   "page": "https://oplug1.dev/robprane/ludwig/",
+   "name": "LUDWIG",
+   "reason": "Opus ports of ours"
+  },
+  {
+   "page": "https://oplug1.dev/robprane/mbira/",
+   "name": "MBIRA",
+   "reason": "Opus ports of ours"
+  },
+  {
+   "page": "https://oplug1.dev/robprane/moai/",
+   "name": "Moai",
+   "reason": "Opus ports of ours"
+  },
+  {
+   "page": "https://oplug1.dev/robprane/pinboard/",
+   "name": "PINBOARD",
+   "reason": "Opus ports of ours"
+  },
+  {
+   "page": "https://oplug1.dev/robprane/strum/",
+   "name": "Strum",
+   "reason": "Opus ports of ours"
+  },
+  {
+   "page": "https://oplug1.dev/sammibabe666/bloodmoon/",
+   "name": "BLOODMOON",
+   "reason": "already in the catalog"
+  },
+  {
+   "page": "https://oplug1.dev/sammibabe666/hollow-saint/",
+   "name": "Cathedral of the Hollow Saint",
+   "reason": "already in the catalog"
+  },
+  {
+   "page": "https://oplug1.dev/sammibabe666/reverb/",
+   "name": "Reverb",
+   "reason": "a port of one of ours"
+  },
+  {
+   "page": "https://oplug1.dev/sammibabe666/rooms/",
+   "name": "ROOMS",
+   "reason": "our bridge refuses it for now: it needs opus_fx_owner, opus_fx_page_shown, opus_instrument_now, opus_on_frame_begin, opus_on_frame_under"
+  },
+  {
+   "page": "https://oplug1.dev/sammibabe666/sister/",
+   "name": "SISTER",
+   "reason": "a port of one of ours"
+  },
+  {
+   "page": "https://oplug1.dev/sammibabe666/stutter/",
+   "name": "STUTTER",
+   "reason": "a port of one of ours"
+  },
+  {
+   "page": "https://oplug1.dev/ultralazr/arc/",
+   "name": "arc",
+   "reason": "one of ours is a port of it"
+  },
+  {
+   "page": "https://oplug1.dev/ultralazr/in-a-room/",
+   "name": "in a room",
+   "reason": "one of ours is a port of it"
+  },
+  {
+   "page": "https://oplug1.dev/ultralazr/mixtur/",
+   "name": "mixtur",
+   "reason": "one of ours is a port of it"
+  },
+  {
+   "page": "https://oplug1.dev/ultralazr/oracle/",
+   "name": "oracle",
+   "reason": "one of ours is a port of it"
+  },
+  {
+   "page": "https://oplug1.dev/ultralazr/palme/",
+   "name": "palme",
+   "reason": "one of ours is a port of it"
+  },
+  {
+   "page": "https://oplug1.dev/ultralazr/peal/",
+   "name": "peal",
+   "reason": "one of ours is a port of it"
+  },
+  {
+   "page": "https://oplug1.dev/volkerjunginger/bubbler/",
+   "name": "Bubbler",
+   "reason": "already in the catalog"
+  },
+  {
+   "page": "https://oplug1.dev/volkerjunginger/delayed/",
+   "name": "Delayed",
+   "reason": "already in the catalog"
+  },
+  {
+   "page": "https://oplug1.dev/volkerjunginger/fluke/",
+   "name": "FLUKE",
+   "reason": "already in the catalog"
+  },
+  {
+   "page": "https://oplug1.dev/volkerjunginger/flux/",
+   "name": "FLUX",
+   "reason": "already in the catalog"
+  },
+  {
+   "page": "https://oplug1.dev/volkerjunginger/hits/",
+   "name": "HITS",
+   "reason": "already in the catalog"
+  },
+  {
+   "page": "https://oplug1.dev/volkerjunginger/midi-reverb/",
+   "name": "Midi-Reverb",
+   "reason": "our bridge refuses it for now: it needs fw_screen_fill, opus_fx_list_shown"
+  },
+  {
+   "page": "https://oplug1.dev/volkerjunginger/pitch-delay/",
+   "name": "Pitch Delay",
+   "reason": "already in the catalog"
+  },
+  {
+   "page": "https://oplug1.dev/volkerjunginger/pulse-sync/",
+   "name": "Pulse Sync",
+   "reason": "one of ours is a port of it"
+  }
+ ]
+}

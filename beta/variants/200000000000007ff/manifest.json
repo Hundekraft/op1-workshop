@@ -1,0 +1,2956 @@
+{
+  "config": {
+    "schema": 1,
+    "base": "kennel30-plugins",
+    "synths": [
+      "wavetable",
+      "taffy",
+      "pew",
+      "elg"
+    ],
+    "effects": [
+      "washer",
+      "snowglobe"
+    ],
+    "utilities": [
+      "file",
+      "scale",
+      "naming",
+      "undo"
+    ],
+    "preset_cap": 1024
+  },
+  "release": {
+    "id": "a0f6a94ba3f66737",
+    "product": {
+      "name": "hundekraft",
+      "version": "3.4 beta 21",
+      "label": "hundekraft 3.4 beta 21",
+      "slug": "hundekraft-3.4-beta-21"
+    },
+    "op1r_commit": "6b77bf3fe2a0a006dc79750b34c03c9ba8d8fe01",
+    "experimental": true,
+    "compiler": "bfin-elf-gcc (GCC) 13.3.0"
+  },
+  "sizes": {
+    "image_bytes": 0,
+    "memory_bytes": 70728,
+    "plugin_arena_bytes": 8374404,
+    "plugin_arena_estimate": 8388608,
+    "plugin_arena_room": 6291456,
+    "plugin_arena_foreign": 0,
+    "plugin_cold_estimate": 723108,
+    "plugin_cold_room": 1572864,
+    "plugin_arena_percent": 133.3,
+    "plugin_arena_over_budget": true,
+    "plugin_decl_bytes": 1048576,
+    "plugin_decl_room": 1048576,
+    "plugin_fx_lease_bytes": 1048576,
+    "plugin_file_max": 1048576,
+    "plugin_file_bytes": 8598432,
+    "branding_bytes": 68,
+    "branding_address": "0x1f37f00"
+  },
+  "filename": "hundekraft-3.4-beta-21-200000000000007ff.op1",
+  "presets": {
+    "count": 500,
+    "by_engine": {
+      "supersaw": 12,
+      "fmbell": 12,
+      "granular": 12,
+      "wavetable": 16,
+      "taffy": 16,
+      "pew": 16,
+      "elg": 16,
+      "iter": 12,
+      "aether": 12,
+      "amp": 12,
+      "arc": 12,
+      "bellows": 8,
+      "bloodmoon": 12,
+      "blot": 12,
+      "brassophone": 12,
+      "dddd": 12,
+      "drift": 27,
+      "eva": 12,
+      "hollowsaint": 12,
+      "infekt": 16,
+      "juni": 12,
+      "ludwig": 12,
+      "mbira": 12,
+      "mixtur": 12,
+      "monolit": 12,
+      "outatime": 12,
+      "oxbow": 16,
+      "pinboard": 13,
+      "platter": 9,
+      "ploc": 8,
+      "reactor": 12,
+      "reedie": 12,
+      "sid": 12,
+      "snap": 12,
+      "strum": 12,
+      "vapora": 15,
+      "vox": 12,
+      "windwood": 12,
+      "yokai": 12
+    },
+    "sha256": "c150cfed0c557ecf0724ca7f84b615fa29874cc46d601fc42edd3195f32d725c",
+    "exceeds_cap": false,
+    "items": [
+      [
+        "supersaw",
+        "delay"
+      ],
+      [
+        "supersaw",
+        "warble"
+      ],
+      [
+        "supersaw",
+        "plate"
+      ],
+      [
+        "supersaw",
+        "nitro"
+      ],
+      [
+        "fmbell",
+        "plate"
+      ],
+      [
+        "fmbell",
+        "delay"
+      ],
+      [
+        "fmbell",
+        "phone"
+      ],
+      [
+        "fmbell",
+        "plate"
+      ],
+      [
+        "granular",
+        "spring"
+      ],
+      [
+        "granular",
+        "delay"
+      ],
+      [
+        "granular",
+        "clouds"
+      ],
+      [
+        "granular",
+        "delay"
+      ],
+      [
+        "supersaw",
+        "nitro"
+      ],
+      [
+        "supersaw",
+        "father"
+      ],
+      [
+        "supersaw",
+        "punch"
+      ],
+      [
+        "supersaw",
+        "spring"
+      ],
+      [
+        "supersaw",
+        "delay"
+      ],
+      [
+        "supersaw",
+        "grid"
+      ],
+      [
+        "supersaw",
+        "delay"
+      ],
+      [
+        "supersaw",
+        "crush"
+      ],
+      [
+        "fmbell",
+        "warble"
+      ],
+      [
+        "fmbell",
+        "delay"
+      ],
+      [
+        "fmbell",
+        "cwo"
+      ],
+      [
+        "fmbell",
+        ""
+      ],
+      [
+        "fmbell",
+        "spring"
+      ],
+      [
+        "fmbell",
+        "snowglobe"
+      ],
+      [
+        "fmbell",
+        "in a room"
+      ],
+      [
+        "fmbell",
+        "nitro"
+      ],
+      [
+        "granular",
+        "spring"
+      ],
+      [
+        "granular",
+        "delay"
+      ],
+      [
+        "granular",
+        "father"
+      ],
+      [
+        "granular",
+        "delay"
+      ],
+      [
+        "granular",
+        ""
+      ],
+      [
+        "granular",
+        "phone"
+      ],
+      [
+        "granular",
+        "cwo"
+      ],
+      [
+        "granular",
+        ""
+      ],
+      [
+        "wavetable",
+        "father"
+      ],
+      [
+        "wavetable",
+        "delay"
+      ],
+      [
+        "wavetable",
+        "delay"
+      ],
+      [
+        "wavetable",
+        "spring"
+      ],
+      [
+        "wavetable",
+        "nitro"
+      ],
+      [
+        "wavetable",
+        "delay"
+      ],
+      [
+        "wavetable",
+        "spring"
+      ],
+      [
+        "wavetable",
+        "delay"
+      ],
+      [
+        "wavetable",
+        "delay"
+      ],
+      [
+        "wavetable",
+        "cwo"
+      ],
+      [
+        "wavetable",
+        "plate"
+      ],
+      [
+        "wavetable",
+        "delay"
+      ],
+      [
+        "taffy",
+        "delay"
+      ],
+      [
+        "taffy",
+        "nitro"
+      ],
+      [
+        "taffy",
+        "delay"
+      ],
+      [
+        "taffy",
+        "warble"
+      ],
+      [
+        "taffy",
+        "delay"
+      ],
+      [
+        "taffy",
+        "punch"
+      ],
+      [
+        "taffy",
+        "delay"
+      ],
+      [
+        "taffy",
+        "spring"
+      ],
+      [
+        "taffy",
+        "cwo"
+      ],
+      [
+        "taffy",
+        "spring"
+      ],
+      [
+        "taffy",
+        ""
+      ],
+      [
+        "taffy",
+        "crush"
+      ],
+      [
+        "pew",
+        "spring"
+      ],
+      [
+        "pew",
+        ""
+      ],
+      [
+        "pew",
+        "warble"
+      ],
+      [
+        "pew",
+        "nitro"
+      ],
+      [
+        "pew",
+        "spring"
+      ],
+      [
+        "pew",
+        ""
+      ],
+      [
+        "pew",
+        "delay"
+      ],
+      [
+        "pew",
+        "spring"
+      ],
+      [
+        "pew",
+        "nitro"
+      ],
+      [
+        "pew",
+        "phone"
+      ],
+      [
+        "pew",
+        "delay"
+      ],
+      [
+        "pew",
+        "nostromo"
+      ],
+      [
+        "elg",
+        "spring"
+      ],
+      [
+        "elg",
+        "delay"
+      ],
+      [
+        "elg",
+        "nitro"
+      ],
+      [
+        "elg",
+        "spring"
+      ],
+      [
+        "elg",
+        "cwo"
+      ],
+      [
+        "elg",
+        "delay"
+      ],
+      [
+        "elg",
+        "punch"
+      ],
+      [
+        "elg",
+        "delay"
+      ],
+      [
+        "elg",
+        "warble"
+      ],
+      [
+        "elg",
+        "spring"
+      ],
+      [
+        "elg",
+        "delay"
+      ],
+      [
+        "elg",
+        "grid"
+      ],
+      [
+        "iter",
+        "spring"
+      ],
+      [
+        "iter",
+        ""
+      ],
+      [
+        "iter",
+        "delay"
+      ],
+      [
+        "iter",
+        "nitro"
+      ],
+      [
+        "iter",
+        "spring"
+      ],
+      [
+        "iter",
+        "spring"
+      ],
+      [
+        "iter",
+        "cwo"
+      ],
+      [
+        "iter",
+        "delay"
+      ],
+      [
+        "iter",
+        "punch"
+      ],
+      [
+        "iter",
+        "cwo"
+      ],
+      [
+        "iter",
+        "spring"
+      ],
+      [
+        "iter",
+        "hail"
+      ],
+      [
+        "wavetable",
+        "washer"
+      ],
+      [
+        "wavetable",
+        "washer"
+      ],
+      [
+        "wavetable",
+        "snowglobe"
+      ],
+      [
+        "wavetable",
+        "plate"
+      ],
+      [
+        "taffy",
+        "washer"
+      ],
+      [
+        "taffy",
+        "washer"
+      ],
+      [
+        "taffy",
+        "snowglobe"
+      ],
+      [
+        "taffy",
+        "snowglobe"
+      ],
+      [
+        "pew",
+        "washer"
+      ],
+      [
+        "pew",
+        "washer"
+      ],
+      [
+        "pew",
+        "father"
+      ],
+      [
+        "pew",
+        "snowglobe"
+      ],
+      [
+        "elg",
+        "washer"
+      ],
+      [
+        "elg",
+        "washer"
+      ],
+      [
+        "elg",
+        "snowglobe"
+      ],
+      [
+        "elg",
+        "snowglobe"
+      ],
+      [
+        "aether",
+        "spring"
+      ],
+      [
+        "aether",
+        "spring"
+      ],
+      [
+        "aether",
+        "nitro"
+      ],
+      [
+        "aether",
+        "delay"
+      ],
+      [
+        "aether",
+        "phone"
+      ],
+      [
+        "aether",
+        "delay"
+      ],
+      [
+        "aether",
+        "cwo"
+      ],
+      [
+        "aether",
+        "delay"
+      ],
+      [
+        "aether",
+        "punch"
+      ],
+      [
+        "aether",
+        ""
+      ],
+      [
+        "aether",
+        "spring"
+      ],
+      [
+        "aether",
+        "delay"
+      ],
+      [
+        "amp",
+        ""
+      ],
+      [
+        "amp",
+        ""
+      ],
+      [
+        "amp",
+        "spring"
+      ],
+      [
+        "amp",
+        "spring"
+      ],
+      [
+        "amp",
+        ""
+      ],
+      [
+        "amp",
+        ""
+      ],
+      [
+        "amp",
+        ""
+      ],
+      [
+        "amp",
+        ""
+      ],
+      [
+        "amp",
+        ""
+      ],
+      [
+        "amp",
+        "delay"
+      ],
+      [
+        "amp",
+        "phone"
+      ],
+      [
+        "amp",
+        "spring"
+      ],
+      [
+        "arc",
+        ""
+      ],
+      [
+        "arc",
+        "spring"
+      ],
+      [
+        "arc",
+        "punch"
+      ],
+      [
+        "arc",
+        "delay"
+      ],
+      [
+        "arc",
+        ""
+      ],
+      [
+        "arc",
+        "spring"
+      ],
+      [
+        "arc",
+        ""
+      ],
+      [
+        "arc",
+        "cwo"
+      ],
+      [
+        "arc",
+        "delay"
+      ],
+      [
+        "arc",
+        "spring"
+      ],
+      [
+        "arc",
+        "spring"
+      ],
+      [
+        "arc",
+        ""
+      ],
+      [
+        "bellows",
+        "delay"
+      ],
+      [
+        "bellows",
+        ""
+      ],
+      [
+        "bellows",
+        ""
+      ],
+      [
+        "bellows",
+        "spring"
+      ],
+      [
+        "bellows",
+        "spring"
+      ],
+      [
+        "bellows",
+        "spring"
+      ],
+      [
+        "bellows",
+        "delay"
+      ],
+      [
+        "bellows",
+        "delay"
+      ],
+      [
+        "bloodmoon",
+        "delay"
+      ],
+      [
+        "bloodmoon",
+        "delay"
+      ],
+      [
+        "bloodmoon",
+        "sister"
+      ],
+      [
+        "bloodmoon",
+        ""
+      ],
+      [
+        "bloodmoon",
+        "delay"
+      ],
+      [
+        "bloodmoon",
+        "delay"
+      ],
+      [
+        "bloodmoon",
+        ""
+      ],
+      [
+        "bloodmoon",
+        ""
+      ],
+      [
+        "bloodmoon",
+        ""
+      ],
+      [
+        "bloodmoon",
+        "delay"
+      ],
+      [
+        "bloodmoon",
+        "delay"
+      ],
+      [
+        "bloodmoon",
+        "delay"
+      ],
+      [
+        "blot",
+        "delay"
+      ],
+      [
+        "blot",
+        ""
+      ],
+      [
+        "blot",
+        ""
+      ],
+      [
+        "blot",
+        "delay"
+      ],
+      [
+        "blot",
+        ""
+      ],
+      [
+        "blot",
+        "spring"
+      ],
+      [
+        "blot",
+        "delay"
+      ],
+      [
+        "blot",
+        ""
+      ],
+      [
+        "blot",
+        "delay"
+      ],
+      [
+        "blot",
+        ""
+      ],
+      [
+        "blot",
+        "spring"
+      ],
+      [
+        "blot",
+        ""
+      ],
+      [
+        "brassophone",
+        "spring"
+      ],
+      [
+        "brassophone",
+        "spring"
+      ],
+      [
+        "brassophone",
+        ""
+      ],
+      [
+        "brassophone",
+        ""
+      ],
+      [
+        "brassophone",
+        "delay"
+      ],
+      [
+        "brassophone",
+        ""
+      ],
+      [
+        "brassophone",
+        ""
+      ],
+      [
+        "brassophone",
+        "delay"
+      ],
+      [
+        "brassophone",
+        ""
+      ],
+      [
+        "brassophone",
+        ""
+      ],
+      [
+        "brassophone",
+        "delay"
+      ],
+      [
+        "brassophone",
+        ""
+      ],
+      [
+        "dddd",
+        ""
+      ],
+      [
+        "dddd",
+        ""
+      ],
+      [
+        "dddd",
+        "spring"
+      ],
+      [
+        "dddd",
+        ""
+      ],
+      [
+        "dddd",
+        ""
+      ],
+      [
+        "dddd",
+        ""
+      ],
+      [
+        "dddd",
+        "delay"
+      ],
+      [
+        "dddd",
+        ""
+      ],
+      [
+        "dddd",
+        ""
+      ],
+      [
+        "dddd",
+        ""
+      ],
+      [
+        "dddd",
+        ""
+      ],
+      [
+        "dddd",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "drift",
+        ""
+      ],
+      [
+        "eva",
+        "spring"
+      ],
+      [
+        "eva",
+        "delay"
+      ],
+      [
+        "eva",
+        "spring"
+      ],
+      [
+        "eva",
+        "delay"
+      ],
+      [
+        "eva",
+        "spring"
+      ],
+      [
+        "eva",
+        "delay"
+      ],
+      [
+        "eva",
+        "delay"
+      ],
+      [
+        "eva",
+        "spring"
+      ],
+      [
+        "eva",
+        "spring"
+      ],
+      [
+        "eva",
+        ""
+      ],
+      [
+        "eva",
+        "spring"
+      ],
+      [
+        "eva",
+        "spring"
+      ],
+      [
+        "hollowsaint",
+        "spring"
+      ],
+      [
+        "hollowsaint",
+        "delay"
+      ],
+      [
+        "hollowsaint",
+        "spring"
+      ],
+      [
+        "hollowsaint",
+        ""
+      ],
+      [
+        "hollowsaint",
+        "delay"
+      ],
+      [
+        "hollowsaint",
+        ""
+      ],
+      [
+        "hollowsaint",
+        "spring"
+      ],
+      [
+        "hollowsaint",
+        ""
+      ],
+      [
+        "hollowsaint",
+        ""
+      ],
+      [
+        "hollowsaint",
+        "sister"
+      ],
+      [
+        "hollowsaint",
+        "spring"
+      ],
+      [
+        "hollowsaint",
+        "delay"
+      ],
+      [
+        "infekt",
+        ""
+      ],
+      [
+        "infekt",
+        "infekt fx"
+      ],
+      [
+        "infekt",
+        "infekt fx"
+      ],
+      [
+        "infekt",
+        "infekt fx"
+      ],
+      [
+        "infekt",
+        ""
+      ],
+      [
+        "infekt",
+        "infekt fx"
+      ],
+      [
+        "infekt",
+        ""
+      ],
+      [
+        "infekt",
+        ""
+      ],
+      [
+        "infekt",
+        ""
+      ],
+      [
+        "infekt",
+        "infekt fx"
+      ],
+      [
+        "infekt",
+        ""
+      ],
+      [
+        "infekt",
+        "infekt fx"
+      ],
+      [
+        "infekt",
+        ""
+      ],
+      [
+        "infekt",
+        "infekt fx"
+      ],
+      [
+        "infekt",
+        "infekt fx"
+      ],
+      [
+        "infekt",
+        ""
+      ],
+      [
+        "juni",
+        "tape"
+      ],
+      [
+        "juni",
+        ""
+      ],
+      [
+        "juni",
+        "sister"
+      ],
+      [
+        "juni",
+        "juni chorus"
+      ],
+      [
+        "juni",
+        "nostromo"
+      ],
+      [
+        "juni",
+        "juni chorus"
+      ],
+      [
+        "juni",
+        "juni chorus"
+      ],
+      [
+        "juni",
+        "tape"
+      ],
+      [
+        "juni",
+        "juni chorus"
+      ],
+      [
+        "juni",
+        "juni chorus"
+      ],
+      [
+        "juni",
+        "spring"
+      ],
+      [
+        "juni",
+        ""
+      ],
+      [
+        "ludwig",
+        ""
+      ],
+      [
+        "ludwig",
+        ""
+      ],
+      [
+        "ludwig",
+        ""
+      ],
+      [
+        "ludwig",
+        ""
+      ],
+      [
+        "ludwig",
+        ""
+      ],
+      [
+        "ludwig",
+        ""
+      ],
+      [
+        "ludwig",
+        ""
+      ],
+      [
+        "ludwig",
+        ""
+      ],
+      [
+        "ludwig",
+        ""
+      ],
+      [
+        "ludwig",
+        ""
+      ],
+      [
+        "ludwig",
+        ""
+      ],
+      [
+        "ludwig",
+        ""
+      ],
+      [
+        "mbira",
+        "crush"
+      ],
+      [
+        "mbira",
+        ""
+      ],
+      [
+        "mbira",
+        "warble"
+      ],
+      [
+        "mbira",
+        "delay"
+      ],
+      [
+        "mbira",
+        "spring"
+      ],
+      [
+        "mbira",
+        "palme"
+      ],
+      [
+        "mbira",
+        ""
+      ],
+      [
+        "mbira",
+        "stutter"
+      ],
+      [
+        "mbira",
+        "steve"
+      ],
+      [
+        "mbira",
+        "delay"
+      ],
+      [
+        "mbira",
+        "plate"
+      ],
+      [
+        "mbira",
+        "delay"
+      ],
+      [
+        "mixtur",
+        "delay"
+      ],
+      [
+        "mixtur",
+        "punch"
+      ],
+      [
+        "mixtur",
+        "spring"
+      ],
+      [
+        "mixtur",
+        "spring"
+      ],
+      [
+        "mixtur",
+        ""
+      ],
+      [
+        "mixtur",
+        "cwo"
+      ],
+      [
+        "mixtur",
+        "spring"
+      ],
+      [
+        "mixtur",
+        ""
+      ],
+      [
+        "mixtur",
+        ""
+      ],
+      [
+        "mixtur",
+        ""
+      ],
+      [
+        "mixtur",
+        "spring"
+      ],
+      [
+        "mixtur",
+        "delay"
+      ],
+      [
+        "monolit",
+        "delay"
+      ],
+      [
+        "monolit",
+        "spring"
+      ],
+      [
+        "monolit",
+        "spring"
+      ],
+      [
+        "monolit",
+        "delay"
+      ],
+      [
+        "monolit",
+        "delay"
+      ],
+      [
+        "monolit",
+        ""
+      ],
+      [
+        "monolit",
+        ""
+      ],
+      [
+        "monolit",
+        "delay"
+      ],
+      [
+        "monolit",
+        ""
+      ],
+      [
+        "monolit",
+        ""
+      ],
+      [
+        "monolit",
+        "spring"
+      ],
+      [
+        "monolit",
+        "delay"
+      ],
+      [
+        "outatime",
+        "spring"
+      ],
+      [
+        "outatime",
+        "delay"
+      ],
+      [
+        "outatime",
+        "tape"
+      ],
+      [
+        "outatime",
+        "delay"
+      ],
+      [
+        "outatime",
+        "delay"
+      ],
+      [
+        "outatime",
+        ""
+      ],
+      [
+        "outatime",
+        "spring"
+      ],
+      [
+        "outatime",
+        ""
+      ],
+      [
+        "outatime",
+        "spring"
+      ],
+      [
+        "outatime",
+        ""
+      ],
+      [
+        "outatime",
+        ""
+      ],
+      [
+        "outatime",
+        "spring"
+      ],
+      [
+        "oxbow",
+        "spring"
+      ],
+      [
+        "oxbow",
+        "crush"
+      ],
+      [
+        "oxbow",
+        "plate"
+      ],
+      [
+        "oxbow",
+        ""
+      ],
+      [
+        "oxbow",
+        ""
+      ],
+      [
+        "oxbow",
+        "delay"
+      ],
+      [
+        "oxbow",
+        "spring"
+      ],
+      [
+        "oxbow",
+        ""
+      ],
+      [
+        "oxbow",
+        ""
+      ],
+      [
+        "oxbow",
+        "warble"
+      ],
+      [
+        "oxbow",
+        "delay"
+      ],
+      [
+        "oxbow",
+        "spring"
+      ],
+      [
+        "oxbow",
+        "delay"
+      ],
+      [
+        "oxbow",
+        "spring"
+      ],
+      [
+        "oxbow",
+        ""
+      ],
+      [
+        "oxbow",
+        ""
+      ],
+      [
+        "pinboard",
+        "spring"
+      ],
+      [
+        "pinboard",
+        "spring"
+      ],
+      [
+        "pinboard",
+        ""
+      ],
+      [
+        "pinboard",
+        "spring"
+      ],
+      [
+        "pinboard",
+        "spring"
+      ],
+      [
+        "pinboard",
+        "spring"
+      ],
+      [
+        "pinboard",
+        "spring"
+      ],
+      [
+        "pinboard",
+        "spring"
+      ],
+      [
+        "pinboard",
+        "spring"
+      ],
+      [
+        "pinboard",
+        "spring"
+      ],
+      [
+        "pinboard",
+        "spring"
+      ],
+      [
+        "pinboard",
+        "spring"
+      ],
+      [
+        "pinboard",
+        "spring"
+      ],
+      [
+        "platter",
+        ""
+      ],
+      [
+        "platter",
+        ""
+      ],
+      [
+        "platter",
+        ""
+      ],
+      [
+        "platter",
+        ""
+      ],
+      [
+        "platter",
+        ""
+      ],
+      [
+        "platter",
+        ""
+      ],
+      [
+        "platter",
+        ""
+      ],
+      [
+        "platter",
+        ""
+      ],
+      [
+        "platter",
+        ""
+      ],
+      [
+        "ploc",
+        "reverb"
+      ],
+      [
+        "ploc",
+        "reverb"
+      ],
+      [
+        "ploc",
+        "spring"
+      ],
+      [
+        "ploc",
+        "snowglobe"
+      ],
+      [
+        "ploc",
+        "spring"
+      ],
+      [
+        "ploc",
+        "snowglobe"
+      ],
+      [
+        "ploc",
+        "delay"
+      ],
+      [
+        "ploc",
+        "delay"
+      ],
+      [
+        "reactor",
+        "spring"
+      ],
+      [
+        "reactor",
+        ""
+      ],
+      [
+        "reactor",
+        "spring"
+      ],
+      [
+        "reactor",
+        ""
+      ],
+      [
+        "reactor",
+        ""
+      ],
+      [
+        "reactor",
+        "delay"
+      ],
+      [
+        "reactor",
+        "spring"
+      ],
+      [
+        "reactor",
+        "delay"
+      ],
+      [
+        "reactor",
+        ""
+      ],
+      [
+        "reactor",
+        "spring"
+      ],
+      [
+        "reactor",
+        "delay"
+      ],
+      [
+        "reactor",
+        "delay"
+      ],
+      [
+        "reedie",
+        "spring"
+      ],
+      [
+        "reedie",
+        ""
+      ],
+      [
+        "reedie",
+        ""
+      ],
+      [
+        "reedie",
+        ""
+      ],
+      [
+        "reedie",
+        ""
+      ],
+      [
+        "reedie",
+        "spring"
+      ],
+      [
+        "reedie",
+        "delay"
+      ],
+      [
+        "reedie",
+        "spring"
+      ],
+      [
+        "reedie",
+        "delay"
+      ],
+      [
+        "reedie",
+        ""
+      ],
+      [
+        "reedie",
+        ""
+      ],
+      [
+        "reedie",
+        ""
+      ],
+      [
+        "sid",
+        ""
+      ],
+      [
+        "sid",
+        ""
+      ],
+      [
+        "sid",
+        ""
+      ],
+      [
+        "sid",
+        "warble"
+      ],
+      [
+        "sid",
+        "spring"
+      ],
+      [
+        "sid",
+        "spring"
+      ],
+      [
+        "sid",
+        ""
+      ],
+      [
+        "sid",
+        ""
+      ],
+      [
+        "sid",
+        "plate"
+      ],
+      [
+        "sid",
+        "delay"
+      ],
+      [
+        "sid",
+        "crush"
+      ],
+      [
+        "sid",
+        "spring"
+      ],
+      [
+        "snap",
+        ""
+      ],
+      [
+        "snap",
+        "delay"
+      ],
+      [
+        "snap",
+        "spring"
+      ],
+      [
+        "snap",
+        "spring"
+      ],
+      [
+        "snap",
+        "delay"
+      ],
+      [
+        "snap",
+        ""
+      ],
+      [
+        "snap",
+        ""
+      ],
+      [
+        "snap",
+        ""
+      ],
+      [
+        "snap",
+        ""
+      ],
+      [
+        "snap",
+        ""
+      ],
+      [
+        "snap",
+        ""
+      ],
+      [
+        "snap",
+        ""
+      ],
+      [
+        "strum",
+        ""
+      ],
+      [
+        "strum",
+        "delay"
+      ],
+      [
+        "strum",
+        "spring"
+      ],
+      [
+        "strum",
+        "delay"
+      ],
+      [
+        "strum",
+        ""
+      ],
+      [
+        "strum",
+        ""
+      ],
+      [
+        "strum",
+        "delay"
+      ],
+      [
+        "strum",
+        "spring"
+      ],
+      [
+        "strum",
+        ""
+      ],
+      [
+        "strum",
+        ""
+      ],
+      [
+        "strum",
+        "delay"
+      ],
+      [
+        "strum",
+        "spring"
+      ],
+      [
+        "vapora",
+        ""
+      ],
+      [
+        "vapora",
+        ""
+      ],
+      [
+        "vapora",
+        ""
+      ],
+      [
+        "vapora",
+        "juni chorus"
+      ],
+      [
+        "vapora",
+        ""
+      ],
+      [
+        "vapora",
+        "reverb"
+      ],
+      [
+        "vapora",
+        ""
+      ],
+      [
+        "vapora",
+        ""
+      ],
+      [
+        "vapora",
+        ""
+      ],
+      [
+        "vapora",
+        ""
+      ],
+      [
+        "vapora",
+        ""
+      ],
+      [
+        "vapora",
+        ""
+      ],
+      [
+        "vapora",
+        ""
+      ],
+      [
+        "vapora",
+        ""
+      ],
+      [
+        "vapora",
+        ""
+      ],
+      [
+        "vox",
+        ""
+      ],
+      [
+        "vox",
+        "spring"
+      ],
+      [
+        "vox",
+        "delay"
+      ],
+      [
+        "vox",
+        "phone"
+      ],
+      [
+        "vox",
+        "delay"
+      ],
+      [
+        "vox",
+        "phone"
+      ],
+      [
+        "vox",
+        "delay"
+      ],
+      [
+        "vox",
+        "spring"
+      ],
+      [
+        "vox",
+        ""
+      ],
+      [
+        "vox",
+        "delay"
+      ],
+      [
+        "vox",
+        ""
+      ],
+      [
+        "vox",
+        "spring"
+      ],
+      [
+        "windwood",
+        "delay"
+      ],
+      [
+        "windwood",
+        ""
+      ],
+      [
+        "windwood",
+        ""
+      ],
+      [
+        "windwood",
+        ""
+      ],
+      [
+        "windwood",
+        ""
+      ],
+      [
+        "windwood",
+        ""
+      ],
+      [
+        "windwood",
+        "spring"
+      ],
+      [
+        "windwood",
+        "spring"
+      ],
+      [
+        "windwood",
+        "delay"
+      ],
+      [
+        "windwood",
+        "spring"
+      ],
+      [
+        "windwood",
+        "spring"
+      ],
+      [
+        "windwood",
+        "delay"
+      ],
+      [
+        "yokai",
+        ""
+      ],
+      [
+        "yokai",
+        ""
+      ],
+      [
+        "yokai",
+        ""
+      ],
+      [
+        "yokai",
+        "delay"
+      ],
+      [
+        "yokai",
+        ""
+      ],
+      [
+        "yokai",
+        ""
+      ],
+      [
+        "yokai",
+        ""
+      ],
+      [
+        "yokai",
+        ""
+      ],
+      [
+        "yokai",
+        "spring"
+      ],
+      [
+        "yokai",
+        ""
+      ],
+      [
+        "yokai",
+        ""
+      ],
+      [
+        "yokai",
+        ""
+      ]
+    ]
+  },
+  "patched_files": [
+    {
+      "path": "OP1_vdk.ldr",
+      "orig_sha256": "4a548bf8d7ec44c905b26c76c472811df227af421226c531340cdf4daa91a0bd",
+      "result_sha256": "0afe6a757a79785f4503d6bd73fb22f9800c59beda2e5f9f41e4cf9cd11bba5a",
+      "ops": [
+        {
+          "op": "replace",
+          "offset": 2,
+          "old": "65",
+          "new": "01"
+        },
+        {
+          "op": "replace",
+          "offset": 12,
+          "old": "00",
+          "new": "64"
+        },
+        {
+          "op": "replace",
+          "offset": 610878,
+          "old": "68db43e1dd",
+          "new": "000043e1f5"
+        },
+        {
+          "op": "replace",
+          "offset": 612854,
+          "old": "68db42e1dd",
+          "new": "000042e1f5"
+        },
+        {
+          "op": "replace",
+          "offset": 1393008,
+          "old": "6400",
+          "new": "0004"
+        },
+        {
+          "op": "replace",
+          "offset": 1393026,
+          "old": "51",
+          "new": "f9"
+        },
+        {
+          "op": "replace",
+          "offset": 1405736,
+          "old": "6cdb46e1dd",
+          "new": "040046e1f5"
+        },
+        {
+          "op": "replace",
+          "offset": 1406054,
+          "old": "6cdb40e1dd",
+          "new": "040040e1f5"
+        },
+        {
+          "op": "replace",
+          "offset": 1406752,
+          "old": "6cdb45e1dd",
+          "new": "040045e1f5"
+        },
+        {
+          "op": "replace",
+          "offset": 1407564,
+          "old": "6cdb47e1dd",
+          "new": "040047e1f5"
+        },
+        {
+          "op": "replace",
+          "offset": 1419094,
+          "old": "6cdb46e1dd",
+          "new": "040046e1f5"
+        },
+        {
+          "op": "replace",
+          "offset": 1419506,
+          "old": "68db41e1dd",
+          "new": "000041e1f5"
+        },
+        {
+          "op": "replace",
+          "offset": 1419864,
+          "old": "51",
+          "new": "f9"
+        },
+        {
+          "op": "replace",
+          "offset": 1419878,
+          "old": "3e01",
+          "new": "ef04"
+        },
+        {
+          "op": "replace",
+          "offset": 1420224,
+          "old": "51",
+          "new": "f9"
+        },
+        {
+          "op": "replace",
+          "offset": 1420238,
+          "old": "3e01",
+          "new": "ef04"
+        },
+        {
+          "op": "replace",
+          "offset": 1420292,
+          "old": "6400",
+          "new": "0004"
+        },
+        {
+          "op": "replace",
+          "offset": 1421928,
+          "old": "3e0100e168db40e1dd",
+          "new": "ef0400e1000040e1f5"
+        },
+        {
+          "op": "replace",
+          "offset": 1422100,
+          "old": "3e0100e168db40e1dd",
+          "new": "ef0400e1000040e1f5"
+        },
+        {
+          "op": "replace",
+          "offset": 1593130,
+          "old": "587340e18f",
+          "new": "007f40e1f3"
+        },
+        {
+          "op": "insert",
+          "offset": 3009277,
+          "blob": "OP1_vdk.ldr.insert.bin",
+          "sha256": "9d867b107620dd4fcca3ad5ef01bcb1693257a3d61b06085cb3c16515ab2820e",
+          "size": 100
+        }
+      ]
+    }
+  ],
+  "added_files": [
+    {
+      "path": "content/aether.knl",
+      "blob": "content_aether.knl",
+      "sha256": "778d1617418c82a090a7ec3e3ccd75a082d81ed27e4a40880c1533a0b644776f",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/amp.knl",
+      "blob": "content_amp.knl",
+      "sha256": "782dfd96c403a244974309413b3576346d291fba13d28630024994f9982db880",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/arc.knl",
+      "blob": "content_arc.knl",
+      "sha256": "ec5688463d91a367f7c0af0af3c99bfc0b0bd254e5e39b62ab61ba6e79b15c73",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/bark.knl",
+      "blob": "content_bark.knl",
+      "sha256": "4046d87e837bfebe5e68c5d02cd928f61347cef1d911a20127adaa9a45bcc306",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/bellows.knl",
+      "blob": "content_bellows.knl",
+      "sha256": "e6111beb58c3dcfbb58a981557106caf9919389255295a02356d56601f71dc35",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/bloodmoon.knl",
+      "blob": "content_bloodmoon.knl",
+      "sha256": "934b8a78a6e42d7a4f13ddfbc8a6275e1db166acec3006b46430b18f254aac25",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/blot.knl",
+      "blob": "content_blot.knl",
+      "sha256": "9bcc18ccab46b945795167ffa4e7c989293a3043ab1a3d72987b922a5636801b",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/brassophone.knl",
+      "blob": "content_brassophone.knl",
+      "sha256": "2a6f03fb85e8457d2aeabaa53b1df697cd199087e4b2d67b6a325965799029eb",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/bubbler.knl",
+      "blob": "content_bubbler.knl",
+      "sha256": "fba7e2b39bf922e35e0c2f15583f45ef3bf3880d4c196aec70d9c16790a839f7",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/c64arp.knl",
+      "blob": "content_c64arp.knl",
+      "sha256": "eef734e7511b07ef2df058cf5c069b9640006078dea3ef27ef1ca44b6bd5cad2",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/chopunch.knl",
+      "blob": "content_chopunch.knl",
+      "sha256": "499cadc417c5a9d4b008681a361826636c683c8af90ba5bd9b7fa85c99ac62ea",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/chord.knl",
+      "blob": "content_chord.knl",
+      "sha256": "b634556b45e662719bddf81a6b0461c6fd78cf0a628314db500cbd0bf37f25f9",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/clouds.knl",
+      "blob": "content_clouds.knl",
+      "sha256": "154c7aad97c07db001d9519d56b015469b71ec1a0d0f444ebf76ba9f708cdacc",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/composer.knl",
+      "blob": "content_composer.knl",
+      "sha256": "ac9b95f511eed9eba583bb4d7e3d3659159161f9d616d98f90db17fcce4ab2b9",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/countin.knl",
+      "blob": "content_countin.knl",
+      "sha256": "a4df6b87eaf845206e775c46dfd1c09d34211760ce30507ffe16ab4e1f254240",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/cross.knl",
+      "blob": "content_cross.knl",
+      "sha256": "94347a771aab25495a98ca0f3b7eda72f3304cd2c940e94741634897629dbd86",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/crush.knl",
+      "blob": "content_crush.knl",
+      "sha256": "908f57fafb8e1093de020ce6f48a24f891092449810e442563562b52ae3d8b44",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/dddd.knl",
+      "blob": "content_dddd.knl",
+      "sha256": "93d5b7fe2505227112664c7f15ac330dbe8912a93d5dd2b60de79d55c01aec0f",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/delayed.knl",
+      "blob": "content_delayed.knl",
+      "sha256": "09c523f24aa43f1ada6e9e82998e72daaf8c7aff239e689c0cad220eff53d6ae",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/denoise.knl",
+      "blob": "content_denoise.knl",
+      "sha256": "d5e5e2ad5b79cf12ab656d0e3e98b10f689e54798f957d350841e6091b51d994",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/dots.knl",
+      "blob": "content_dots.knl",
+      "sha256": "adbb8cb8179886f6373bcaa8c2bb52cf81718a48d13afc3804b795a24ada90d9",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/drift.knl",
+      "blob": "content_drift.knl",
+      "sha256": "f22d11b8ae7085feca46b0f5faf8cc6c66f274fdd8476666a7a217810257a722",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/drumplus.knl",
+      "blob": "content_drumplus.knl",
+      "sha256": "19c343d42c024a42aaa5e7619ca258c5efde092803f4a6cd71fd957e4036fd40",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/elg.knl",
+      "blob": "content_elg.knl",
+      "sha256": "ba6479d2a2ff6fe326c501c328f81c71d191e1e0cf12cfd9612ee38659b6123f",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/engplus.knl",
+      "blob": "content_engplus.knl",
+      "sha256": "8883e01495da0effa797f67ceb30610b0fb1bbaf07a73877ca1e27a8b3897006",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/ente.knl",
+      "blob": "content_ente.knl",
+      "sha256": "d9e963b555740f01660c5796cd6f86f0c50358929c8c57240f916bd7cc5e8d08",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/euclid.knl",
+      "blob": "content_euclid.knl",
+      "sha256": "999deaba73b61b09026b49259e34dce471519dc10c703e9a72bcc8705506fc57",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/eva.knl",
+      "blob": "content_eva.knl",
+      "sha256": "9e594c3e18b084d1d7cdb5c83ab636742751e44b99b6c94d56c7e834a7665497",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/fasterase.knl",
+      "blob": "content_fasterase.knl",
+      "sha256": "22bb484142ebf5bc7ced651cbbce7fe27851c2bd78b9a67a1e8d2917b9d25aeb",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/father.knl",
+      "blob": "content_father.knl",
+      "sha256": "b814bbd8160beaef6cf7490c084f679481cb9a2e34be9175fa187173ff2c1ea4",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/file.knl",
+      "blob": "content_file.knl",
+      "sha256": "f9f9389a5b3e7dccb350ed5691b626ff78eeecec9e11debd0a2bcaf724c3b02f",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/fluke.knl",
+      "blob": "content_fluke.knl",
+      "sha256": "e5d261a459b00664957b92504cc35ec3997de64ebd524d04cd5a89a74b02ba87",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/flux.knl",
+      "blob": "content_flux.knl",
+      "sha256": "4b4b60d9de36168c29233882b2e83c4b8371b513bc7280f4a8e797d81dff452c",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/fmbell.knl",
+      "blob": "content_fmbell.knl",
+      "sha256": "fbfd0b161ccbdcb3b3801ccb975c6975a92c11ebd9e30f1fbd921a6fd269ac35",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/fxpresets.knl",
+      "blob": "content_fxpresets.knl",
+      "sha256": "e16af24c197bebdf687b7b238a7a56b131ea1523308476aab0f0771b9cfe15e1",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/gin.knl",
+      "blob": "content_gin.knl",
+      "sha256": "e56d9bff8de4721cf305f11b0af34aa4c1b75e231d2f6f62e1136798c5b4982a",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/granular.knl",
+      "blob": "content_granular.knl",
+      "sha256": "e02fb24b1e6cbeec0c0b8e588e2fe4e3887c666b4c5656db79a28d9dae36d646",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/grids.knl",
+      "blob": "content_grids.knl",
+      "sha256": "3e03e24e0454326134109c5a8ed2cc62f263af559fba86a304228d6515359228",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/grip.knl",
+      "blob": "content_grip.knl",
+      "sha256": "10d663f6f03f261114e36249471cb23cac4d14d2ad64cacba571255a316dbde0",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/hail.knl",
+      "blob": "content_hail.knl",
+      "sha256": "e8281f91097a548abfb7c29e776a31e441c4c7dff31383f018729d6c02ebe22f",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/hits.knl",
+      "blob": "content_hits.knl",
+      "sha256": "def36152140ce4cfcb2923b226b19187b434304ea901d21397bad2296decccbf",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/hold.knl",
+      "blob": "content_hold.knl",
+      "sha256": "f805129f601814d59c88efd9bc17f6b229d9f88018191549d4f90d59ecb9820a",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/hollowsaint.knl",
+      "blob": "content_hollowsaint.knl",
+      "sha256": "818e41693989548add3f21be4f2180a981af34937d16553aea17ce4188be6ce1",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/hvnsg8s.knl",
+      "blob": "content_hvnsg8s.knl",
+      "sha256": "a400c9759504a18da889b212af4de9327a1e554ab4890a331ee4cf979ff66b8d",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/in_a_room.knl",
+      "blob": "content_in_a_room.knl",
+      "sha256": "5b7f3f8bf1aa52b8f7f9559dd3fc4855a95c3b5aebbcce4083dcad7f498a96c8",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/infekt.knl",
+      "blob": "content_infekt.knl",
+      "sha256": "c4a156b8048757546f3dbd2f548ed8fa0383c78eda4a0f3073e9b048b3f5deeb",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/infekt_fx.knl",
+      "blob": "content_infekt_fx.knl",
+      "sha256": "352b7fe99db6eeeb4d9f307d8989c0dc687d0d106e0e727d629d297eb0e25c0f",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/juni.knl",
+      "blob": "content_juni.knl",
+      "sha256": "a91e8023cb5dc8de3382635047c7ce00bca5abe35879c526410afe43bec1e275",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/juni_chorus.knl",
+      "blob": "content_juni_chorus.knl",
+      "sha256": "718f94e8a357dbc1afda85e7a9a61bf3feed91a579d6d2dabff6e25f53c92305",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/kaze.knl",
+      "blob": "content_kaze.knl",
+      "sha256": "552f12255150ddfba9fda4e13d54ef4c813d23bda8e4ae8390f328b01bf91d7c",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/keyvel.knl",
+      "blob": "content_keyvel.knl",
+      "sha256": "2a5eacec8b91430d5bdc2ac28a4029e22f439063fe269b3009d9af46d969f9ef",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/latch.knl",
+      "blob": "content_latch.knl",
+      "sha256": "a0fc07d0a9666c65ce77357c52fbae8f41a12465ab5a31b4b727f5433b269af2",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/lineclock.knl",
+      "blob": "content_lineclock.knl",
+      "sha256": "1cc64fb719cbecb3966d5d73424f0fa5be7acad75e8b392413cff1725b94ed92",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/ludwig.knl",
+      "blob": "content_ludwig.knl",
+      "sha256": "15e3a4d9a01f6df455385266c7189245fa7d0ae55033fea617b62a55f9d4c4b0",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/markers.knl",
+      "blob": "content_markers.knl",
+      "sha256": "9167c2721ac14f1abcf3675329495d248c61bf419dc8c0aa04da99c3cf9e92f6",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/mbira.knl",
+      "blob": "content_mbira.knl",
+      "sha256": "b26ac0771df89d6a172c07d426a34b97aeb3cd7e42e907093e0f2d99b0d2f825",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/midicc.knl",
+      "blob": "content_midicc.knl",
+      "sha256": "aba71cb9dc83af63b35d04d1cee8480a697d29d489adb1e74c00bce51df5cd7e",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/midiseq.knl",
+      "blob": "content_midiseq.knl",
+      "sha256": "60c6d409ef45e7a2066eac3909a578c22048b8d85b09ea0efd9a1c7c13970edb",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/mince.knl",
+      "blob": "content_mince.knl",
+      "sha256": "e96fd63d675584bf8970d29c539dd7b6666d040650f25c9878589c53f9e84a35",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/mixtur.knl",
+      "blob": "content_mixtur.knl",
+      "sha256": "89e070e883cc2806df0c847fe36b604c4ba59b39117bc41c5e20388621cec65d",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/moai.knl",
+      "blob": "content_moai.knl",
+      "sha256": "2398e86cefd058e219a98dc6b816dc87ca193b733de879a8a39200f0acef4862",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/monolit.knl",
+      "blob": "content_monolit.knl",
+      "sha256": "ca33ae1ea414bc9d0dc37f4ea72b7a1b9288ed386d81d2d9a59accb902d3e21e",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/morph.knl",
+      "blob": "content_morph.knl",
+      "sha256": "552e6546f462321c7d862a486881cf8ca14a99ee17aec4991a9c5c7fc3e60a5f",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/naming.knl",
+      "blob": "content_naming.knl",
+      "sha256": "a48e0ebc143cdf5de02782233ef19fb3e47f3ada7744f959817702bde1013c4b",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/nostromo.knl",
+      "blob": "content_nostromo.knl",
+      "sha256": "fc8a74ecf8c2fa6da3c09d5ba3d0b1bee3859e18b9bf84e7f0f802b4bc5f0931",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/oblique.knl",
+      "blob": "content_oblique.knl",
+      "sha256": "7e7fe08e4f8d4fb5419386951210003a530c94e963b748f684b1f35873fd511a",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/oracle.knl",
+      "blob": "content_oracle.knl",
+      "sha256": "5ee2ca16307cf637f1a12057f5465d9fb7c14a050e8aeb10a012d422055f6b51",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/outatime.knl",
+      "blob": "content_outatime.knl",
+      "sha256": "6c6dfe9924abf893520a0e84130c4e32832647d0bdfab748cff7985abbd2406f",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/oxbow.knl",
+      "blob": "content_oxbow.knl",
+      "sha256": "35b173de768fc5dc23babc9128b38bd8c2b36fdf46f234ea052b09185e5e18fe",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/palme.knl",
+      "blob": "content_palme.knl",
+      "sha256": "3208fa1ea8dda21675936bf87ee71be095e357b1e99df822215ef707b46b542d",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/peal.knl",
+      "blob": "content_peal.knl",
+      "sha256": "c34fac6813835b75ba960f95d9704f78f98eb71adea3496afb3bc3a33836f4f3",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/perform.knl",
+      "blob": "content_perform.knl",
+      "sha256": "46ceecb35c80111deeaf002b8280de8100c05546f15f64845f4206e05d1ba387",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/pew.knl",
+      "blob": "content_pew.knl",
+      "sha256": "c0eedf59bca3451e29c97755c82b38459da3cbb32ef4da56b458687d5547410b",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/pinboard.knl",
+      "blob": "content_pinboard.knl",
+      "sha256": "b5fe05049fd2a5d9209f36ac089356910f9afa7c30231ec9fe25c500fcbca825",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/pitch_dly.knl",
+      "blob": "content_pitch_dly.knl",
+      "sha256": "7fccc09eb0e0c8809500480f4a4f5c79f77170250816fa7c8ac284917cc9eacd",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/plate.knl",
+      "blob": "content_plate.knl",
+      "sha256": "9a72d370ab39d7490100030ac0b81454072094c1da446ac2ac5874784e3f5042",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/platter.knl",
+      "blob": "content_platter.knl",
+      "sha256": "01ab37f83b931bc964d5c76b060099c8b8eb878962a81d574fe12e9a2572547d",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/ploc.knl",
+      "blob": "content_ploc.knl",
+      "sha256": "41966e3ae4f824d560df9539bdcf6816aa8ae26b8a81367de50e0c192ec64af0",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/punch.knl",
+      "blob": "content_punch.knl",
+      "sha256": "1496d84125f06263c0c23924b0e8d62e28cb06998430e54d32e5fb83a151d718",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/quad.knl",
+      "blob": "content_quad.knl",
+      "sha256": "5e54d4eb46af9e762e947c512dad0cafbc8cf92e9f2925d00afe082a537a9da0",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/quant.knl",
+      "blob": "content_quant.knl",
+      "sha256": "fc6d28965a0b4d023df59ddb4aa75f13e8baaa064e1719c62707e9fe8356a4ba",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/rackverb.knl",
+      "blob": "content_rackverb.knl",
+      "sha256": "f841a771a3c2c4f7f6428db924efe6771a69429a4f1bc313248172fc8e45a968",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/randomiser.knl",
+      "blob": "content_randomiser.knl",
+      "sha256": "87651216632f5887b2da7c6cda68e8c5f11024e563644ccca8fc64a027276b0d",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/reactor.knl",
+      "blob": "content_reactor.knl",
+      "sha256": "bc59a6775c9b4eee32c3916d5720f1c585dcd75c92ea712229a8381d5d42e2cd",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/reedie.knl",
+      "blob": "content_reedie.knl",
+      "sha256": "c7921b9c7083604908aa9c23198148a34ff17e222e538acbd1711c402f43b6ad",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/reverb.knl",
+      "blob": "content_reverb.knl",
+      "sha256": "51e80147e11e2c190070c61057e93b0b20f3b090c133a563c3676720ca8bf0a4",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/samplerplus.knl",
+      "blob": "content_samplerplus.knl",
+      "sha256": "91bae5aabf3a8326816f4196d01f34012b1802cf72b97a8be423cc90a01d3fad",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/sampletools.knl",
+      "blob": "content_sampletools.knl",
+      "sha256": "2ed416b800819302ae0a71d47c53196fce6726aae25be7d045f07219bd98f536",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/scale.knl",
+      "blob": "content_scale.knl",
+      "sha256": "1869124aaba05403b13a761efedf9fe97a7b6d77206d0168d43bf73ed661d792",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/scenes.knl",
+      "blob": "content_scenes.knl",
+      "sha256": "9c150481b2373765feb9e48ca85a0e5f2cd3e2a4eec8683955ee2e721fd24bea",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/sid.knl",
+      "blob": "content_sid.knl",
+      "sha256": "7a719d2a7aefc3ce8eb462fff10eeb357ac012630f147c64b4ff224a38683778",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/sister.knl",
+      "blob": "content_sister.knl",
+      "sha256": "54a8f21df10063260cdea1083184a326bf3e098f4d790b07cf378806a758a0d1",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/sketchplus.knl",
+      "blob": "content_sketchplus.knl",
+      "sha256": "d5ecf0818ec3d3e9d28c06e96897daa14ab278915f76206176cb6dfa8dbaf520",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/smartchop.knl",
+      "blob": "content_smartchop.knl",
+      "sha256": "cbbfe3163586cbe02da41b286a63d673d75207612cfd3fef299a01e41efecd4e",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/snap.knl",
+      "blob": "content_snap.knl",
+      "sha256": "893729ebce49067fe47a8d4eb61584fcabdfa4697ac852a1d45d3996ba99aeff",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/snowglobe.knl",
+      "blob": "content_snowglobe.knl",
+      "sha256": "4d7873f50fbad1deb6b658c696e958a79424e80e28f4b1c7853bd71a231f3d0d",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/steve.knl",
+      "blob": "content_steve.knl",
+      "sha256": "59d2dcafc549c7b0e2eccd44dacce956442e1d10e020e3349c019a484f6ed574",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/strip.knl",
+      "blob": "content_strip.knl",
+      "sha256": "9cad0d2708374d4332b7636a7235ef7add4078f7259b24643bdca8f56f533e2c",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/strum.knl",
+      "blob": "content_strum.knl",
+      "sha256": "88ad8cee19773ea1cd9cf02f41929a1ffc3d643eb6509cdd5ead14cee520ba4a",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/stutter.knl",
+      "blob": "content_stutter.knl",
+      "sha256": "5ab7bbf4a66548a00f1a36594ec2144a0b9aa5919a2b6cc7cb52ca3a0781d0dd",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/supersaw.knl",
+      "blob": "content_supersaw.knl",
+      "sha256": "389a1d985111cfd2ad6f2ad60838e3eee99fdfa294bfb72543a1c13f9955869d",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/sysmon.knl",
+      "blob": "content_sysmon.knl",
+      "sha256": "f7169274d66e257736ddc7b2557b73857650a4768cd8c7f4c58f7354486fa012",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/taffy.knl",
+      "blob": "content_taffy.knl",
+      "sha256": "780cb27fe9e648f59c182e491145974b0b9bc5a06060236e703576a6a2e82e89",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/tape.knl",
+      "blob": "content_tape.knl",
+      "sha256": "a947fc8c8f423f5f9a153d6475dbc3f9883c2d73b5560e137eaa593c99603ffd",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/tapeedit.knl",
+      "blob": "content_tapeedit.knl",
+      "sha256": "a8bea84c2ce77bf009452cb848eb2a0675f9051556d52e2d020ef442faf2f40a",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/tapes.knl",
+      "blob": "content_tapes.knl",
+      "sha256": "2b16e8c951e00fc0e05ac896401a998933b6dcbd5ea196b81b3fa44cbddd9b0e",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/tilttwist.knl",
+      "blob": "content_tilttwist.knl",
+      "sha256": "97e8692798be223c8b1b4b47e3be2c0bef9ce2d5ce4b737480edd0b222866025",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/trail.knl",
+      "blob": "content_trail.knl",
+      "sha256": "8e357200b360de7d41c53149510d803b98aece7ea761be405b9c3a8d10e33c83",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/trigguard.knl",
+      "blob": "content_trigguard.knl",
+      "sha256": "21d04fb620a7257488130b3eecc4814000ae943dd713914ed7a54aaf2eceb887",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/undo.knl",
+      "blob": "content_undo.knl",
+      "sha256": "719309c524a7bce95138425055f7b8bf1d8025fc5898f26f81231487f55dd018",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/vapora.knl",
+      "blob": "content_vapora.knl",
+      "sha256": "cbaac54bfbdf52fbfec45fef2acac500298a00656568d11a0afcfb9679873234",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/vox.knl",
+      "blob": "content_vox.knl",
+      "sha256": "e63adb2025be876d37deb547981c805f0a2f993e7a11db8330efc9b9fa87f2e1",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/warble.knl",
+      "blob": "content_warble.knl",
+      "sha256": "744d34c65d61d5fbd809cca86454754df565915a64c2f580be0839501fde8fae",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/washer.knl",
+      "blob": "content_washer.knl",
+      "sha256": "9bca98b38bb08d5a665869ba89e35b59d0e8b5cfacec836e4ac68e8590d3ce40",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/wavetable.knl",
+      "blob": "content_wavetable.knl",
+      "sha256": "7bf1dae698e1c57f54565750add75ea527f82b1e8874ac7b65ec73214aea63d3",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/windwood.knl",
+      "blob": "content_windwood.knl",
+      "sha256": "d1205fd0bb2ee4a58446d15b95957ce6c48d369edc9183c1911741b51137c2da",
+      "template": "content/display/iter.svg"
+    },
+    {
+      "path": "content/yokai.knl",
+      "blob": "content_yokai.knl",
+      "sha256": "a2d8c2a9e5556b8bbf4faa233a5d3d57340618a01978e28166e61fb40a0b34a9",
+      "template": "content/display/iter.svg"
+    }
+  ],
+  "added_directories": [
+    {
+      "path": "op1r_stage",
+      "template": "content"
+    },
+    {
+      "path": "kennel_recovery",
+      "template": "content"
+    }
+  ],
+  "result": {
+    "tar_sha256": "977d52599618256bd248c6e39d425b2d1669b23f6eb08207357c52723318e82e"
+  }
+}
