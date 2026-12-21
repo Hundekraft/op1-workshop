@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "release": {
-    "id": "a0f6a94ba3f66737",
+    "id": "2f4a2b49f825b896",
     "product": {
       "name": "hundekraft",
-      "version": "3.4 beta 21",
-      "label": "hundekraft 3.4 beta 21",
-      "slug": "hundekraft-3.4-beta-21"
+      "version": "3.4 beta 22",
+      "label": "hundekraft 3.4 beta 22",
+      "slug": "hundekraft-3.4-beta-22"
     },
     "op1r_commit": "6b77bf3fe2a0a006dc79750b34c03c9ba8d8fe01",
     "experimental": true,
@@ -1908,18 +1908,18 @@
   },
   "devupd": true,
   "runtime_sha256": "75efbbe71184743226c714c2f32b96b39e3cae455dd9acf5c581ed6f33ac38a2",
-  "base_sha256": "10a1de0adc6054366e6aad16e99e01f7a2af783cce19b392c727a40679f28811",
+  "base_sha256": "bc546aa8c15882fe5a563d88f15926abf3ee85d6ccc25caa52f1ddd735a0629a",
   "variants": {
     "200000000000007ff": {
-      "sha256": "d75ead21a6c6ddf677b585aaba276d10b3360650ba03c74b3b5a12570d2484a9",
+      "sha256": "c680f9318810f6bd5ca83b842345a5140f15c21aa80b9211c4b35fdca7bee69e",
       "sizes": {
         "image_bytes": 0,
         "memory_bytes": 70728,
-        "plugin_arena_bytes": 8374404,
+        "plugin_arena_bytes": 8374852,
         "plugin_arena_estimate": 8388608,
         "plugin_arena_room": 6291456,
         "plugin_arena_foreign": 0,
-        "plugin_cold_estimate": 723108,
+        "plugin_cold_estimate": 723560,
         "plugin_cold_room": 1572864,
         "plugin_arena_percent": 133.3,
         "plugin_arena_over_budget": true,
@@ -1927,7 +1927,7 @@
         "plugin_decl_room": 1048576,
         "plugin_fx_lease_bytes": 1048576,
         "plugin_file_max": 1048576,
-        "plugin_file_bytes": 8598432,
+        "plugin_file_bytes": 8599416,
         "branding_bytes": 68,
         "branding_address": "0x1f37f00"
       },
@@ -3981,8 +3981,8 @@
       },
       "core": {
         "start": 31457280,
-        "len": 735936,
-        "crc": 1234675653
+        "len": 736280,
+        "crc": 1968402232
       }
     }
   },
@@ -4589,11 +4589,11 @@
         "claimsKnown": true,
         "priority": 610,
         "source": "knl",
-        "arena": 61598,
+        "arena": 61950,
         "artCache": false,
         "cold": true,
         "path": "content/fxpresets.knl",
-        "packed": 17688
+        "packed": 17966
       },
       {
         "name": "gin",
@@ -5076,7 +5076,7 @@
         "claimsKnown": true,
         "priority": 600,
         "source": "knl",
-        "arena": 12974,
+        "arena": 13074,
         "artCache": false,
         "cold": true,
         "settings": [
@@ -5090,10 +5090,21 @@
             "default": "GRID",
             "restart": false,
             "push": null
+          },
+          {
+            "label": "NAME ON SAVE",
+            "type": "choice",
+            "choices": [
+              "GRID",
+              "AUTO"
+            ],
+            "default": "GRID",
+            "restart": false,
+            "push": null
           }
         ],
         "path": "content/naming.knl",
-        "packed": 9443
+        "packed": 9618
       },
       {
         "name": "nostromo",
@@ -6194,9 +6205,9 @@
   },
   "core": {
     "start": 31457280,
-    "len": 735936,
-    "crc": 1234675653
+    "len": 736280,
+    "crc": 1968402232
   },
   "plugin_max": 1048576,
-  "cores_sha256": "db254720f6696caf77bf7265889c6904fd39085998557e961a5efa487b59cc76"
+  "cores_sha256": "bde5f7eaf0377d66f0799ce79bba6b4dfa3d55fae02a637f0793af8ace58ce9b"
 }

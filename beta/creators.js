@@ -62,7 +62,7 @@ export const SUPPORT =
   ]
  },
  "nvmsocool": {
-  "made": "Windwood, Reedie and Brassophone",
+  "made": "Windwood, Reedie, Brassophone, brick, compactor, scope-b and snake",
   "links": [
    {
     "label": "Buy Me a Coffee",
@@ -89,7 +89,7 @@ export const SUPPORT =
   ]
  },
  "SammiBabe666": {
-  "made": "BELLOWS, Bloodmoon and Hollow Saint",
+  "made": "BELLOWS, Bloodmoon, Hollow Saint, erdtree, The Bronze Choir and Tarot Oracle",
   "links": [
    {
     "label": "Buy Me a Coffee",
