@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "release": {
-    "id": "2f4a2b49f825b896",
+    "id": "5127a3b72cdbd028",
     "product": {
       "name": "hundekraft",
-      "version": "3.4 beta 22",
-      "label": "hundekraft 3.4 beta 22",
-      "slug": "hundekraft-3.4-beta-22"
+      "version": "3.4 beta 23",
+      "label": "hundekraft 3.4 beta 23",
+      "slug": "hundekraft-3.4-beta-23"
     },
     "op1r_commit": "6b77bf3fe2a0a006dc79750b34c03c9ba8d8fe01",
     "experimental": true,
@@ -1908,18 +1908,18 @@
   },
   "devupd": true,
   "runtime_sha256": "75efbbe71184743226c714c2f32b96b39e3cae455dd9acf5c581ed6f33ac38a2",
-  "base_sha256": "bc546aa8c15882fe5a563d88f15926abf3ee85d6ccc25caa52f1ddd735a0629a",
+  "base_sha256": "9cdac1cded302a20c624d50f773355fee92ff788577abd03d309f1fd4c76725b",
   "variants": {
     "200000000000007ff": {
-      "sha256": "c680f9318810f6bd5ca83b842345a5140f15c21aa80b9211c4b35fdca7bee69e",
+      "sha256": "bf8d076d9b962ca9d30bf38121f288fd5a4dfaf1d442378f1b3436e43d112b90",
       "sizes": {
         "image_bytes": 0,
         "memory_bytes": 70728,
-        "plugin_arena_bytes": 8374852,
+        "plugin_arena_bytes": 8375492,
         "plugin_arena_estimate": 8388608,
         "plugin_arena_room": 6291456,
         "plugin_arena_foreign": 0,
-        "plugin_cold_estimate": 723560,
+        "plugin_cold_estimate": 723720,
         "plugin_cold_room": 1572864,
         "plugin_arena_percent": 133.3,
         "plugin_arena_over_budget": true,
@@ -1927,7 +1927,7 @@
         "plugin_decl_room": 1048576,
         "plugin_fx_lease_bytes": 1048576,
         "plugin_file_max": 1048576,
-        "plugin_file_bytes": 8599416,
+        "plugin_file_bytes": 8600764,
         "branding_bytes": 68,
         "branding_address": "0x1f37f00"
       },
@@ -3981,8 +3981,8 @@
       },
       "core": {
         "start": 31457280,
-        "len": 736280,
-        "crc": 1968402232
+        "len": 743556,
+        "crc": 1943199351
       }
     }
   },
@@ -4146,10 +4146,10 @@
         "claimsKnown": true,
         "priority": 880,
         "source": "knl",
-        "arena": 143378,
+        "arena": 143614,
         "artCache": false,
         "path": "content/chopunch.knl",
-        "packed": 48750
+        "packed": 48965
       },
       {
         "name": "chord",
@@ -4589,11 +4589,11 @@
         "claimsKnown": true,
         "priority": 610,
         "source": "knl",
-        "arena": 61950,
+        "arena": 61926,
         "artCache": false,
         "cold": true,
         "path": "content/fxpresets.knl",
-        "packed": 17966
+        "packed": 17940
       },
       {
         "name": "gin",
@@ -4920,10 +4920,10 @@
         "claimsKnown": true,
         "priority": null,
         "source": "knl",
-        "arena": 807518,
+        "arena": 807746,
         "artCache": true,
         "path": "content/ludwig.knl",
-        "packed": 486234
+        "packed": 486404
       },
       {
         "name": "markers",
@@ -5076,7 +5076,7 @@
         "claimsKnown": true,
         "priority": 600,
         "source": "knl",
-        "arena": 13074,
+        "arena": 13258,
         "artCache": false,
         "cold": true,
         "settings": [
@@ -5104,7 +5104,7 @@
           }
         ],
         "path": "content/naming.knl",
-        "packed": 9618
+        "packed": 9973
       },
       {
         "name": "nostromo",
@@ -5919,7 +5919,7 @@
         "arena": 4534,
         "artCache": false,
         "path": "content/tapes.knl",
-        "packed": 2812
+        "packed": 2811
       },
       {
         "name": "tilttwist",
@@ -6030,7 +6030,7 @@
         "arena": 16534,
         "artCache": false,
         "path": "content/undo.knl",
-        "packed": 11084
+        "packed": 11082
       },
       {
         "name": "vapora",
@@ -6205,9 +6205,9 @@
   },
   "core": {
     "start": 31457280,
-    "len": 736280,
-    "crc": 1968402232
+    "len": 743556,
+    "crc": 1943199351
   },
   "plugin_max": 1048576,
-  "cores_sha256": "bde5f7eaf0377d66f0799ce79bba6b4dfa3d55fae02a637f0793af8ace58ce9b"
+  "cores_sha256": "68390e6e21db59830a219f11d2eeb5422bd31f4d2c8f27b6dfc3d4964c5c3967"
 }

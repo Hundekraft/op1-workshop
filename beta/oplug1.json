@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "source": "https://oplug1.dev",
- "date": "2026-12-20",
+ "date": "2026-12-22",
  "note": "oplug1.dev plugins the workshop lists; the files are fetched from oplug1 when ticked (tools/firmware/oplug1.py, web/firmware/oplug1.js). replaces: the former bundled files, fetched from oplug1 on the catalog cards (active true) or still bundled (active false)",
  "plugins": [
   {
@@ -548,6 +548,32 @@
    },
    "cover": "oplug1/nfpafk-shanti.webp",
    "date": "2026-12-17",
+   "since": "3.4"
+  },
+  {
+   "owner": "nfpafk",
+   "slug": "qatsi",
+   "page": "https://oplug1.dev/nfpafk/qatsi/",
+   "name": "QATSI",
+   "by": "nfpafk",
+   "oplug1_type": "Sequencers",
+   "category": "play",
+   "type": "Sequencers",
+   "line": "chords from one key, as strums, picking patterns or arpeggios, with 69 progressions to play through",
+   "summary": "Beta · Play chords with one key, turn them into guitar picking patterns or shifting arpeggios, then let one of 69 progressions take over.",
+   "licence": "GPL 3.0 or later",
+   "version": "0.4.1",
+   "file": {
+    "name": "qatsi.knl",
+    "format": "knl",
+    "size": 328336,
+    "sha256": "9f1256c79961cd12ec7e2e85bf3f2b8d2a1b9e7d2720cfe478a3b5dc8567f657",
+    "d_url": "https://oplug1.dev/d/273/qatsi.knl",
+    "op1_name": "qatsi",
+    "arena": 316738
+   },
+   "cover": "oplug1/nfpafk-qatsi.webp",
+   "date": "2026-12-22",
    "since": "3.4"
   },
   {

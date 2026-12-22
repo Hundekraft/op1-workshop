@@ -21,12 +21,12 @@
     "preset_cap": 1024
   },
   "release": {
-    "id": "2f4a2b49f825b896",
+    "id": "5127a3b72cdbd028",
     "product": {
       "name": "hundekraft",
-      "version": "3.4 beta 22",
-      "label": "hundekraft 3.4 beta 22",
-      "slug": "hundekraft-3.4-beta-22"
+      "version": "3.4 beta 23",
+      "label": "hundekraft 3.4 beta 23",
+      "slug": "hundekraft-3.4-beta-23"
     },
     "op1r_commit": "6b77bf3fe2a0a006dc79750b34c03c9ba8d8fe01",
     "experimental": true,
@@ -35,11 +35,11 @@
   "sizes": {
     "image_bytes": 0,
     "memory_bytes": 70728,
-    "plugin_arena_bytes": 8374852,
+    "plugin_arena_bytes": 8375492,
     "plugin_arena_estimate": 8388608,
     "plugin_arena_room": 6291456,
     "plugin_arena_foreign": 0,
-    "plugin_cold_estimate": 723560,
+    "plugin_cold_estimate": 723720,
     "plugin_cold_room": 1572864,
     "plugin_arena_percent": 133.3,
     "plugin_arena_over_budget": true,
@@ -47,11 +47,11 @@
     "plugin_decl_room": 1048576,
     "plugin_fx_lease_bytes": 1048576,
     "plugin_file_max": 1048576,
-    "plugin_file_bytes": 8599416,
+    "plugin_file_bytes": 8600764,
     "branding_bytes": 68,
     "branding_address": "0x1f37f00"
   },
-  "filename": "hundekraft-3.4-beta-22-200000000000007ff.op1",
+  "filename": "hundekraft-3.4-beta-23-200000000000007ff.op1",
   "presets": {
     "count": 500,
     "by_engine": {
@@ -2103,20 +2103,20 @@
   "patched_files": [
     {
       "path": "OP1_vdk.ldr",
-      "orig_sha256": "5b5b5feca32798affc9f6f8f5094650b2bd02f6b0c99a7284972618a39c678e6",
-      "result_sha256": "b1f78bd4f8dedfae8aad1e3fb89d6a8c561a51ae7b59f333a28e3e1a001997b3",
+      "orig_sha256": "bc9c02552df3866e770368c9e21f058f5bc1ef5889ad32b506ecf4eb7ca9c8d7",
+      "result_sha256": "d47214781bd849b712f5bf4fdb02875280ddb736cd391fa5da7dbb9ca52176b0",
       "ops": [
         {
           "op": "replace",
           "offset": 2,
-          "old": "f8",
-          "new": "67"
+          "old": "e8",
+          "new": "4c"
         },
         {
           "op": "replace",
           "offset": 12,
-          "old": "9ced",
-          "new": "00ee"
+          "old": "68",
+          "new": "cc"
         },
         {
           "op": "replace",
@@ -2228,9 +2228,9 @@
         },
         {
           "op": "insert",
-          "offset": 3009689,
+          "offset": 3017061,
           "blob": "OP1_vdk.ldr.insert.bin",
-          "sha256": "b172e9e1367830fa07f0cc65f81ddf42f9f844529c8bb749b2da8f9a6acdc63d",
+          "sha256": "67cf54dec5b5f3ef2b56445bc1833d71df1fb771edfc77c52ee2146593820aca",
           "size": 100
         }
       ]
@@ -2300,7 +2300,7 @@
     {
       "path": "content/chopunch.knl",
       "blob": "content_chopunch.knl",
-      "sha256": "499cadc417c5a9d4b008681a361826636c683c8af90ba5bd9b7fa85c99ac62ea",
+      "sha256": "24fb0bdc7e191fae3a33b3555e287714dc501558769796d181ca8af085f29c6e",
       "template": "content/display/iter.svg"
     },
     {
@@ -2444,7 +2444,7 @@
     {
       "path": "content/fxpresets.knl",
       "blob": "content_fxpresets.knl",
-      "sha256": "9eb8d522f2a22af42fefbfdc5abed467299286d804e06395457716093e6bb649",
+      "sha256": "bf93b1728a3a6d388bfa341ea95a566c818fbf08f112ed528806d4a5088716c2",
       "template": "content/display/iter.svg"
     },
     {
@@ -2558,7 +2558,7 @@
     {
       "path": "content/ludwig.knl",
       "blob": "content_ludwig.knl",
-      "sha256": "15e3a4d9a01f6df455385266c7189245fa7d0ae55033fea617b62a55f9d4c4b0",
+      "sha256": "dcadd69172cbb53de6b82c19913814a608ec730b9228d55138dfb306f6eff470",
       "template": "content/display/iter.svg"
     },
     {
@@ -2618,7 +2618,7 @@
     {
       "path": "content/naming.knl",
       "blob": "content_naming.knl",
-      "sha256": "8eee41074a820b1c2703710f8c567b8ae1a44ce40995ca986b764cd4a004421b",
+      "sha256": "9e7985be77d6d3f400fd821c41d8f66780aac421c2220264a5af9da810329635",
       "template": "content/display/iter.svg"
     },
     {
@@ -2870,7 +2870,7 @@
     {
       "path": "content/tapes.knl",
       "blob": "content_tapes.knl",
-      "sha256": "2b16e8c951e00fc0e05ac896401a998933b6dcbd5ea196b81b3fa44cbddd9b0e",
+      "sha256": "ab1b8e7d86edb2f60443f407eac9318d29002afeef718166906805a83a43de5e",
       "template": "content/display/iter.svg"
     },
     {
@@ -2894,7 +2894,7 @@
     {
       "path": "content/undo.knl",
       "blob": "content_undo.knl",
-      "sha256": "719309c524a7bce95138425055f7b8bf1d8025fc5898f26f81231487f55dd018",
+      "sha256": "cb1f45ee468bb1ecb467504fdad6e368e69995c6f3508746dba47d30d84e91c9",
       "template": "content/display/iter.svg"
     },
     {
@@ -2951,6 +2951,6 @@
     }
   ],
   "result": {
-    "tar_sha256": "e7a42f6131e317c375a603dc61eb1d535421f599c3e8fba0f722fcb6c11a83a5"
+    "tar_sha256": "33bf3ef69c350b36fc58ed4e6e622ba9dfc14337ff451cf03d0f26f1dccfa8c5"
   }
 }
