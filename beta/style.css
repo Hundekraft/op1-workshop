@@ -199,3 +199,9 @@ label.blink{display:inline}.blink:has(input:disabled){opacity:.5;cursor:default}
 .cat-by .cat-kb,.cat-by .cat-in{float:right;margin:0 0 0 8px}
 
 .cab-curve{vertical-align:middle;color:var(--ink);margin-right:4px}
+/* the plugin memory bar by kind: one track, its parts, and a line for each */
+.arena-segs{display:flex;height:100%}.arena-segs i{display:block;height:100%;flex:none;border-right:1px solid var(--paper);transition:width .2s}
+#arena .arena-track{height:16px}.arena[data-level=red] #arena-pct{color:#9b3026}.arena-segs .free,.arena-kinds .free{background:#c2c7bb}
+.arena-kinds{list-style:none;margin:10px 0 0;padding:0}.arena-kinds li{display:flex;align-items:center;gap:8px;padding:2px 0}.arena-kinds i{width:9px;height:9px;border-radius:2px;flex:none}.arena-kinds b{margin-left:auto;font:12px "SFMono-Regular",Consolas,monospace}
+.cat-parts{display:block;padding:4px 0 2px}.cat-parts-open{font:12px "Helvetica Neue",Helvetica,sans-serif;padding:0;border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left}.cat-parts-open:disabled{opacity:.45;cursor:default}
+.bdialog .part-row{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid rgba(37,41,38,.15);font-size:14px;cursor:pointer}.bdialog .part-row input{display:inline-block;width:16px;height:16px;margin:0;padding:0;accent-color:var(--ink)}.part-row .part-kb{margin-left:auto;font:11px "SFMono-Regular",Consolas,monospace;color:var(--muted)}.bdialog .part-total{margin:0;padding:10px 0 12px;border-top:1px solid rgba(37,41,38,.15)}

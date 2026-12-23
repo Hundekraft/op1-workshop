@@ -94,7 +94,17 @@ export function settleNeeds(ticked, catalog, changed = null) {
   } else {
     for (let again = true; again;) { again = false; for (const id of [...out]) for (const n of needs(id)) if (!out.has(n)) { out.add(n); again = true; } }
   }
+  for (const f of all) if (f.part_of && out.has(f.part_of) && !partsOf(f.part_of, catalog).some(p => out.has(p.id))) for (const p of partsOf(f.part_of, catalog)) out.add(p.id);
   return out;
+}
+// PLATTER's instruments (catalog "part_of"): files of their own with a box in the popup, not a card. They go with PLATTER, and
+// it always has one: with none ticked (choices from before the split, or a bundle that only names PLATTER) all of them are.
+export const partsOf = (id, catalog) => (catalog?.op1r_plugins || []).filter(f => f.part_of === id);
+export function withParts(hidden, catalog) {
+  const all = catalog?.op1r_plugins || [], out = new Set(hidden);
+  for (const f of all) if (f.part_of && hidden.includes(f.part_of)) out.add(f.id);
+  for (const f of all) if (f.part_of && !out.has(f.part_of) && partsOf(f.part_of, catalog).every(p => out.has(p.id))) throw Error(`${f.part_of} needs at least one of ${partsOf(f.part_of, catalog).map(p => p.id).join(', ')}`);
+  return all.filter(f => out.has(f.id)).map(f => f.id);
 }
 let database;
 function open() {

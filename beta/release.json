@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "release": {
-    "id": "5127a3b72cdbd028",
+    "id": "f4030cd15e77df8a",
     "product": {
       "name": "hundekraft",
-      "version": "3.4 beta 23",
-      "label": "hundekraft 3.4 beta 23",
-      "slug": "hundekraft-3.4-beta-23"
+      "version": "3.4 beta 24",
+      "label": "hundekraft 3.4 beta 24",
+      "slug": "hundekraft-3.4-beta-24"
     },
     "op1r_commit": "6b77bf3fe2a0a006dc79750b34c03c9ba8d8fe01",
     "experimental": true,
@@ -99,7 +99,7 @@
             "description": "Slow chorale to fast rotation"
           }
         ],
-        "screen_bytes": 130248,
+        "screen_bytes": 130272,
         "file": "pew.knl",
         "needs": []
       },
@@ -159,7 +159,7 @@
             "description": "Blend the wet signal with the dry"
           }
         ],
-        "screen_bytes": 21152,
+        "screen_bytes": 21128,
         "file": "washer.knl",
         "needs": []
       },
@@ -248,7 +248,7 @@
         "name": "Supersaw",
         "type": "supersaw synth",
         "description": "Detuned saw stack.",
-        "screen_bytes": 8936,
+        "screen_bytes": 9048,
         "file": "supersaw.knl",
         "needs": []
       },
@@ -278,7 +278,7 @@
         "name": "Tape",
         "type": "tape echo",
         "description": "Vintage tape echo.",
-        "screen_bytes": 14760,
+        "screen_bytes": 14736,
         "file": "tape.knl",
         "needs": []
       },
@@ -298,7 +298,7 @@
         "name": "Reverb",
         "type": "plate / hall reverb",
         "description": "Plate and hall reverb, after Mutable Instruments Elements.",
-        "screen_bytes": 68192,
+        "screen_bytes": 68232,
         "file": "reverb.knl",
         "needs": []
       },
@@ -477,7 +477,6 @@
         "id": "drumplus",
         "kind": "feature",
         "name": "Drum+",
-        "always": true,
         "bases": [
           "kennel30-plugins"
         ],
@@ -489,7 +488,6 @@
         "id": "euclid",
         "kind": "feature",
         "name": "Euclid",
-        "always": true,
         "bases": [
           "kennel30-plugins"
         ],
@@ -501,7 +499,6 @@
         "id": "dots",
         "kind": "feature",
         "name": "Dots",
-        "always": true,
         "bases": [
           "kennel30-plugins"
         ],
@@ -513,7 +510,6 @@
         "id": "oracle",
         "kind": "feature",
         "name": "Oracle",
-        "always": true,
         "bases": [
           "kennel30-plugins"
         ],
@@ -525,7 +521,6 @@
         "id": "peal",
         "kind": "feature",
         "name": "Peal",
-        "always": true,
         "bases": [
           "kennel30-plugins"
         ],
@@ -537,7 +532,6 @@
         "id": "quad",
         "kind": "feature",
         "name": "Quad LFO",
-        "always": true,
         "bases": [
           "kennel30-plugins"
         ],
@@ -593,7 +587,6 @@
         "id": "oblique",
         "kind": "feature",
         "name": "Oblique strategies",
-        "always": true,
         "bases": [
           "kennel30-plugins"
         ],
@@ -899,7 +892,7 @@
         "bases": [
           "kennel30-plugins"
         ],
-        "screen_bytes": 70760,
+        "screen_bytes": 70728,
         "file": "hollowsaint.knl",
         "needs": []
       },
@@ -1326,7 +1319,7 @@
         "bases": [
           "kennel30-plugins"
         ],
-        "screen_bytes": 247872,
+        "screen_bytes": 247888,
         "file": "fluke.knl",
         "needs": []
       },
@@ -1604,14 +1597,17 @@
         "needs": []
       },
       {
-        "id": "mince",
+        "id": "meat",
         "kind": "seq",
-        "name": "MINCE",
+        "name": "MEAT",
+        "files": [
+          "meat_click.knl"
+        ],
         "bases": [
           "kennel30-plugins"
         ],
         "screen_bytes": 240,
-        "file": "mince.knl",
+        "file": "meat.knl",
         "needs": []
       },
       {
@@ -1659,6 +1655,62 @@
         "screen_bytes": 2448,
         "file": "platter.knl",
         "needs": []
+      },
+      {
+        "id": "platter_rhodes",
+        "kind": "feature",
+        "name": "PLATTER Rhodes",
+        "part_of": "platter",
+        "part": "Rhodes",
+        "default": false,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "platter_rhodes.knl",
+        "needs": [],
+        "saved": "platter rhodes"
+      },
+      {
+        "id": "platter_wurli",
+        "kind": "feature",
+        "name": "PLATTER Wurlitzer",
+        "part_of": "platter",
+        "part": "Wurlitzer",
+        "default": false,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "platter_wurli.knl",
+        "needs": [],
+        "saved": "platter wurli"
+      },
+      {
+        "id": "platter_clav",
+        "kind": "feature",
+        "name": "PLATTER Clavinet",
+        "part_of": "platter",
+        "part": "Clavinet",
+        "default": false,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "platter_clav.knl",
+        "needs": [],
+        "saved": "platter clav"
+      },
+      {
+        "id": "platter_pianet",
+        "kind": "feature",
+        "name": "PLATTER Pianet",
+        "part_of": "platter",
+        "part": "Pianet",
+        "default": false,
+        "bases": [
+          "kennel30-plugins"
+        ],
+        "file": "platter_pianet.knl",
+        "needs": [],
+        "saved": "platter pianet"
       }
     ],
     "everyday": [
@@ -1671,7 +1723,14 @@
       "plugin:chord",
       "plugin:latch",
       "plugin:keyvel",
-      "plugin:trigguard"
+      "plugin:trigguard",
+      "plugin:euclid",
+      "plugin:dots",
+      "plugin:oracle",
+      "plugin:peal",
+      "plugin:quad",
+      "plugin:oblique",
+      "plugin:drumplus"
     ],
     "bundles": [
       {
@@ -1907,27 +1966,27 @@
     }
   },
   "devupd": true,
-  "runtime_sha256": "75efbbe71184743226c714c2f32b96b39e3cae455dd9acf5c581ed6f33ac38a2",
-  "base_sha256": "9cdac1cded302a20c624d50f773355fee92ff788577abd03d309f1fd4c76725b",
+  "runtime_sha256": "7039fa7fa1501a5a310c60c3a94faf8e8f40c707416de4ad055e5daf0fab8321",
+  "base_sha256": "9267068d33bba41c6f5a03d6429e8ddfb32759612a13c066acd5771a28a28c3e",
   "variants": {
     "200000000000007ff": {
-      "sha256": "bf8d076d9b962ca9d30bf38121f288fd5a4dfaf1d442378f1b3436e43d112b90",
+      "sha256": "d8aef7ce657dadc0be3e58edde0f4b09c48ba79e7659b9d830d9f49138b73065",
       "sizes": {
         "image_bytes": 0,
         "memory_bytes": 70728,
-        "plugin_arena_bytes": 8375492,
-        "plugin_arena_estimate": 8388608,
+        "plugin_arena_bytes": 8386788,
+        "plugin_arena_estimate": 7667712,
         "plugin_arena_room": 6291456,
         "plugin_arena_foreign": 0,
-        "plugin_cold_estimate": 723720,
+        "plugin_cold_estimate": 1468872,
         "plugin_cold_room": 1572864,
-        "plugin_arena_percent": 133.3,
+        "plugin_arena_percent": 121.9,
         "plugin_arena_over_budget": true,
         "plugin_decl_bytes": 1048576,
         "plugin_decl_room": 1048576,
         "plugin_fx_lease_bytes": 1048576,
         "plugin_file_max": 1048576,
-        "plugin_file_bytes": 8600764,
+        "plugin_file_bytes": 8615212,
         "branding_bytes": 68,
         "branding_address": "0x1f37f00"
       },
@@ -3981,8 +4040,8 @@
       },
       "core": {
         "start": 31457280,
-        "len": 743556,
-        "crc": 1943199351
+        "len": 744028,
+        "crc": 2963681937
       }
     }
   },
@@ -4119,8 +4178,9 @@
         "source": "knl",
         "arena": 10598,
         "artCache": true,
+        "cold": true,
         "path": "content/c64arp.knl",
-        "packed": 10621
+        "packed": 10624
       },
       {
         "name": "chimera",
@@ -4189,8 +4249,9 @@
         "source": "knl",
         "arena": 98718,
         "artCache": false,
+        "cold": true,
         "path": "content/composer.knl",
-        "packed": 49256
+        "packed": 49277
       },
       {
         "name": "countin",
@@ -4340,8 +4401,9 @@
         "source": "knl",
         "arena": 103398,
         "artCache": false,
+        "cold": true,
         "path": "content/dots.knl",
-        "packed": 16258
+        "packed": 16251
       },
       {
         "name": "drift",
@@ -4420,8 +4482,9 @@
         "source": "knl",
         "arena": 23262,
         "artCache": false,
+        "cold": true,
         "path": "content/euclid.knl",
-        "packed": 12949
+        "packed": 12944
       },
       {
         "name": "eva",
@@ -4490,6 +4553,7 @@
         "source": "knl",
         "arena": 75182,
         "artCache": true,
+        "cold": true,
         "settings": [
           {
             "label": "GLOBAL KEY",
@@ -4549,7 +4613,7 @@
           }
         ],
         "path": "content/fluke.knl",
-        "packed": 34232
+        "packed": 34263
       },
       {
         "name": "flux",
@@ -4702,8 +4766,9 @@
         "source": "knl",
         "arena": 14186,
         "artCache": false,
+        "cold": true,
         "path": "content/hold.knl",
-        "packed": 8294
+        "packed": 8289
       },
       {
         "name": "hollowsaint",
@@ -4952,6 +5017,46 @@
         "packed": 15057
       },
       {
+        "name": "meat",
+        "savedName": "meat",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 1000,
+        "source": "knl",
+        "arena": 124002,
+        "artCache": false,
+        "cold": true,
+        "settings": [
+          {
+            "label": "STEPS",
+            "type": "number",
+            "choices": [
+              "1",
+              "64"
+            ],
+            "default": "32",
+            "restart": false,
+            "push": null
+          }
+        ],
+        "path": "content/meat.knl",
+        "packed": 24795
+      },
+      {
+        "name": "meat_click",
+        "savedName": "meat click",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 1000,
+        "source": "knl",
+        "arena": 946,
+        "artCache": false,
+        "path": "content/meat_click.knl",
+        "packed": 1018
+      },
+      {
         "name": "midicc",
         "savedName": "midicc",
         "kind": "feature",
@@ -4981,32 +5086,6 @@
         "artCache": false,
         "path": "content/midiseq.knl",
         "packed": 16904
-      },
-      {
-        "name": "mince",
-        "savedName": "mince",
-        "kind": "feature",
-        "claims": [],
-        "claimsKnown": true,
-        "priority": 1000,
-        "source": "knl",
-        "arena": 124570,
-        "artCache": false,
-        "settings": [
-          {
-            "label": "STEPS",
-            "type": "number",
-            "choices": [
-              "1",
-              "64"
-            ],
-            "default": "32",
-            "restart": false,
-            "push": null
-          }
-        ],
-        "path": "content/mince.knl",
-        "packed": 25206
       },
       {
         "name": "mixtur",
@@ -5145,8 +5224,9 @@
         "source": "knl",
         "arena": 12834,
         "artCache": false,
+        "cold": true,
         "path": "content/oracle.knl",
-        "packed": 8671
+        "packed": 8669
       },
       {
         "name": "outatime",
@@ -5197,8 +5277,9 @@
         "source": "knl",
         "arena": 12462,
         "artCache": false,
+        "cold": true,
         "path": "content/peal.knl",
-        "packed": 8358
+        "packed": 8370
       },
       {
         "name": "perform",
@@ -5398,10 +5479,62 @@
         "claimsKnown": true,
         "priority": null,
         "source": "knl",
-        "arena": 807290,
+        "arena": 58470,
         "artCache": true,
         "path": "content/platter.knl",
-        "packed": 531741
+        "packed": 30607
+      },
+      {
+        "name": "platter_clav",
+        "savedName": "platter clav",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 900,
+        "source": "knl",
+        "arena": 106770,
+        "artCache": false,
+        "path": "content/platter_clav.knl",
+        "packed": 84770
+      },
+      {
+        "name": "platter_pianet",
+        "savedName": "platter pianet",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 900,
+        "source": "knl",
+        "arena": 196430,
+        "artCache": false,
+        "path": "content/platter_pianet.knl",
+        "packed": 123397
+      },
+      {
+        "name": "platter_rhodes",
+        "savedName": "platter rhodes",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 900,
+        "source": "knl",
+        "arena": 259582,
+        "artCache": false,
+        "path": "content/platter_rhodes.knl",
+        "packed": 179650
+      },
+      {
+        "name": "platter_wurli",
+        "savedName": "platter wurli",
+        "kind": "feature",
+        "claims": [],
+        "claimsKnown": true,
+        "priority": 900,
+        "source": "knl",
+        "arena": 188554,
+        "artCache": false,
+        "path": "content/platter_wurli.knl",
+        "packed": 117539
       },
       {
         "name": "ploc",
@@ -5470,8 +5603,9 @@
         "source": "knl",
         "arena": 28434,
         "artCache": false,
+        "cold": true,
         "path": "content/quant.knl",
-        "packed": 8573
+        "packed": 8580
       },
       {
         "name": "rackverb",
@@ -5729,8 +5863,9 @@
         "source": "knl",
         "arena": 221950,
         "artCache": true,
+        "cold": true,
         "path": "content/sketchplus.knl",
-        "packed": 30953
+        "packed": 30883
       },
       {
         "name": "smartchop",
@@ -5841,10 +5976,23 @@
         "claimsKnown": true,
         "priority": null,
         "source": "knl",
-        "arena": 5450,
-        "artCache": false,
+        "arena": 14010,
+        "artCache": true,
+        "settings": [
+          {
+            "label": "SCREEN",
+            "type": "choice",
+            "choices": [
+              "ORIGINAL",
+              "YRGR"
+            ],
+            "default": "ORIGINAL",
+            "restart": false,
+            "push": null
+          }
+        ],
         "path": "content/supersaw.knl",
-        "packed": 4994
+        "packed": 10299
       },
       {
         "name": "sysmon",
@@ -5960,8 +6108,9 @@
         "source": "knl",
         "arena": 20126,
         "artCache": false,
+        "cold": true,
         "path": "content/trail.knl",
-        "packed": 12903
+        "packed": 12911
       },
       {
         "name": "trigguard",
@@ -6201,13 +6350,14 @@
     "cold_size": 1572864,
     "ss_layer": 73728,
     "col_lut": 131072,
+    "cold_keep": 401408,
     "budget_pct": 100
   },
   "core": {
     "start": 31457280,
-    "len": 743556,
-    "crc": 1943199351
+    "len": 744028,
+    "crc": 2963681937
   },
   "plugin_max": 1048576,
-  "cores_sha256": "68390e6e21db59830a219f11d2eeb5422bd31f4d2c8f27b6dfc3d4964c5c3967"
+  "cores_sha256": "c34b569fb8efe584fc5e733b5d4292774cb0670305177d6a630175c386daba3e"
 }

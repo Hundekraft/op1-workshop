@@ -85,7 +85,7 @@
           "description": "Slow chorale to fast rotation"
         }
       ],
-      "screen_bytes": 130248,
+      "screen_bytes": 130272,
       "file": "pew.knl",
       "needs": []
     },
@@ -145,7 +145,7 @@
           "description": "Blend the wet signal with the dry"
         }
       ],
-      "screen_bytes": 21152,
+      "screen_bytes": 21128,
       "file": "washer.knl",
       "needs": []
     },
@@ -234,7 +234,7 @@
       "name": "Supersaw",
       "type": "supersaw synth",
       "description": "Detuned saw stack.",
-      "screen_bytes": 8936,
+      "screen_bytes": 9048,
       "file": "supersaw.knl",
       "needs": []
     },
@@ -264,7 +264,7 @@
       "name": "Tape",
       "type": "tape echo",
       "description": "Vintage tape echo.",
-      "screen_bytes": 14760,
+      "screen_bytes": 14736,
       "file": "tape.knl",
       "needs": []
     },
@@ -284,7 +284,7 @@
       "name": "Reverb",
       "type": "plate / hall reverb",
       "description": "Plate and hall reverb, after Mutable Instruments Elements.",
-      "screen_bytes": 68192,
+      "screen_bytes": 68232,
       "file": "reverb.knl",
       "needs": []
     },
@@ -463,7 +463,6 @@
       "id": "drumplus",
       "kind": "feature",
       "name": "Drum+",
-      "always": true,
       "bases": [
         "kennel30-plugins"
       ],
@@ -475,7 +474,6 @@
       "id": "euclid",
       "kind": "feature",
       "name": "Euclid",
-      "always": true,
       "bases": [
         "kennel30-plugins"
       ],
@@ -487,7 +485,6 @@
       "id": "dots",
       "kind": "feature",
       "name": "Dots",
-      "always": true,
       "bases": [
         "kennel30-plugins"
       ],
@@ -499,7 +496,6 @@
       "id": "oracle",
       "kind": "feature",
       "name": "Oracle",
-      "always": true,
       "bases": [
         "kennel30-plugins"
       ],
@@ -511,7 +507,6 @@
       "id": "peal",
       "kind": "feature",
       "name": "Peal",
-      "always": true,
       "bases": [
         "kennel30-plugins"
       ],
@@ -523,7 +518,6 @@
       "id": "quad",
       "kind": "feature",
       "name": "Quad LFO",
-      "always": true,
       "bases": [
         "kennel30-plugins"
       ],
@@ -579,7 +573,6 @@
       "id": "oblique",
       "kind": "feature",
       "name": "Oblique strategies",
-      "always": true,
       "bases": [
         "kennel30-plugins"
       ],
@@ -885,7 +878,7 @@
       "bases": [
         "kennel30-plugins"
       ],
-      "screen_bytes": 70760,
+      "screen_bytes": 70728,
       "file": "hollowsaint.knl",
       "needs": []
     },
@@ -1312,7 +1305,7 @@
       "bases": [
         "kennel30-plugins"
       ],
-      "screen_bytes": 247872,
+      "screen_bytes": 247888,
       "file": "fluke.knl",
       "needs": []
     },
@@ -1590,14 +1583,17 @@
       "needs": []
     },
     {
-      "id": "mince",
+      "id": "meat",
       "kind": "seq",
-      "name": "MINCE",
+      "name": "MEAT",
+      "files": [
+        "meat_click.knl"
+      ],
       "bases": [
         "kennel30-plugins"
       ],
       "screen_bytes": 240,
-      "file": "mince.knl",
+      "file": "meat.knl",
       "needs": []
     },
     {
@@ -1645,6 +1641,62 @@
       "screen_bytes": 2448,
       "file": "platter.knl",
       "needs": []
+    },
+    {
+      "id": "platter_rhodes",
+      "kind": "feature",
+      "name": "PLATTER Rhodes",
+      "part_of": "platter",
+      "part": "Rhodes",
+      "default": false,
+      "bases": [
+        "kennel30-plugins"
+      ],
+      "file": "platter_rhodes.knl",
+      "needs": [],
+      "saved": "platter rhodes"
+    },
+    {
+      "id": "platter_wurli",
+      "kind": "feature",
+      "name": "PLATTER Wurlitzer",
+      "part_of": "platter",
+      "part": "Wurlitzer",
+      "default": false,
+      "bases": [
+        "kennel30-plugins"
+      ],
+      "file": "platter_wurli.knl",
+      "needs": [],
+      "saved": "platter wurli"
+    },
+    {
+      "id": "platter_clav",
+      "kind": "feature",
+      "name": "PLATTER Clavinet",
+      "part_of": "platter",
+      "part": "Clavinet",
+      "default": false,
+      "bases": [
+        "kennel30-plugins"
+      ],
+      "file": "platter_clav.knl",
+      "needs": [],
+      "saved": "platter clav"
+    },
+    {
+      "id": "platter_pianet",
+      "kind": "feature",
+      "name": "PLATTER Pianet",
+      "part_of": "platter",
+      "part": "Pianet",
+      "default": false,
+      "bases": [
+        "kennel30-plugins"
+      ],
+      "file": "platter_pianet.knl",
+      "needs": [],
+      "saved": "platter pianet"
     }
   ],
   "everyday": [
@@ -1657,7 +1709,14 @@
     "plugin:chord",
     "plugin:latch",
     "plugin:keyvel",
-    "plugin:trigguard"
+    "plugin:trigguard",
+    "plugin:euclid",
+    "plugin:dots",
+    "plugin:oracle",
+    "plugin:peal",
+    "plugin:quad",
+    "plugin:oblique",
+    "plugin:drumplus"
   ],
   "bundles": [
     {

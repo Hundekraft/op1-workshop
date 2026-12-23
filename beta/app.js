@@ -1,5 +1,5 @@
 import {sameCore, matchesUpdate, updateDifferences, updateNotApplied} from './update-state.js?v=3.4-kitpatch-20261126';
-import {saveSelection, loadSelection, loadPlugins, savePlugins, reviewSignature, newPluginState, stageRemoval, retiredFiles, unticked, migrateRetired, settleNeeds, BUNDLES_KEY, BUNDLES_FOLD} from './plugin-state.js?v=3.4-stale-20261212';
+import {saveSelection, loadSelection, loadPlugins, savePlugins, reviewSignature, newPluginState, stageRemoval, retiredFiles, unticked, migrateRetired, settleNeeds, partsOf, withParts, BUNDLES_KEY, BUNDLES_FOLD} from './plugin-state.js?v=3.4-parts-20261223';
 import {push, openWebMidi, readInventory, readCoreFile, planPlugins, planFullUpdate, assertResolvedPlan, pluginInfo, knlHeader, pluginPath, ldrRangeCrc, PLUGIN_MAX, sizeText, session, ABORT, OK, leftovers, opusPath, ownBuildFiles, ownContentPath, patchHeader} from './op1push.js?v=3.4-hits-20261218';
 import {connectionProblem, connectedText, newCoreText, recentlySent, MIDI_ASK, START_CLEAN, leftoverText} from './connect-result.js?v=3.4-hub4-20261125';   // one message per connection result
 import {coreRoute, runningRelease} from './core-route.js?v=3.1-core-patch-20261102';      // which release the OP-1 runs; core patches
@@ -7,8 +7,8 @@ import {initStartClean} from './backup.js?v=3.2-clean-20261104';                
 import {showPlan, claimText} from './plugin-plan.js?v=3.4-hub4-20261125';                       // kennel OP-1, same core: single plugin files
 import {resolveConflicts} from './conflicts.js';
 import {showInventory} from './inventory-debug.js?v=3.4-kitpatch-20261126';           // ?push only: what a kennel OP-1 has installed
-import {CATEGORIES, TYPES, MAKER_PILLS} from './categories.js?v=3.4-grip-20261204';                  // the front page: what's in a build, by category
-import {SUPPORT} from './creators.js?v=3.4-reedie-20261204';                                // creators' own support links: a cup after their name
+import {CATEGORIES, TYPES, MAKER_PILLS} from './categories.js?v=3.4-denoise-20261223';                  // the front page: what's in a build, by category
+import {SUPPORT} from './creators.js?v=3.4-cups-20261223';                                // creators' own support links: a cup after their name
 import {initPresets} from './presets.js?v=3.4-lane-20261219';                 // presets on the OP-1 (list, add, replace, delete; no restart)
 import {initWavFiles} from './hits-files.js?v=3.4-hits-20261218';                // a .wav as an Amp cabinet IR (.cab, user/amp/) or a HITS pad's sample (user/hits/), sent from the presets section (applied at the restart)
 import {initSclFiles} from './scl-files.js?v=3.4-kitpatch-20261126';           // TUNER's Scala scales (.scl) to user/tuner/ (applied at the restart)
@@ -36,7 +36,7 @@ const oplugBusy = new Set();                                    // the cards who
 // the name Your plugins knows an oplug1 file by (pluginInfo: a .knl's stem, an .opmod's opus/ path)
 const oplugName = p => p.file.name.endsWith('.opmod') ? opmodPath(p.file.name) : p.file.name.replace(/\.(knl|op1p)$/, '');
 // a card's memory number is the plugin arena the file needs (oplug1.json file.arena, worked out by tools/firmware/oplug1.py), as the catalog cards show; the file size only when the snapshot has none
-const oplugKb = p => Math.max(1, Math.round((p.file.arena || p.file.size) / 1024));
+const oplugMem = p => { const t = el('span', 'cat-kb'); t.dataset.files = JSON.stringify([[p.file.name, p.file.arena || p.file.size, p.file.cold === true]]); return t; };   // cardMemory() writes the number
 // ticked oplug1 cards whose file isn't fetched yet count their snapshot arena in the memory bar at once; once the file is
 // in Your plugins' files, ownArena() / opusArena() count the real one and this stops (never both)
 function pendingOplug() {
@@ -44,7 +44,7 @@ function pendingOplug() {
   for (const i of document.querySelectorAll('#cat-panels input[data-oplug1]:checked')) {
     const p = oplug.get(i.dataset.oplug1);
     if (!p?.file.arena || ownFiles.some(([path, d]) => pluginInfo(path, d).name === oplugName(p))) continue;
-    out.push({arena: p.file.arena, opmod: p.file.name.endsWith('.opmod'), art: p.file.art_cache === true, cold: p.file.cold === true});
+    out.push({arena: p.file.arena, opmod: p.file.name.endsWith('.opmod'), art: p.file.art_cache === true, cold: p.file.cold === true, name: p.file.name});
   }
   return out;
 }
@@ -227,7 +227,7 @@ function variantChoices(c) {
 // unticked, and without a card (no box) they stay out; other entries without a box stay in.
 // Always-in and reserved entries (held for a later release, like HUMANIZE for 3.5) are never left out: validateChoices
 // refuses them in `hidden`, and a held entry that is off by default made every build fail (2026-12-02).
-function pluginLeftOut(f, input) { if (f.always || f.reserved) return false; return input ? !input.checked : f.default === false; }
+function pluginLeftOut(f, input) { if (f.always || f.reserved) return false; if (f.part_of && !pluginTicked(f.part_of)) return true; return input ? !input.checked : f.default === false; }
 function validateChoices(c) {
   // No preset-limit choice on kennel bases: saved choices from before (100 or 300) load as the one limit.
   if (c && typeof c === 'object' && !Array.isArray(c) && kennel() && [100, 300].includes(c.preset_cap) && release.catalog.preset_caps.includes(1024)) c = {...c, preset_cap: 1024};
@@ -247,6 +247,7 @@ function validateChoices(c) {
     if (!Array.isArray(out[group]) || out[group].some(id => typeof id !== 'string') || new Set(out[group]).size !== out[group].length ||
         out[group].some(id => !entries.some(f => f.id === id))) throw Error('Unknown or duplicate ' + group + '.');
   }
+  out.hidden = withParts(out.hidden, release.catalog);
   if (out.hidden.some(id => (release.catalog.op1r_plugins || []).some(f => f.id === id && (f.always || f.reserved)))) throw Error('Always-in or removed plugins cannot be hidden.');
   if (!kennel() && out.utilities.length !== 0 && out.utilities.length !== release.catalog.utilities.length) throw Error('Maiko features are included as one bundle. Select the full bundle or none.');
   const entries = ['synths', 'effects', 'utilities', 'op1r_plugins'].flatMap(g => release.catalog[g] || []);
@@ -361,7 +362,8 @@ function showPackage(p) {
 // come first served and leaves heap 0 while it fits (kn_boot.c arena_need); the art cache, ss_layer and col_lut come
 // after the files, each only if it still fits. Boot order: your own files first, then the shipped ones, each by name
 // (the pending oplug1 files go with your own, after them: their real names aren't known until fetched, and cold files
-// are few). Files as runtime.files ships them, plus own = [[need, artCache, cold]]
+// are few). cold_keep: what cold files leave free there for the core's own tables. Files as runtime.files ships them, plus
+// own = [[need, artCache, cold, name]]; placed = where each file ends up, for the bar's kinds and the cards
 function pluginArena(c, own = []) {
   const t = release?.plugin_arena;
   if (!t) return null;
@@ -375,15 +377,25 @@ function pluginArena(c, own = []) {
   const pending = pendingOplug();
   const foreign = [...names].filter(n => n.endsWith('.opmod')).reduce((s, n) => s + (meta.get('content/' + n)?.foreignArena || 0), 0) +
     opusArena(ownFiles, observedOpus, ownState.removals.map(r => r.path).filter(Boolean)) + pending.filter(x => x.opmod).reduce((s, x) => s + x.arena, 0);
-  const shipped = [...names].filter(n => !n.endsWith('.opmod')).sort().map(n => [meta.get('content/' + n)?.arena || 0, !!meta.get('content/' + n)?.artCache, !!meta.get('content/' + n)?.cold]);
-  const files = own.concat(pending.filter(x => !x.opmod).map(x => [x.arena, x.art, !!x.cold]), shipped);
-  const room = t.cold_size || 0;
+  const shipped = [...names].filter(n => !n.endsWith('.opmod')).sort().map(n => [meta.get('content/' + n)?.arena || 0, !!meta.get('content/' + n)?.artCache, !!meta.get('content/' + n)?.cold, n]);
+  const files = own.concat(pending.filter(x => !x.opmod).map(x => [x.arena, x.art, !!x.cold, x.name]), shipped);
+  const room = t.cold_size || 0, keep = t.cold_keep || 0, placed = [];
   let cold = 0, heap = t.fixed + t.per_file * files.length + foreign;
-  for (const [a, , isCold] of files) { if (isCold && a <= room - cold) cold += a; else heap += a; }
+  for (const [i, [a, , isCold, name]] of files.entries()) {
+    const away = isCold && a <= room - keep - cold;
+    if (away) cold += a; else heap += a;
+    placed.push({name, need: a, away, own: i < own.length});
+  }
+  const coldFree = Math.max(0, room - keep - cold);
+  // the bridge's files by name too; what is left of their sum is on the OP-1 only
+  const bridged = [...names].filter(n => n.endsWith('.opmod')).map(n => [n, meta.get('content/' + n)?.foreignArena || 0])
+    .concat(ownFiles.filter(([p]) => p.startsWith('opus/')).map(f => [f[0], opusArena([f]), true]), pending.filter(x => x.opmod).map(x => [x.name, x.arena]));
+  for (const [name, need, mine = false] of bridged) placed.push({name, need, away: false, own: mine});
+  const unnamed = foreign - bridged.reduce((s, [, n]) => s + n, 0);
   if (files.some(([, cache]) => cache)) { if (t.art_cold && t.art_cache <= room - cold) cold += t.art_cache; else heap += t.art_cache; }
   const need = Math.ceil(heap / t.align) * t.align;
   for (const k of ['ss_layer', 'col_lut']) if ((t[k] || 0) <= room - cold) cold += t[k] || 0;
-  return {need, percent: Math.round(1000 * need / t.max) / 10, over: Math.max(0, need - t.max), coldNeed: cold, coldRoom: room};
+  return {need, percent: Math.round(1000 * need / t.max) / 10, over: Math.max(0, need - t.max), coldNeed: cold, coldRoom: room, max: t.max, placed, unnamed, coldFree};
 }
 // your own files' arena needs (kn_load.c kn_peek: load size + call stubs + alignment pad; an .op1p's image + bss + 3),
 // and the ones the connected OP-1 reports that aren't listed here (only their size is known)
@@ -393,13 +405,13 @@ function ownArena() {
   for (const [p, d] of [...listed.values()].sort((a, b) => (a[0].split('/').pop() < b[0].split('/').pop() ? -1 : 1))) {   // boot order: by name
     try {
       const dv = new DataView(d.buffer, d.byteOffset, d.byteLength);
-      if (p.endsWith('.op1p')) { const bin = dv.getUint32(d.length - 12, true); out.push([dv.getUint32(bin + 32, true) + dv.getUint32(bin + 36, true) + 3, false, false]); continue; }
+      if (p.endsWith('.op1p')) { const bin = dv.getUint32(d.length - 12, true); out.push([dv.getUint32(bin + 32, true) + dv.getUint32(bin + 36, true) + 3, false, false, p.split('/').pop()]); continue; }
       const {h} = knlHeader(d);
       const load = dv.getUint32(h + 76, true) + dv.getUint32(h + 80, true), align = dv.getUint32(h + 88, true), imports = dv.getUint32(h + 116, true);
-      out.push([load + 3 + 12 * imports + align - 1, new TextDecoder().decode(d).includes('_op1_screen_draw_cached'), !!(dv.getUint32(h + 36, true) & 0x1000)]);   // flags: KN_FLAG_COLD
-    } catch { out.push([d.length, false, false]); }
+      out.push([load + 3 + 12 * imports + align - 1, new TextDecoder().decode(d).includes('_op1_screen_draw_cached'), !!(dv.getUint32(h + 36, true) & 0x1000), p.split('/').pop()]);   // flags: KN_FLAG_COLD
+    } catch { out.push([d.length, false, false, p.split('/').pop()]); }
   }
-  for (const r of observedOwn) if (!listed.has(r.name) && !/off|removed/.test(r.state || '')) out.push([r.size || 0, false, false]);
+  for (const r of observedOwn) if (!listed.has(r.name) && !/off|removed/.test(r.state || '')) out.push([r.size || 0, false, false, r.name]);
   return out;
 }
 const ARENA_ORANGE = 92;                                         // the bar's colours: green up to 92 %, orange above, red over 100 %
@@ -422,6 +434,53 @@ function arenaHint(a) {
   const unlisted = [...observedOwn, ...observedOpus].some(r => !listed.has(r.name) && !/off|removed/.test(r.state || ''));
   return unlisted ? ARENA_TEXT.size : '';
 }
+// The bar's parts: what each kind of plugin takes, by the card a file belongs to. The core's own tables, always-in features
+// and the rounding ('Built in') aren't shown: the bar is the room there is for plugins (owner 2026-12-23), so its empty part is
+// the free space; a file of yours that isn't on a card is 'Your plugins'
+const ARENA_KINDS = [['Synths', '#7f77dd'], ['Effects', '#1d9e75'], ['Drums', '#d85a30'], ['Sequencers', '#d4537e'], ['Tools', '#378add'], ['Your plugins', '#c79a2b']];
+const memText = b => b >= 1000 * 1024 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`;
+const kindOf = (cat, type) => type === 'Drums' ? 'Drums' : type === 'Sequencers' ? 'Sequencers' : cat === 'synths' ? 'Synths' : cat === 'effects' ? 'Effects' : 'Tools';
+let fileCards = null;                                            // plugin file name -> {label, kind}, from the cards
+function cardOfFile(name, own) {                                 // own: a file you added, whatever bundled file shares its name. oplug1.dev's and GitHub's have cards, so they count as their card's kind
+  if (!fileCards) {
+    fileCards = new Map();
+    for (const cat of CATEGORIES) for (const it of cat.items) if (it.pick) {
+      const [g, id] = it.pick.split(':'), f = (release.catalog[g === 'plugin' ? 'op1r_plugins' : g] || []).find(x => x.id === id);
+      for (const n of [f?.file, ...(f?.files || [])]) if (n && !fileCards.has(n)) fileCards.set(n, {label: it.name, kind: f.always ? 'Built in' : kindOf(cat.id, it.type)});
+    }
+    for (const f of release.catalog.op1r_plugins || []) if (f.part_of && f.file) fileCards.set(f.file, {label: f.name, kind: 'Synths'});
+    const by = {synth: 'Synths', fx: 'Effects'};
+    for (const g of ['synths', 'effects', 'utilities', 'op1r_plugins']) for (const f of release.catalog[g] || []) for (const n of [f.file, ...(f.files || [])]) {
+      if (n && !fileCards.has(n)) fileCards.set(n, {label: f.name, kind: f.always ? 'Built in' : by[release.plugin_metadata?.plugins.find(p => p.path === 'content/' + n)?.kind] || 'Tools'});
+    }
+  }
+  const [key, p] = [...oplug].find(([, x]) => x.file.name === name || oplugName(x) === name) || [];
+  // a former bundled file (dx, sim, ...) has no category of its own in oplug1.json: its workshop card has it
+  if (p) for (const cat of CATEGORIES) for (const it of cat.items) if (it.oplug === key) return {label: it.name, kind: kindOf(cat.id, it.type)};
+  return (!own && fileCards.get(name)) || (p ? {label: p.name, kind: kindOf(p.category, p.type)} : {label: String(name || 'your file').replace(/^opus\/|\.(knl|op1p|opmod)$/g, ''), kind: 'Your plugins'});
+}
+// One sum for the bar, though the OP-1 has two areas (heap 0's arena, and the cold tier for files marked cold): every plugin
+// counts with its size, whichever area it went to, and used + free = total. Free is what any plugin can use: the cold tier's
+// own free room (coldFree) is not shown, so a cold file that goes there adds to used and total and leaves free as it was
+function arenaUse(a) {
+  const kinds = new Map([...ARENA_KINDS.map(([k]) => [k, 0]), ['Built in', 0]]), all = a.placed.map(f => ({...f, ...cardOfFile(f.name, f.own)}));
+  let rest = a.need - a.unnamed;
+  for (const f of all) { kinds.set(f.kind, kinds.get(f.kind) + f.need); if (!f.away) rest -= f.need; }
+  kinds.set('Your plugins', kinds.get('Your plugins') + a.unnamed);   // bridge files this page doesn't list
+  kinds.set('Built in', kinds.get('Built in') + rest);
+  const free = a.max - a.need, used = ARENA_KINDS.reduce((n, [k]) => n + kinds.get(k), 0);
+  const total = used + Math.max(0, free), over = Math.max(0, -free);
+  const percent = over ? Math.ceil(100 + 100 * over / (total - over)) : Math.min(100, Math.round(100 * used / total));
+  return {kinds, free, total, percent, biggest: all.filter(f => !f.away && f.kind !== 'Built in').sort((x, y) => y.need - x.need).slice(0, 3)};
+}
+// Each card's number: the memory its files take
+function cardMemory() {
+  for (const tag of document.querySelectorAll('#cat-panels .cat-kb[data-files]')) {
+    const all = JSON.parse(tag.dataset.files).filter(([, , , part]) => !part || pluginTicked(part)).reduce((s, [, need]) => s + need, 0);
+    tag.textContent = `${Math.max(1, Math.round(all / 1024))} KB`;
+    tag.title = 'Memory it needs';
+  }
+}
 function showArena(a) {
   const box = $('arena');
   if (!box) return;
@@ -429,9 +488,16 @@ function showArena(a) {
   if (!a) return;
   const level = a.percent > 100 ? 'red' : a.percent > ARENA_ORANGE ? 'orange' : 'green';
   box.dataset.level = level;
-  $('arena-pct').textContent = `${a.percent.toFixed(1)} %`;
-  $('arena-fill').style.width = `${Math.min(100, a.percent)}%`;
-  const note = [ARENA_TEXT[level], arenaHint(a)].filter(Boolean).join(' ');
+  const use = arenaUse(a), {free} = use;
+  $('arena-pct').textContent = `${use.percent} % · ${free >= 0 ? `${memText(free)} free` : `${memText(-free)} over`}`;
+  $('arena-pct').title = `Of ${memText(use.total)}`;
+  const parts = [...ARENA_KINDS.map(([k, colour]) => [k, colour, use.kinds.get(k)]), ['Free', 'free', free]].filter(([, , n]) => n >= 1024);
+  const paint = (e, colour) => { if (colour[0] === '#') e.style.background = colour; else e.className = colour; return e; };
+  $('arena-fill').replaceChildren(...parts.map(([k, colour, n]) => { const s = paint(el('i'), colour); s.style.width = `${100 * n / use.total}%`; s.title = `${k}: ${memText(n)}`; return s; }));
+  $('arena-kinds').replaceChildren(...parts.map(([k, colour, n]) => { const li = el('li'); li.append(paint(el('i'), colour), el('span', '', k), el('b', '', memText(n))); return li; }));
+  cardMemory();
+  const over = level === 'red' ? `Untick ${memText(-free)} or more to build. Biggest: ${use.biggest.map(f => `${f.label} ${memText(f.need)}`).join(', ')}.` : ARENA_TEXT[level];
+  const note = [over, arenaHint(a)].filter(Boolean).join(' ');
   $('arena-note').textContent = note;
   $('arena-note').hidden = !note;
 }
@@ -481,7 +547,7 @@ const escapeText = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&l
 function update() {
   rememberSelection();
   shareWithManual();
-  countTabs();
+  countTabs(); showParts();
   const selection = selectionReview();
   updateSummary();
   $('build').disabled = busy || devicePending || storageBlocked || !release || !file || (selection.blocked || selection.packageOver || !!selection.conflicts.length);
@@ -927,7 +993,7 @@ async function settlePlan(inv, wanted, opts, full = false) {
     const forceOn = [], forceOff = [];
     for (const e of preliminary.entries) {                        // workshop plugins: the main page decides
       const tick = catalogTick(e.path);
-      if (tick) (tick.checked ? forceOn : forceOff).push(e.name);
+      if (tick) (tick.checked && (!tick.dataset.part || pluginTicked(tick.dataset.part)) ? forceOn : forceOff).push(e.name);   // an instrument goes with PLATTER
     }
     let plan = planner(inv, desired, {...opts, own, drop, forceOn, forceOff});
     const signature = reviewSignature(inv, plan.entries);
@@ -1262,12 +1328,18 @@ function showOwn(inv) {
     const fromOplug = [...oplug.values()].find(o => o.file.name === fileName && oplugName(o) === i.name);
     rows.set(i.name, {name: i.name, path: p, title: opusPath(p) ? i.savedName : '', label: `${fromOplug ? 'From ' + hostName(fromOplug) : opusPath(p) ? 'Opus plugin' : 'Your plugin'} · ${on ? (opusPath(p) ? opusLabel(on).replace(/^Opus plugin · /, '') : 'Installed') : 'Ready to add / update'} · ${fileName} · ${Math.max(1, Math.round(d.length / 1024))} KB`});
   }
+  // a plugin with a card (oplug1.dev, GitHub) is ticked and unticked there, so it isn't one of yours: listed only when the OP-1 has something to say about it
+  for (const [p, d] of ownFiles) {
+    const name = pluginInfo(p, d).name, row = rows.get(name), on = [...observedOwn, ...observedOpus].find(r => r.path === p);
+    if (![...oplug.values()].some(o => oplugName(o) === name)) continue;
+    if (on && on.state !== 'loaded') row.card = true; else rows.delete(name);
+  }
   if (deviceInventory) for (const r of ownState.removals) rows.set(removalId(r), {...r, pending: true, label: 'Your plugin · Will be removed on update'});
   const found = showLeftovers();
   for (const o of found.old) { const row = rows.get(o.name); if (row) row.label = row.pending ? 'Old copy · Will be removed on update' : 'Old copy from op1r or an earlier build · Installed'; }
   $('own-list').replaceChildren(...[...rows.values()].map(r => {
     const li = document.createElement('li'), name = document.createElement('span'), btn = document.createElement('button');
-    li.dataset.pendingRemoval = String(!!r.pending);
+    li.dataset.pendingRemoval = String(!!r.pending); if (r.card) li.dataset.card = '';
     name.textContent = `${r.title ? `${r.title} (${r.path})` : r.name || r.path} · ${r.label}`;
     btn.type = 'button'; btn.textContent = pendingUpdate() ? 'Verify first' : r.pending ? 'Undo' : 'Remove'; btn.disabled = busy || devicePending;
     btn.onclick = async () => {
@@ -1438,8 +1510,8 @@ const bundleName = id => builtins().find(b => b.id === id)?.name || bundle.own.f
 // choices() for a set of picks instead of the boxes on the page (pluginArena's input)
 function choicesFor(on) {
   const group = g => release.catalog[g].filter(f => on.has(`${g}:${f.id}`)).map(f => f.id);
-  const hidden = (release.catalog.op1r_plugins || []).filter(f => !f.reserved && !f.always &&
-    (document.querySelector(`input[data-plugin="${CSS.escape(f.id)}"]`) ? !on.has('plugin:' + f.id) : f.default === false)).map(f => f.id);
+  const hidden = (release.catalog.op1r_plugins || []).filter(f => !f.reserved && !f.always && (f.part_of && !on.has('plugin:' + f.part_of) ||
+    (document.querySelector(`input[data-plugin="${CSS.escape(f.id)}"]`) ? !on.has('plugin:' + f.id) : f.default === false))).map(f => f.id);
   return {schema: 1, base: release.catalog.base, synths: group('synths'), effects: group('effects'), utilities: group('utilities'),
     preset_cap: Math.max(...release.catalog.preset_caps), ...(hidden.length ? {hidden} : {})};
 }
@@ -1450,7 +1522,7 @@ function wantFor(ids) {
   for (const id of settleNeeds(new Set([...t].filter(k => k.startsWith('plugin:')).map(k => k.slice(7))), release.catalog, null)) t.add('plugin:' + id);
   return t;
 }
-const pct = a => a ? `${Math.round(a.percent)} %` : '—';
+const pct = a => a ? `${arenaUse(a).percent} %` : '—';                  // the same number as the bar's
 const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 const label = ids => B.names(ids.map(bundleName), 3);
 // the release's New! cards that a set leaves off
@@ -1580,7 +1652,7 @@ function renderStrip(cur, now, locked) {
   if (track && !mark) { mark = el('i', 'arena-ghost'); mark.id = 'arena-ghost'; track.append(mark); note = el('p', 'arena-ghost-note'); note.id = 'arena-ghost-note'; $('arena').append(note); }
   if (mark) {
     mark.hidden = note.hidden = !ghost || locked;
-    if (ghost) { mark.style.left = `${Math.min(100, ghost.percent)}%`; note.textContent = `Dashed line: ${pct(ghost)} after Use`; }
+    if (ghost) { const g = arenaUse(ghost); mark.style.left = `${Math.min(100, g.percent)}%`; note.textContent = `Dashed line: ${g.free < 0 ? memText(-g.free) + ' over' : memText(g.free) + ' free'} after Use`; }
   }
 }
 // the ticks changed in code: what a click on a box does (the line-493 handler), and the presets card follows
@@ -1776,6 +1848,7 @@ const CREDIT_SHORT = {
   'hundekraft · workflow inspired by OP-1 Field': 'hundekraft',
   'hundekraft, after OberVave by zvenson': 'hundekraft, after zvenson',
   'SquareWave Studio · libpo32 by Eric Lewis · kits after CNTR RNDM': 'SquareWave Studio · Eric Lewis',
+  'hundekraft · turntable art by Rackes · samples by Jeff Learman (jRhodes3d), Greg Sullivan (Wurlitzer EP200, Pianet T) and the Stevie Clavinet set': 'hundekraft · art by Rackes',
   'Volker Junginger (ESC_CODE), after +bubbler~ by Tom Erbe / SoundHack': 'ESC_CODE, after Tom Erbe',
   'Volker Junginger (ESC_CODE), after +delay~ by Tom Erbe / SoundHack': 'ESC_CODE, after Tom Erbe',
   'Volker Junginger (ESC_CODE), after +pitchdelay~ by Tom Erbe / SoundHack': 'ESC_CODE, after Tom Erbe',
@@ -1802,7 +1875,7 @@ function oplugCard(p, isNew = false) {
   if (title !== p.name) nameEl.title = `${p.name} on ${gh ? 'GitHub' : 'oplug1.dev'}`;
   head.append(input, nameEl);
   if (isNew) head.append(el('span', 'cat-new cat-new-now', `New in ${p.since}`));
-  head.append(badge, el('span', 'cat-kb', `${oplugKb(p)} KB`));
+  head.append(badge, oplugMem(p));
   const pic = document.createElement('img'); pic.alt = `${title} on the OP–1 screen (from its ${gh ? 'GitHub' : 'oplug1'} page)`; pic.width = 400; pic.height = 200; pic.loading = 'lazy';
   if (p.cover) pic.src = p.cover; else pic.classList.add('cat-nopic');
   const line = el('span', 'cat-line', p.line), by = el('span', 'cat-by');
@@ -1864,16 +1937,62 @@ function syncOplug() {
     input.checked = ownFiles.some(([path, d]) => pluginInfo(path, d).name === oplugName(p));
   }
 }
+// A plugin made of parts (PLATTER's instruments): their boxes are in the card but hidden, a button on it opens the popup
+// with the choice, and ticking the card opens it too. At least one is always on: Use is off until one is ticked.
+function addParts(card, name, parts, metaOf) {
+  const box = el('span', 'cat-parts'), store = el('span'), open = el('button', 'cat-parts-open'); store.hidden = true; open.type = 'button';
+  for (const p of parts) {
+    const i = el('input'); i.type = 'checkbox'; i.checked = true; i.dataset.plugin = p.id; i.dataset.part = p.part_of; i.setAttribute('aria-label', p.name); store.append(i);
+  }
+  open.onclick = e => { e.preventDefault(); if (!editingLocked()) partsDialog(name, parts, metaOf, false); };
+  box.append(store, open); card.querySelector('.cat-by').before(box);
+}
+function showParts() {
+  for (const box of document.querySelectorAll('.cat-parts')) {
+    const all = [...box.querySelectorAll('input')], on = all.filter(i => i.checked), part = i => release.catalog.op1r_plugins.find(f => f.id === i.dataset.plugin).part;
+    const b = box.querySelector('button'); b.textContent = on.length === all.length ? `All ${all.length} instruments` : on.map(part).join(', ') || 'Choose instruments';
+    b.setAttribute('aria-label', `Choose instruments${on.length ? ': ' + on.map(part).join(', ') : ''}`); b.disabled = editingLocked();
+  }
+}
+function partsDialog(name, parts, metaOf, adding) {              // adding: the card was just ticked, so Cancel takes it out again
+  const whole = parts[0].part_of, card = document.querySelector(`input[data-plugin="${whole}"]`), kb = id => metaOf.get('content/' + id + '.knl')?.arena || 0;
+  const none = !parts.some(p => pluginTicked(p.id));             // no choice yet: start with all of them
+  const rows = parts.map(p => {
+    const lab = el('label', 'part-row'), i = el('input'); i.type = 'checkbox'; i.checked = none || pluginTicked(p.id); i.value = p.id;
+    lab.append(i, el('span', '', p.part), el('span', 'part-kb', memText(kb(p.id)))); return lab;
+  });
+  const ticked = () => rows.map(l => l.firstChild).filter(i => i.checked).map(i => i.value), total = el('p', 'part-total'), before = card.checked;
+  let done = false;                                                // once: a button, or Esc through the dialog's close event
+  const cancel = () => { if (done) return; done = true; if (adding) { card.checked = false; ticksChanged(`${name} left out.`); } };
+  const d = dialog(`Instruments in ${name}`, [el('p', 'bmuted', 'Leave out the ones you don\'t play to save plugin memory. You can change this later.'), ...rows, total], [
+    ['Cancel', () => { closeDialog(); cancel(); }], [adding || !before ? `Add ${name}` : 'Use these', () => {
+      const on = ticked(); if (done || !on.length) return;
+      done = true; closeDialog();
+      for (const p of parts) document.querySelector(`input[data-plugin="${p.id}"]`).checked = on.includes(p.id);
+      card.checked = true; ticksChanged(`${name} updated.`);
+    }, true]]);
+  const show = () => {
+    const on = ticked(); d.querySelector('.bbtn.primary').disabled = !on.length;
+    total.textContent = on.length ? `${name} takes ${memText(kb(whole) + on.reduce((n, id) => n + kb(id), 0))} in all` : 'Pick at least one instrument.'; total.classList.toggle('bwarn', !on.length);
+  };
+  for (const l of rows) l.firstChild.onchange = show;
+  d.addEventListener('close', cancel, {once: true});
+  show();
+}
+$('workshop').addEventListener('change', e => {
+  const id = e.target.dataset?.plugin, parts = id && !e.target.dataset.part && e.target.checked ? partsOf(id, release.catalog) : [];
+  if (parts.length) partsDialog(release.catalog.op1r_plugins.find(f => f.id === id).name, parts, new Map((release.plugin_metadata?.plugins || []).map(p => [p.path, p])), true);
+});
 function renderCatalog() {
   const tabs = $('cat-tabs'), panels = $('cat-panels');
   // a choice the release offers; 'always' entries are built into this base's core, so they have no box
   const has = pick => { const [g, id] = pick.split(':'); return (g === 'plugin' ? release.catalog.op1r_plugins || [] : release.catalog[g] || []).some(f => f.id === id && !f.always); };
   // plugin memory per card: the arena of the files a pick ships (release plugin_metadata), in KB
-  const arenaOf = new Map((release.plugin_metadata?.plugins || []).map(p => [p.path, p.arena || p.foreignArena || 0]));
+  const metaOf = new Map((release.plugin_metadata?.plugins || []).map(p => [p.path, p]));
   const kbOf = pick => {
     const [g, id] = pick.split(':'), f = (g === 'plugin' ? release.catalog.op1r_plugins || [] : release.catalog[g] || []).find(x => x.id === id);
-    const b = [f?.file, ...(f?.files || [])].filter(Boolean).reduce((n, name) => n + (arenaOf.get('content/' + name) || 0), 0);
-    return b ? `${Math.max(1, Math.round(b / 1024))} KB` : '';
+    return [f?.file, ...(f?.files || [])].filter(Boolean).map(n => [n, metaOf.get('content/' + n)]).filter(([, p]) => p?.arena || p?.foreignArena).map(([n, p]) => [n, p.arena || p.foreignArena, !!p.cold])
+      .concat(partsOf(id, release.catalog).map(q => [q.file, metaOf.get('content/' + q.file)?.arena || 0, false, q.id]));
   };
   // a beta or rc counts as its release here: "3.4 beta 2" shows what is new in 3.4
   const version = String(release.release.product?.version || '').replace(/\s+(?:beta|rc)\b.*$/i, ''), badge = it => it.since && it.since === version ? `New in ${version}` : 'New!';
@@ -1915,9 +2034,9 @@ function renderCatalog() {
       if (it.isNew) { const tag = document.createElement('span'); tag.className = 'cat-new' + (it.since === version ? ' cat-new-now' : ''); tag.textContent = badge(it); head.append(tag); }
       if (it.oplug) {
         const p = oplug.get(it.oplug), src = el('a', 'cat-src', 'on oplug1'); src.href = p.page; src.target = '_blank'; src.rel = 'noopener'; src.title = `${it.name} on oplug1.dev`;
-        head.append(src, el('span', 'cat-kb', `${oplugKb(p)} KB`));
+        head.append(src, oplugMem(p));
       }
-      const size = it.pick && kbOf(it.pick); if (size) { const tag = document.createElement('span'); tag.className = 'cat-kb'; tag.textContent = size; head.append(tag); }
+      const files = it.pick ? kbOf(it.pick) : []; if (files.length) { const tag = el('span', 'cat-kb'); tag.dataset.files = JSON.stringify(files); head.append(tag); }   // cardMemory() writes the number
       const pic = document.createElement('img'), nativePic = kennel() && it.kennelImg; pic.src = nativePic || it.img; pic.alt = (nativePic ? it.kennelImageAlt : it.imageAlt) || `${it.name} on the OP–1 screen`; pic.width = 400; pic.height = 200; pic.loading = 'lazy';
       const line = document.createElement('span'); line.className = 'cat-line'; line.textContent = it.line + ' ';
       const more = document.createElement('a'); more.href = `manual.html#${it.manual}`; more.textContent = 'manual →'; line.append(more);
@@ -1926,6 +2045,8 @@ function renderCatalog() {
       if (cups) line.prepend(cups);                                  // the cups float right on the description's first line (owner)
       card.append(head, pic, line, by);
       arrangeCard(card);
+      const parts = it.pick ? partsOf(it.pick.split(':')[1], release.catalog) : [];
+      if (parts.length) addParts(card, it.name, parts, metaOf);
       if (it.oplug) { const fail = el('span', 'cat-fail'); fail.hidden = true; fail.setAttribute('role', 'status'); card.append(fail); }
       panel.append(card);
       if (k2 === lastHk) appendNew();
@@ -2038,7 +2159,7 @@ function applyFilters() {
   countTabs();
 }
 function categoryCounts(panel) {
-  const boxes = [...panel.querySelectorAll('.cat-card input[type=checkbox]')];   // always-in cards have no box: not counted
+  const boxes = [...panel.querySelectorAll('.cat-card input[type=checkbox]:not([data-part])')];   // always-in cards have no box: not counted
   return {total: boxes.length, selected: boxes.filter(box => box.checked).length};
 }
 function updateSummary() {
@@ -2057,7 +2178,7 @@ function updateSummary() {
   }
   if ($('panel-your-plugins')) {
     const pending = $('own-list').querySelectorAll('[data-pending-removal=true]').length;
-    const kept = $('own-list').children.length - pending;
+    const kept = $('own-list').querySelectorAll('li:not([data-card])').length - pending;
     row('Your plugins', `${kept} kept${pending ? ` · ${pending} to remove` : ''}`);
   }
   row('User preset limit', choices().preset_cap.toLocaleString('en-US'), 'cap-count');
@@ -2065,7 +2186,7 @@ function updateSummary() {
 }
 function countTabs() {                                            // ticked / all on each tab
   for (const tab of document.querySelectorAll('#cat-tabs [role=tab]')) {
-    if (tab.id === 'tab-your-plugins') { tab.querySelector('[data-count]').textContent = $('own-list').children.length; continue; }
+    if (tab.id === 'tab-your-plugins') { tab.querySelector('[data-count]').textContent = $('own-list').querySelectorAll('li:not([data-card])').length; continue; }
     const panel = $(tab.getAttribute('aria-controls')), count = categoryCounts(panel);
     tab.querySelector('[data-count]').textContent = filters.q ? `${panel.dataset.shown ?? count.total} found` : `${count.selected}/${count.total}`;
   }

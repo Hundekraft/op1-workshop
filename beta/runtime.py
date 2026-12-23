@@ -67,6 +67,9 @@ def normalize(config, catalog):
     if (not isinstance(hidden, list) or any(not isinstance(v, str) for v in hidden)
             or len(set(hidden)) != len(hidden) or any(v not in valid for v in hidden)):
         raise ValueError('Unknown or duplicate hidden plugins: ' + ', '.join(_bad(hidden, valid)))
+    # PLATTER's instruments are files of their own (catalog "part_of"): left out with it, and at least one stays with it
+    if isinstance(hidden, list):
+        hidden = with_parts(hidden, catalog)
     if hidden:
         out['hidden'] = [v for v in valid if v in hidden]
     entries = {f['id']: f for g in ('synths', 'effects', 'utilities', 'op1r_plugins') for f in catalog.get(g, [])}
@@ -79,6 +82,20 @@ def normalize(config, catalog):
     for i in on:
         if not set(entries.get(i, {}).get('needs', [])) <= on:
             raise ValueError(i + ' needs ' + ', '.join(entries[i]['needs']))
+    return out
+
+
+def with_parts(hidden, catalog):
+    """A hidden list with the parts (catalog "part_of") of every hidden plugin in it. A plugin that is in needs one part."""
+    out, parts = list(hidden), {}
+    for f in catalog.get('op1r_plugins', []):
+        if f.get('part_of'):
+            parts.setdefault(f['part_of'], []).append(f['id'])
+    for whole, ids in parts.items():
+        if whole in out:
+            out += [i for i in ids if i not in out]
+        elif all(i in out for i in ids):
+            raise ValueError(f'{whole} needs at least one of ' + ', '.join(ids))
     return out
 
 
@@ -188,18 +205,18 @@ def arena_need(files, terms, foreign=0):
     static-art cache when any of them uses it, rounded up to the arena's step. files: [(need, uses_art_cache[, cold])]
     in boot order (user files first, then the shipped ones, each by name); terms: release.json plugin_arena.
     The cold tier (terms cold_size, kn_mem.h KN_COLD_LO..KN_COLD_HI): a file flagged KN_FLAG_COLD takes its need from it
-    first come first served and leaves heap 0 only while it fits; one that doesn't fit goes to heap 0. After the files:
+    first come first served and leaves heap 0 only while it fits (terms cold_keep: room left for the core's tables); one that doesn't fit goes to heap 0. After the files:
     the art cache (when used and terms art_cold; else heap 0), then ss_layer and col_lut, each only if it still fits
     (they never touch heap 0). Terms without cold_size (older cores) have no cold tier.
     -> need (heap 0), percent of the ceiling, how far over the ceiling (a set over it can't load: the files past it are
     refused), and cold_need / cold_room. The boot stops adding at the ceiling; this sum keeps going so 'over' says by
     how much. foreign: the plugin bridge's .opmod files, counted as kn_foreign_need does (opmods.arena; no per_file)."""
-    room = terms.get('cold_size', 0)
+    room, keep = terms.get('cold_size', 0), terms.get('cold_keep', 0)
     cold, heap, art = 0, terms['fixed'] + terms['per_file'] * len(files) + foreign, False
     for f in files:
         need, cache = f[0], f[1]
         art = art or bool(cache)
-        if len(f) > 2 and f[2] and need <= room - cold:
+        if len(f) > 2 and f[2] and need <= room - keep - cold:
             cold += need
         else:
             heap += need

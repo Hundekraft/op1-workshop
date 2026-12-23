@@ -105,6 +105,15 @@ export const SUPPORT =
     "url": "https://buymeacoffee.com/sammibabe666"
    }
   ]
+ },
+ "hundekraft": {
+  "made": "the workshop, kennel and the hundekraft synths, effects and sequencers",
+  "links": [
+   {
+    "label": "Buy Me a Coffee",
+    "url": "https://buymeacoffee.com/hundekraft"
+   }
+  ]
  }
 }
 // SUPPORT-JSON-END
