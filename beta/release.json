@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "release": {
-    "id": "f4030cd15e77df8a",
+    "id": "4fe7215d68920cf1",
     "product": {
       "name": "hundekraft",
       "version": "3.4 beta 24",
@@ -1970,7 +1970,7 @@
   "base_sha256": "9267068d33bba41c6f5a03d6429e8ddfb32759612a13c066acd5771a28a28c3e",
   "variants": {
     "200000000000007ff": {
-      "sha256": "d8aef7ce657dadc0be3e58edde0f4b09c48ba79e7659b9d830d9f49138b73065",
+      "sha256": "2fc4d6083e4897e555980d207d86bf8f9c074d703ed9564f6d3eeafcec96f666",
       "sizes": {
         "image_bytes": 0,
         "memory_bytes": 70728,
@@ -6359,5 +6359,5 @@
     "crc": 2963681937
   },
   "plugin_max": 1048576,
-  "cores_sha256": "c34b569fb8efe584fc5e733b5d4292774cb0670305177d6a630175c386daba3e"
+  "cores_sha256": "764764964ecb13850739e43ee8f24a8c4c845520f32007336d6d35bc9f60bbd2"
 }

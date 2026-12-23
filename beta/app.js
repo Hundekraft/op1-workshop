@@ -7,7 +7,7 @@ import {initStartClean} from './backup.js?v=3.2-clean-20261104';                
 import {showPlan, claimText} from './plugin-plan.js?v=3.4-hub4-20261125';                       // kennel OP-1, same core: single plugin files
 import {resolveConflicts} from './conflicts.js';
 import {showInventory} from './inventory-debug.js?v=3.4-kitpatch-20261126';           // ?push only: what a kennel OP-1 has installed
-import {CATEGORIES, TYPES, MAKER_PILLS} from './categories.js?v=3.4-denoise-20261223';                  // the front page: what's in a build, by category
+import {CATEGORIES, TYPES, MAKER_PILLS} from './categories.js?v=3.4-cards-20261223';                  // the front page: what's in a build, by category
 import {SUPPORT} from './creators.js?v=3.4-cups-20261223';                                // creators' own support links: a cup after their name
 import {initPresets} from './presets.js?v=3.4-lane-20261219';                 // presets on the OP-1 (list, add, replace, delete; no restart)
 import {initWavFiles} from './hits-files.js?v=3.4-hits-20261218';                // a .wav as an Amp cabinet IR (.cab, user/amp/) or a HITS pad's sample (user/hits/), sent from the presets section (applied at the restart)
