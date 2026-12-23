@@ -21,12 +21,12 @@
     "preset_cap": 1024
   },
   "release": {
-    "id": "4fe7215d68920cf1",
+    "id": "8aeda7d67585af3d",
     "product": {
       "name": "hundekraft",
-      "version": "3.4 beta 24",
-      "label": "hundekraft 3.4 beta 24",
-      "slug": "hundekraft-3.4-beta-24"
+      "version": "3.4 beta 25",
+      "label": "hundekraft 3.4 beta 25",
+      "slug": "hundekraft-3.4-beta-25"
     },
     "op1r_commit": "6b77bf3fe2a0a006dc79750b34c03c9ba8d8fe01",
     "experimental": true,
@@ -35,11 +35,11 @@
   "sizes": {
     "image_bytes": 0,
     "memory_bytes": 70728,
-    "plugin_arena_bytes": 8386788,
+    "plugin_arena_bytes": 8387460,
     "plugin_arena_estimate": 7667712,
     "plugin_arena_room": 6291456,
     "plugin_arena_foreign": 0,
-    "plugin_cold_estimate": 1468872,
+    "plugin_cold_estimate": 1469552,
     "plugin_cold_room": 1572864,
     "plugin_arena_percent": 121.9,
     "plugin_arena_over_budget": true,
@@ -47,11 +47,11 @@
     "plugin_decl_room": 1048576,
     "plugin_fx_lease_bytes": 1048576,
     "plugin_file_max": 1048576,
-    "plugin_file_bytes": 8615212,
+    "plugin_file_bytes": 8615716,
     "branding_bytes": 68,
     "branding_address": "0x1f37f00"
   },
-  "filename": "hundekraft-3.4-beta-24-200000000000007ff.op1",
+  "filename": "hundekraft-3.4-beta-25-200000000000007ff.op1",
   "presets": {
     "count": 500,
     "by_engine": {
@@ -2103,20 +2103,20 @@
   "patched_files": [
     {
       "path": "OP1_vdk.ldr",
-      "orig_sha256": "e0962bd9f950eb99e715ab96e64077146ac668b3b29328a67ac935ad33d5cf7f",
-      "result_sha256": "2c4753759e96578873045a055064329a8ffd7172575d4ebab36bcc9beda39879",
+      "orig_sha256": "a638183f39bf538c7f194acd52af8345e439ef9b172cc3d9b56f07c20e171d83",
+      "result_sha256": "b4c99fbb64fcac6764c84445a358f945aece9da82a9a1ca249f7f9c5ec569767",
       "ops": [
         {
           "op": "replace",
           "offset": 2,
-          "old": "d4",
-          "new": "38"
+          "old": "54",
+          "new": "b9"
         },
         {
           "op": "replace",
           "offset": 12,
-          "old": "54",
-          "new": "b8"
+          "old": "d40a",
+          "new": "380b"
         },
         {
           "op": "replace",
@@ -2228,9 +2228,9 @@
         },
         {
           "op": "insert",
-          "offset": 3017041,
+          "offset": 3017169,
           "blob": "OP1_vdk.ldr.insert.bin",
-          "sha256": "8df4579d7410c91d6a84db3d4ec2d4f316c852b50c1af3f384957b4e9af74d23",
+          "sha256": "3a3c6507e95ca9989145e0d0f840bfa780caf0ec4fa37e8c7fdb0ca3fd0b88c0",
           "size": 100
         }
       ]
@@ -2354,7 +2354,7 @@
     {
       "path": "content/denoise.knl",
       "blob": "content_denoise.knl",
-      "sha256": "d5e5e2ad5b79cf12ab656d0e3e98b10f689e54798f957d350841e6091b51d994",
+      "sha256": "3ede77f72502ac54e51a8355ba42017503c7ca654813872f3a52452e0706722b",
       "template": "content/display/iter.svg"
     },
     {
@@ -2426,7 +2426,7 @@
     {
       "path": "content/fluke.knl",
       "blob": "content_fluke.knl",
-      "sha256": "3f56e780a6f01c01db5bb977fca3b97547835bc7bcfe1a9df286408f13cb0bb2",
+      "sha256": "43ab739116e47bcd6f46cea620a364deeaed2761115fc4f1652074dfe4cf57dd",
       "template": "content/display/iter.svg"
     },
     {
@@ -2444,7 +2444,7 @@
     {
       "path": "content/fxpresets.knl",
       "blob": "content_fxpresets.knl",
-      "sha256": "bf93b1728a3a6d388bfa341ea95a566c818fbf08f112ed528806d4a5088716c2",
+      "sha256": "1e48dca10b83f1e5f9a5f62ab9c43976faac8a07b97941a5febb5c82f16f0e1c",
       "template": "content/display/iter.svg"
     },
     {
@@ -2462,7 +2462,7 @@
     {
       "path": "content/grids.knl",
       "blob": "content_grids.knl",
-      "sha256": "3e03e24e0454326134109c5a8ed2cc62f263af559fba86a304228d6515359228",
+      "sha256": "90dd9e081f722533288005b89ea9507c29272f9f4d1c63eb3b71cbc74f5eb2dd",
       "template": "content/display/iter.svg"
     },
     {
@@ -2480,7 +2480,7 @@
     {
       "path": "content/hits.knl",
       "blob": "content_hits.knl",
-      "sha256": "def36152140ce4cfcb2923b226b19187b434304ea901d21397bad2296decccbf",
+      "sha256": "9f2606347048faa1bb58fb51e54e500343c8f73fe7b545ad7f78ee33ac677e96",
       "template": "content/display/iter.svg"
     },
     {
@@ -2540,7 +2540,7 @@
     {
       "path": "content/keyvel.knl",
       "blob": "content_keyvel.knl",
-      "sha256": "2a5eacec8b91430d5bdc2ac28a4029e22f439063fe269b3009d9af46d969f9ef",
+      "sha256": "56a1c960e2f3d8b1b71d144e0dafafe421322cdef939efdec4890540098e595a",
       "template": "content/display/iter.svg"
     },
     {
@@ -2576,7 +2576,7 @@
     {
       "path": "content/meat.knl",
       "blob": "content_meat.knl",
-      "sha256": "110b856b31cbae7e902763f34e1c549b0e65877bf76960deae033188dfaa1bcb",
+      "sha256": "b4931ed3f65e01212a73e7e999af709d41dcbfe41b303cb5f2245af3da63ec37",
       "template": "content/display/iter.svg"
     },
     {
@@ -2624,7 +2624,7 @@
     {
       "path": "content/naming.knl",
       "blob": "content_naming.knl",
-      "sha256": "9e7985be77d6d3f400fd821c41d8f66780aac421c2220264a5af9da810329635",
+      "sha256": "da236efadac588ba5cc7059f977d7c21ec4432515d0e029c09481186720fe37b",
       "template": "content/display/iter.svg"
     },
     {
@@ -2672,7 +2672,7 @@
     {
       "path": "content/perform.knl",
       "blob": "content_perform.knl",
-      "sha256": "46ceecb35c80111deeaf002b8280de8100c05546f15f64845f4206e05d1ba387",
+      "sha256": "c736f1e32bfadf421522876bb76f198ed649dae1ae4ff3312d76fb7a02ba1066",
       "template": "content/display/iter.svg"
     },
     {
@@ -2738,7 +2738,7 @@
     {
       "path": "content/punch.knl",
       "blob": "content_punch.knl",
-      "sha256": "1496d84125f06263c0c23924b0e8d62e28cb06998430e54d32e5fb83a151d718",
+      "sha256": "26036616c81b97aee24573c42e3315c6c108cfd0fe24738019bd01f0c9add5dc",
       "template": "content/display/iter.svg"
     },
     {
@@ -2762,7 +2762,7 @@
     {
       "path": "content/randomiser.knl",
       "blob": "content_randomiser.knl",
-      "sha256": "87651216632f5887b2da7c6cda68e8c5f11024e563644ccca8fc64a027276b0d",
+      "sha256": "773b09c5c74bb58c4ff06000952d0797b779da31efcf9effe853016d264fc9e0",
       "template": "content/display/iter.svg"
     },
     {
@@ -2804,7 +2804,7 @@
     {
       "path": "content/scenes.knl",
       "blob": "content_scenes.knl",
-      "sha256": "9c150481b2373765feb9e48ca85a0e5f2cd3e2a4eec8683955ee2e721fd24bea",
+      "sha256": "7b5880c074acf7e2ad40d1d01d4ab618ec1045faf6a2ee346aef84320f47d0a6",
       "template": "content/display/iter.svg"
     },
     {
@@ -2870,7 +2870,7 @@
     {
       "path": "content/supersaw.knl",
       "blob": "content_supersaw.knl",
-      "sha256": "7771cf6bffbb5863919d4487f2a47c43350559179cbd15f7840ac1dd5e0dda35",
+      "sha256": "96da52e98f92f732f5b74a6e947a9f506358ee44c4ac1b1a386a8a78a9e4e394",
       "template": "content/display/iter.svg"
     },
     {
@@ -2918,7 +2918,7 @@
     {
       "path": "content/trigguard.knl",
       "blob": "content_trigguard.knl",
-      "sha256": "21d04fb620a7257488130b3eecc4814000ae943dd713914ed7a54aaf2eceb887",
+      "sha256": "429ba239d60bfd50c43b3247ad404c1e5820a41fcb948462ce3f6717f701bf31",
       "template": "content/display/iter.svg"
     },
     {
@@ -2981,6 +2981,6 @@
     }
   ],
   "result": {
-    "tar_sha256": "89fc4f50fe5a935fec6433b47bcf33e2242e786f61cfae1b2f53910e0983e2c6"
+    "tar_sha256": "9e7fa174f6c331ddb1af6ec1cd2a9faa1402a8c30d52ba0d2b2902a45d668f2f"
   }
 }

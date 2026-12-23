@@ -13,19 +13,19 @@
   {
    "path": "OP1_vdk.ldr",
    "orig_sha256": "f79d299f6f9019c998013a4176223a6a1bc999a2d8c54451346861f6ea455c74",
-   "result_sha256": "e0962bd9f950eb99e715ab96e64077146ac668b3b29328a67ac935ad33d5cf7f",
+   "result_sha256": "a638183f39bf538c7f194acd52af8345e439ef9b172cc3d9b56f07c20e171d83",
    "ops": [
     {
      "op": "replace",
      "offset": 2,
      "old": "7f",
-     "new": "d4"
+     "new": "54"
     },
     {
      "op": "replace",
      "offset": 12,
      "old": "d82221",
-     "new": "540a2e"
+     "new": "d40a2e"
     },
     {
      "op": "replace",
@@ -43,55 +43,55 @@
      "op": "replace",
      "offset": 317152,
      "old": "26bfa3",
-     "new": "cc45e8"
+     "new": "8048e8"
     },
     {
      "op": "replace",
      "offset": 317276,
      "old": "d0bfa3",
-     "new": "d845e8"
+     "new": "8c48e8"
     },
     {
      "op": "replace",
      "offset": 317408,
      "old": "78c0a3",
-     "new": "0246e8"
+     "new": "b648e8"
     },
     {
      "op": "replace",
      "offset": 348112,
      "old": "da16a7",
-     "new": "e84ee8"
+     "new": "9c51e8"
     },
     {
      "op": "replace",
      "offset": 410896,
      "old": "78f593",
-     "new": "b840e5"
+     "new": "7442e5"
     },
     {
      "op": "replace",
      "offset": 410984,
      "old": "6cf893",
-     "new": "2c24e5"
+     "new": "e825e5"
     },
     {
      "op": "replace",
      "offset": 411072,
      "old": "dc0794",
-     "new": "c840e5"
+     "new": "8442e5"
     },
     {
      "op": "replace",
      "offset": 411160,
      "old": "acff93",
-     "new": "cc0ae6"
+     "new": "880ce6"
     },
     {
      "op": "replace",
      "offset": 411336,
      "old": "740594",
-     "new": "7040e5"
+     "new": "2c42e5"
     },
     {
      "op": "replace",
@@ -103,7 +103,7 @@
      "op": "replace",
      "offset": 411568,
      "old": "fc5094",
-     "new": "d021e2"
+     "new": "e421e2"
     },
     {
      "op": "replace",
@@ -115,31 +115,31 @@
      "op": "replace",
      "offset": 411936,
      "old": "302d96",
-     "new": "1ccae4"
+     "new": "d8cbe4"
     },
     {
      "op": "replace",
      "offset": 411992,
      "old": "e05596",
-     "new": "54cae4"
+     "new": "10cce4"
     },
     {
      "op": "replace",
      "offset": 412352,
      "old": "e80e970100000000e60d9701000000005c0e9701000000007e0e97",
-     "new": "4240e80100000000603fe801000000000642e801000000002441e8"
+     "new": "f642e801000000001442e80100000000ba44e80100000000d843e8"
     },
     {
      "op": "replace",
      "offset": 412896,
      "old": "ec89970100000000268997",
-     "new": "481be50100000000d01ee5"
+     "new": "041de501000000008c20e5"
     },
     {
      "op": "replace",
      "offset": 412920,
      "old": "988897",
-     "new": "741fe5"
+     "new": "3021e5"
     },
     {
      "op": "replace",
@@ -151,7 +151,7 @@
      "op": "replace",
      "offset": 413096,
      "old": "42dc97",
-     "new": "9820e2"
+     "new": "ac20e2"
     },
     {
      "op": "replace",
@@ -169,7 +169,7 @@
      "op": "replace",
      "offset": 414288,
      "old": "4c689a",
-     "new": "9c21e2"
+     "new": "b021e2"
     },
     {
      "op": "replace",
@@ -181,7 +181,7 @@
      "op": "replace",
      "offset": 414784,
      "old": "3cf89a",
-     "new": "cc20e2"
+     "new": "e020e2"
     },
     {
      "op": "replace",
@@ -199,25 +199,25 @@
      "op": "replace",
      "offset": 416000,
      "old": "80979c",
-     "new": "6858e5"
+     "new": "245ae5"
     },
     {
      "op": "replace",
      "offset": 416328,
      "old": "68ce9c010000000030ce9c",
-     "new": "0e46e801000000002cfde0"
+     "new": "c248e8010000000040fde0"
     },
     {
      "op": "replace",
      "offset": 416360,
      "old": "48d09c01000000002ece9c",
-     "new": "5a46e8010000000094fde0"
+     "new": "0e49e80100000000a8fde0"
     },
     {
      "op": "replace",
      "offset": 416392,
      "old": "04d19c01000000002cce9c",
-     "new": "3446e80100000000fcfde0"
+     "new": "e848e8010000000010fee0"
     },
     {
      "op": "replace",
@@ -229,7 +229,7 @@
      "op": "replace",
      "offset": 417368,
      "old": "2c669e",
-     "new": "0021e2"
+     "new": "1421e2"
     },
     {
      "op": "replace",
@@ -257,9 +257,9 @@
     },
     {
      "op": "replace",
-     "offset": 418889,
-     "old": "6ca1",
-     "new": "ede1"
+     "offset": 418888,
+     "old": "006ca1",
+     "new": "14ede1"
     },
     {
      "op": "replace",
@@ -271,7 +271,7 @@
      "op": "replace",
      "offset": 419120,
      "old": "5cc2a1",
-     "new": "3421e2"
+     "new": "4821e2"
     },
     {
      "op": "replace",
@@ -283,7 +283,7 @@
      "op": "replace",
      "offset": 419320,
      "old": "fc2fa3",
-     "new": "6821e2"
+     "new": "7c21e2"
     },
     {
      "op": "replace",
@@ -301,13 +301,13 @@
      "op": "replace",
      "offset": 420880,
      "old": "7c1aa50100000000f418a5",
-     "new": "f808e601000000003809e6"
+     "new": "b40ae60100000000f40ae6"
     },
     {
      "op": "replace",
      "offset": 420904,
      "old": "6419a5",
-     "new": "5409e6"
+     "new": "100be6"
     },
     {
      "op": "replace",
@@ -319,19 +319,19 @@
      "op": "replace",
      "offset": 421248,
      "old": "94cfa5",
-     "new": "d895e1"
+     "new": "ec95e1"
     },
     {
      "op": "replace",
      "offset": 421280,
      "old": "40e2a5",
-     "new": "502ce1"
+     "new": "642ce1"
     },
     {
      "op": "replace",
      "offset": 421952,
      "old": "bc5ba6",
-     "new": "fc6de5"
+     "new": "b86fe5"
     },
     {
      "op": "replace",
@@ -343,19 +343,19 @@
      "op": "replace",
      "offset": 432908,
      "old": "00e80000",
-     "new": "2be2c87f"
+     "new": "2be22281"
     },
     {
      "op": "replace",
      "offset": 433100,
      "old": "00e80000",
-     "new": "2be2507f"
+     "new": "2be2aa80"
     },
     {
      "op": "replace",
      "offset": 453476,
      "old": "00e80400",
-     "new": "2be2d25a"
+     "new": "2be22c5c"
     },
     {
      "op": "replace",
@@ -367,43 +367,43 @@
      "op": "replace",
      "offset": 460898,
      "old": "02e3490b",
-     "new": "27e30deb"
+     "new": "27e317eb"
     },
     {
      "op": "replace",
      "offset": 460934,
      "old": "09e39dc9",
-     "new": "27e363e6"
+     "new": "27e36de6"
     },
     {
      "op": "replace",
      "offset": 461112,
      "old": "02e3de0a",
-     "new": "27e33eeb"
+     "new": "27e348eb"
     },
     {
      "op": "replace",
      "offset": 461266,
      "old": "09e381c9",
-     "new": "27e395f4"
+     "new": "27e39ff4"
     },
     {
      "op": "replace",
      "offset": 461476,
      "old": "09e3e0c7",
-     "new": "27e3baea"
+     "new": "27e3c4ea"
     },
     {
      "op": "replace",
      "offset": 461692,
      "old": "09e308c8",
-     "new": "27e3e0ea"
+     "new": "27e3eaea"
     },
     {
      "op": "replace",
      "offset": 461816,
      "old": "09e38cc8",
-     "new": "27e324ee"
+     "new": "27e32eee"
     },
     {
      "op": "replace",
@@ -421,19 +421,19 @@
      "op": "replace",
      "offset": 608206,
      "old": "06e3432b",
-     "new": "28e3cba3"
+     "new": "28e3a9a4"
     },
     {
      "op": "replace",
      "offset": 608368,
      "old": "08e33a6b",
-     "new": "28e3f68a"
+     "new": "28e3d48b"
     },
     {
      "op": "replace",
      "offset": 609588,
      "old": "08e3d868",
-     "new": "28e39488"
+     "new": "28e37289"
     },
     {
      "op": "replace",
@@ -445,37 +445,37 @@
      "op": "replace",
      "offset": 610360,
      "old": "08e35667",
-     "new": "28e31287"
+     "new": "28e3f087"
     },
     {
      "op": "replace",
      "offset": 611956,
      "old": "08e33864",
-     "new": "28e3f483"
+     "new": "28e3d284"
     },
     {
      "op": "replace",
      "offset": 612320,
      "old": "08e38263",
-     "new": "28e33e83"
+     "new": "28e31c84"
     },
     {
      "op": "replace",
      "offset": 612426,
      "old": "08e34d63",
-     "new": "28e30983"
+     "new": "28e3e783"
     },
     {
      "op": "replace",
      "offset": 613048,
      "old": "08e31662",
-     "new": "28e3d281"
+     "new": "28e3b082"
     },
     {
      "op": "replace",
      "offset": 615364,
      "old": "00e80000",
-     "new": "28e24483"
+     "new": "28e22284"
     },
     {
      "op": "replace",
@@ -487,55 +487,55 @@
      "op": "replace",
      "offset": 632998,
      "old": "0ae3e4f0",
-     "new": "2be34001"
+     "new": "2be36802"
     },
     {
      "op": "replace",
      "offset": 633026,
      "old": "0ae3d6f0",
-     "new": "2be33201"
+     "new": "2be35a02"
     },
     {
      "op": "replace",
      "offset": 633064,
      "old": "0ae3c3f0",
-     "new": "2be31f01"
+     "new": "2be34702"
     },
     {
      "op": "replace",
      "offset": 633082,
      "old": "0ae3baf0",
-     "new": "2be31601"
+     "new": "2be33e02"
     },
     {
      "op": "replace",
      "offset": 633310,
-     "old": "22e140",
-     "new": "2be28d"
+     "old": "22e14000",
+     "new": "2be2b501"
     },
     {
      "op": "replace",
      "offset": 759130,
      "old": "01e37b98",
-     "new": "25e30da7"
+     "new": "25e317a7"
     },
     {
      "op": "replace",
      "offset": 759394,
      "old": "01e3f797",
-     "new": "25e389a6"
+     "new": "25e393a6"
     },
     {
      "op": "replace",
      "offset": 759866,
      "old": "01e30b97",
-     "new": "25e39da5"
+     "new": "25e3a7a5"
     },
     {
      "op": "replace",
      "offset": 761634,
      "old": "01e39793",
-     "new": "25e329a2"
+     "new": "25e333a2"
     },
     {
      "op": "replace",
@@ -553,7 +553,7 @@
      "op": "replace",
      "offset": 773044,
      "old": "00e8030009e110ac49e1aa010a91",
-     "new": "480108e1904348e1e80150000000"
+     "new": "480108e1444648e1e80150000000"
     },
     {
      "op": "replace",
@@ -571,7 +571,7 @@
      "op": "replace",
      "offset": 807370,
      "old": "02e3ff5f",
-     "new": "27e37f46"
+     "new": "27e35d47"
     },
     {
      "op": "replace",
@@ -583,55 +583,55 @@
      "op": "replace",
      "offset": 810522,
      "old": "06e3818b",
-     "new": "26e327f3"
+     "new": "26e305f4"
     },
     {
      "op": "replace",
      "offset": 827016,
      "old": "00e80800",
-     "new": "25e2fc40"
+     "new": "25e20641"
     },
     {
      "op": "replace",
      "offset": 832696,
      "old": "00e80000",
-     "new": "25e29e35"
+     "new": "25e2a835"
     },
     {
      "op": "replace",
      "offset": 837960,
      "old": "04e3ea58",
-     "new": "27e39e0d"
+     "new": "27e37c0e"
     },
     {
      "op": "replace",
      "offset": 838328,
      "old": "04e32afe",
-     "new": "25e3ba37"
+     "new": "25e3c437"
     },
     {
      "op": "replace",
      "offset": 838398,
      "old": "04e307fe",
-     "new": "25e36d37"
+     "new": "25e37737"
     },
     {
      "op": "replace",
      "offset": 838448,
      "old": "04e37f53",
-     "new": "26e33ad5"
+     "new": "26e318d6"
     },
     {
      "op": "replace",
      "offset": 864118,
      "old": "b2e01a11",
-     "new": "29e2cb4d"
+     "new": "29e2f34e"
     },
     {
      "op": "replace",
      "offset": 867206,
      "old": "4f32b16f",
-     "new": "29e22133"
+     "new": "29e24934"
     },
     {
      "op": "replace",
@@ -649,109 +649,109 @@
      "op": "replace",
      "offset": 898488,
      "old": "07e34ef6",
-     "new": "26e3349d"
+     "new": "26e3129e"
     },
     {
      "op": "replace",
      "offset": 907124,
-     "old": "07e370e5",
-     "new": "27e380e4"
+     "old": "07e370",
+     "new": "27e3da"
     },
     {
      "op": "replace",
      "offset": 907332,
-     "old": "07e308e5",
-     "new": "27e318e4"
+     "old": "07e308",
+     "new": "27e372"
     },
     {
      "op": "replace",
      "offset": 960704,
      "old": "03e39470",
-     "new": "25e392d9"
+     "new": "25e370da"
     },
     {
      "op": "replace",
      "offset": 960820,
      "old": "05e3f2ba",
-     "new": "25e3eada"
+     "new": "25e3c8db"
     },
     {
      "op": "replace",
      "offset": 961766,
      "old": "05e319b9",
-     "new": "25e313d9"
+     "new": "25e3f1d9"
     },
     {
      "op": "replace",
      "offset": 962350,
      "old": "05e3f5b7",
-     "new": "25e3efd7"
+     "new": "25e3cdd8"
     },
     {
      "op": "replace",
      "offset": 967082,
      "old": "00e33d07",
-     "new": "24e39928"
+     "new": "24e3a328"
     },
     {
      "op": "replace",
      "offset": 968644,
      "old": "00e33004",
-     "new": "24e37425"
+     "new": "24e37e25"
     },
     {
      "op": "replace",
      "offset": 968704,
      "old": "00e31204",
-     "new": "27e29568"
+     "new": "27e2ef69"
     },
     {
      "op": "replace",
      "offset": 968762,
      "old": "00e33d0c",
-     "new": "24e3af27"
+     "new": "24e3b927"
     },
     {
      "op": "replace",
      "offset": 968826,
      "old": "00e3c533",
-     "new": "24e3dd24"
+     "new": "24e3e724"
     },
     {
      "op": "replace",
      "offset": 995258,
      "old": "07e33ddd",
-     "new": "25e335d3"
+     "new": "25e313d4"
     },
     {
      "op": "replace",
      "offset": 996346,
      "old": "07e31ddb",
-     "new": "25e315d1"
+     "new": "25e3f3d1"
     },
     {
      "op": "replace",
      "offset": 997636,
      "old": "01e35693",
-     "new": "25e3a6ce"
+     "new": "25e384cf"
     },
     {
      "op": "replace",
      "offset": 1000528,
      "old": "03e3cc22",
-     "new": "25e3ca8b"
+     "new": "25e3a88c"
     },
     {
      "op": "replace",
      "offset": 1002638,
      "old": "03e3ad1e",
-     "new": "25e3ab87"
+     "new": "25e38988"
     },
     {
      "op": "replace",
      "offset": 1029860,
      "old": "b2e0ef20",
-     "new": "28e26401"
+     "new": "28e28c02"
     },
     {
      "op": "replace",
@@ -769,61 +769,61 @@
      "op": "replace",
      "offset": 1051400,
      "old": "07e3caaf",
-     "new": "26e22ec7"
+     "new": "26e288c8"
     },
     {
      "op": "replace",
      "offset": 1053896,
      "old": "06e3c6c6",
-     "new": "25e3b46b"
+     "new": "25e3926c"
     },
     {
      "op": "replace",
      "offset": 1054176,
      "old": "06e33ac6",
-     "new": "25e3766b"
+     "new": "25e3546c"
     },
     {
      "op": "replace",
      "offset": 1055476,
      "old": "38080b10",
-     "new": "26e36bc0"
+     "new": "26e3c5c1"
     },
     {
      "op": "replace",
      "offset": 1056444,
      "old": "01080710",
-     "new": "26e39abe"
+     "new": "26e3f4bf"
     },
     {
      "op": "replace",
      "offset": 1057888,
      "old": "07e3f27d",
-     "new": "26e37cbd"
+     "new": "26e3d6be"
     },
     {
      "op": "replace",
      "offset": 1058708,
      "old": "ffe32c43",
-     "new": "26e382b7"
+     "new": "26e3dcb8"
     },
     {
      "op": "replace",
      "offset": 1058790,
      "old": "07e32f7c",
-     "new": "26e3b9bb"
+     "new": "26e313bd"
     },
     {
      "op": "replace",
      "offset": 1059254,
      "old": "ffe38942",
-     "new": "25e35933"
+     "new": "25e33734"
     },
     {
      "op": "replace",
      "offset": 1067886,
      "old": "a2e0cd01",
-     "new": "27e225b9"
+     "new": "27e24dba"
     },
     {
      "op": "replace",
@@ -835,13 +835,13 @@
      "op": "replace",
      "offset": 1079504,
      "old": "04e3484a",
-     "new": "24e37427"
+     "new": "24e35228"
     },
     {
      "op": "replace",
      "offset": 1092702,
      "old": "ffe3fbe5",
-     "new": "26e3a276"
+     "new": "26e3fc77"
     },
     {
      "op": "replace",
@@ -853,7 +853,7 @@
      "op": "replace",
      "offset": 1108560,
      "old": "00e80000e3050de1984d4de1dd01",
-     "new": "480108e1e84248e1e80150000000"
+     "new": "480108e19c4548e1e80150000000"
     },
     {
      "op": "replace",
@@ -907,37 +907,37 @@
      "op": "replace",
      "offset": 1239624,
      "old": "fce398ab",
-     "new": "22e3c89a"
+     "new": "22e3d29a"
     },
     {
      "op": "replace",
      "offset": 1239742,
      "old": "01e33bee",
-     "new": "22e3af27"
+     "new": "22e3b927"
     },
     {
      "op": "replace",
      "offset": 1245642,
      "old": "ffe381fd",
-     "new": "21e3e9fa"
+     "new": "21e3f3fa"
     },
     {
      "op": "replace",
      "offset": 1246836,
      "old": "ffe380fdbd2f0630ffe37cfd",
-     "new": "21e3a6f8bd2f063021e3a2f8"
+     "new": "21e3b0f8bd2f063021e3acf8"
     },
     {
      "op": "replace",
      "offset": 1248336,
      "old": "ffe392fa",
-     "new": "21e3b8f5"
+     "new": "21e3c2f5"
     },
     {
      "op": "replace",
      "offset": 1248356,
      "old": "ffe388fa",
-     "new": "21e3aef5"
+     "new": "21e3b8f5"
     },
     {
      "op": "replace",
@@ -949,25 +949,25 @@
      "op": "replace",
      "offset": 1269592,
      "old": "00601000",
-     "new": "25e2741c"
+     "new": "25e2ce1d"
     },
     {
      "op": "replace",
      "offset": 1271672,
      "old": "04e3ac47",
-     "new": "21e31c96"
+     "new": "21e32696"
     },
     {
      "op": "replace",
      "offset": 1271928,
      "old": "04e32c47",
-     "new": "21e39295"
+     "new": "21e39c95"
     },
     {
      "op": "replace",
      "offset": 1272430,
      "old": "04e33146",
-     "new": "21e3a194"
+     "new": "21e3ab94"
     },
     {
      "op": "replace",
@@ -979,133 +979,133 @@
      "op": "replace",
      "offset": 1278036,
      "old": "04e3b432",
-     "new": "23e3d414"
+     "new": "23e3b215"
     },
     {
      "op": "replace",
      "offset": 1278096,
      "old": "04e39632",
-     "new": "23e3b614"
+     "new": "23e39415"
     },
     {
      "op": "replace",
      "offset": 1278110,
      "old": "ffe36bef",
-     "new": "23e349ed"
+     "new": "23e327ee"
     },
     {
      "op": "replace",
      "offset": 1278226,
      "old": "04e35532",
-     "new": "23e37514"
+     "new": "23e35315"
     },
     {
      "op": "replace",
      "offset": 1278274,
      "old": "04e33d32",
-     "new": "23e35d14"
+     "new": "23e33b15"
     },
     {
      "op": "replace",
      "offset": 1278288,
      "old": "ffe312ef",
-     "new": "23e3f0ec"
+     "new": "23e3ceed"
     },
     {
      "op": "replace",
      "offset": 1278336,
      "old": "04e31e32",
-     "new": "23e33e14"
+     "new": "23e31c15"
     },
     {
      "op": "replace",
      "offset": 1278386,
      "old": "04e30532",
-     "new": "23e32514"
+     "new": "23e30315"
     },
     {
      "op": "replace",
      "offset": 1278400,
      "old": "ffe3daee",
-     "new": "23e3b8ec"
+     "new": "23e396ed"
     },
     {
      "op": "replace",
      "offset": 1278502,
      "old": "04e3cb31",
-     "new": "23e3eb13"
+     "new": "23e3c914"
     },
     {
      "op": "replace",
      "offset": 1278542,
      "old": "04e3b731",
-     "new": "23e3d713"
+     "new": "23e3b514"
     },
     {
      "op": "replace",
      "offset": 1278554,
      "old": "ffe38dee",
-     "new": "23e36bec"
+     "new": "23e349ed"
     },
     {
      "op": "replace",
      "offset": 1278590,
      "old": "04e39f31",
-     "new": "23e3bf13"
+     "new": "23e39d14"
     },
     {
      "op": "replace",
      "offset": 1278652,
      "old": "04e38031",
-     "new": "23e3a013"
+     "new": "23e37e14"
     },
     {
      "op": "replace",
      "offset": 1278666,
      "old": "ffe355ee",
-     "new": "23e333ec"
+     "new": "23e311ed"
     },
     {
      "op": "replace",
      "offset": 1278738,
      "old": "04e35531",
-     "new": "23e37513"
+     "new": "23e35314"
     },
     {
      "op": "replace",
      "offset": 1278798,
      "old": "04e33731",
-     "new": "23e35713"
+     "new": "23e33514"
     },
     {
      "op": "replace",
      "offset": 1278812,
      "old": "ffe30cee",
-     "new": "23e3eaeb"
+     "new": "23e3c8ec"
     },
     {
      "op": "replace",
      "offset": 1278856,
      "old": "04e31a31",
-     "new": "23e33a13"
+     "new": "23e31814"
     },
     {
      "op": "replace",
      "offset": 1278934,
      "old": "04e3f330",
-     "new": "23e31313"
+     "new": "23e3f113"
     },
     {
      "op": "replace",
      "offset": 1278946,
      "old": "ffe3c9ed",
-     "new": "23e31f13"
+     "new": "23e3fd13"
     },
     {
      "op": "replace",
      "offset": 1279908,
      "old": "a5e60900",
-     "new": "25e25808"
+     "new": "25e2b209"
     },
     {
      "op": "replace",
@@ -1117,61 +1117,61 @@
      "op": "replace",
      "offset": 1281340,
      "old": "04e3442c",
-     "new": "23e3640e"
+     "new": "23e3420f"
     },
     {
      "op": "replace",
      "offset": 1281404,
      "old": "04e3242c",
-     "new": "23e3440e"
+     "new": "23e3220f"
     },
     {
      "op": "replace",
      "offset": 1281416,
      "old": "ffe3fae8",
-     "new": "23e3500e"
+     "new": "23e32e0f"
     },
     {
      "op": "replace",
      "offset": 1281488,
      "old": "04e3fa2b",
-     "new": "23e31a0e"
+     "new": "23e3f80e"
     },
     {
      "op": "replace",
      "offset": 1281616,
      "old": "04e3ba2b",
-     "new": "23e3da0d"
+     "new": "23e3b80e"
     },
     {
      "op": "replace",
      "offset": 1281628,
      "old": "ffe390e8",
-     "new": "23e3e60d"
+     "new": "23e3c40e"
     },
     {
      "op": "replace",
      "offset": 1281656,
      "old": "04e3a62b",
-     "new": "23e3c60d"
+     "new": "23e3a40e"
     },
     {
      "op": "replace",
      "offset": 1281784,
      "old": "04e3662b",
-     "new": "23e3860d"
+     "new": "23e3640e"
     },
     {
      "op": "replace",
      "offset": 1281798,
      "old": "ffe33be8",
-     "new": "23e319e6"
+     "new": "23e3f7e6"
     },
     {
      "op": "replace",
      "offset": 1281836,
      "old": "ffe36efa",
-     "new": "22e35a0b"
+     "new": "22e3640b"
     },
     {
      "op": "replace",
@@ -1195,37 +1195,37 @@
      "op": "replace",
      "offset": 1332260,
      "old": "05e37c52",
-     "new": "21e3e6a7"
+     "new": "21e3f0a7"
     },
     {
      "op": "replace",
      "offset": 1332556,
      "old": "fbe319fb",
-     "new": "23e3d640"
+     "new": "23e3b441"
     },
     {
      "op": "replace",
      "offset": 1332570,
      "old": "fbe3cd6570a3fde35e37",
-     "new": "21e33fdb70a323e3e840"
+     "new": "21e349db70a323e3c641"
     },
     {
      "op": "replace",
      "offset": 1332666,
      "old": "fde3f130",
-     "new": "21e3b95e"
+     "new": "21e3c35e"
     },
     {
      "op": "replace",
      "offset": 1332930,
      "old": "00e3bdaa",
-     "new": "23e34d40"
+     "new": "23e32b41"
     },
     {
      "op": "replace",
      "offset": 1333174,
      "old": "ffe3393a",
-     "new": "21e375e3"
+     "new": "21e37fe3"
     },
     {
      "op": "replace",
@@ -1237,49 +1237,49 @@
      "op": "replace",
      "offset": 1334416,
      "old": "03e3761ec751f9e39b55",
-     "new": "21e3ee43c75121e39f40"
+     "new": "21e3f843c75121e3a940"
     },
     {
      "op": "replace",
      "offset": 1334440,
      "old": "fde32ae3",
-     "new": "22e37e7b"
+     "new": "22e35c7c"
     },
     {
      "op": "replace",
      "offset": 1334856,
      "old": "fae37c83086003e3971d000cfc17fde3652c",
-     "new": "23e3c206086021e3c941000cfc1721e3c9df"
+     "new": "23e3a007086021e3d341000cfc1721e3d3df"
     },
     {
      "op": "replace",
      "offset": 1334962,
      "old": "05e30150",
-     "new": "21e375df"
+     "new": "21e37fdf"
     },
     {
      "op": "replace",
      "offset": 1378280,
      "old": "00e15c0a",
-     "new": "24e3a348"
+     "new": "24e3fd49"
     },
     {
      "op": "replace",
      "offset": 1392976,
      "old": "09e11861",
-     "new": "22e2b2d0"
+     "new": "22e290d1"
     },
     {
      "op": "replace",
      "offset": 1397286,
      "old": "fde375ef",
-     "new": "22e30f9d"
+     "new": "22e3ed9d"
     },
     {
      "op": "replace",
      "offset": 1398940,
      "old": "fde33aec",
-     "new": "22e3d499"
+     "new": "22e3b29a"
     },
     {
      "op": "replace",
@@ -1291,13 +1291,13 @@
      "op": "replace",
      "offset": 1404472,
      "old": "fbe36071",
-     "new": "22e39eb9"
+     "new": "22e37cba"
     },
     {
      "op": "replace",
      "offset": 1404738,
      "old": "fbe3db70",
-     "new": "22e32db9"
+     "new": "22e30bba"
     },
     {
      "op": "replace",
@@ -1321,19 +1321,19 @@
      "op": "replace",
      "offset": 1411604,
      "old": "00e82f00",
-     "new": "22e26883"
+     "new": "22e24684"
     },
     {
      "op": "replace",
      "offset": 1411824,
      "old": "fde3c6af",
-     "new": "24e37d08"
+     "new": "24e3d709"
     },
     {
      "op": "replace",
      "offset": 1413788,
      "old": "fde30a37",
-     "new": "24e3aa04"
+     "new": "24e30406"
     },
     {
      "op": "replace",
@@ -1345,13 +1345,13 @@
      "op": "replace",
      "offset": 1414932,
      "old": "fde38ccc",
-     "new": "22e3806d"
+     "new": "22e35e6e"
     },
     {
      "op": "replace",
      "offset": 1416748,
      "old": "ffe3f4f5",
-     "new": "22e3c66a"
+     "new": "22e3a46b"
     },
     {
      "op": "replace",
@@ -1369,13 +1369,13 @@
      "op": "replace",
      "offset": 1417878,
      "old": "fbe33157",
-     "new": "22e34b75"
+     "new": "22e32976"
     },
     {
      "op": "replace",
      "offset": 1417998,
      "old": "ffe3d3fd",
-     "new": "22e3959a"
+     "new": "22e3739b"
     },
     {
      "op": "replace",
@@ -1387,13 +1387,13 @@
      "op": "replace",
      "offset": 1418126,
      "old": "fbe3b556",
-     "new": "22e3079f"
+     "new": "22e3e59f"
     },
     {
      "op": "replace",
      "offset": 1418224,
      "old": "ffe362fd",
-     "new": "22e3569f"
+     "new": "22e334a0"
     },
     {
      "op": "replace",
@@ -1405,85 +1405,85 @@
      "op": "replace",
      "offset": 1418340,
      "old": "ffe3d8f2",
-     "new": "22e3d25b"
+     "new": "22e3b05c"
     },
     {
      "op": "replace",
      "offset": 1419730,
      "old": "ffe3bbfd",
-     "new": "22e32197"
+     "new": "22e3ff97"
     },
     {
      "op": "replace",
      "offset": 1419994,
      "old": "fbe30f53",
-     "new": "22e34d9b"
+     "new": "22e32b9c"
     },
     {
      "op": "replace",
      "offset": 1420096,
      "old": "ffe304fd",
-     "new": "22e3a29b"
+     "new": "22e3809c"
     },
     {
      "op": "replace",
      "offset": 1420272,
      "old": "00e1301e",
-     "new": "23e250fa"
+     "new": "23e2aafb"
     },
     {
      "op": "replace",
      "offset": 1421958,
      "old": "f82040e1de0104e321ec",
-     "new": "b02540e1fc0123e332f3"
+     "new": "b02540e1fc0123e38cf4"
     },
     {
      "op": "replace",
      "offset": 1422150,
      "old": "f82040e1de0104e30eec",
-     "new": "b02540e1fc0123e3d6f2"
+     "new": "b02540e1fc0123e330f4"
     },
     {
      "op": "replace",
      "offset": 1445708,
      "old": "a2e03d40",
-     "new": "24e2bede"
+     "new": "24e2e6df"
     },
     {
      "op": "replace",
      "offset": 1450940,
      "old": "ffe38801",
-     "new": "22e39810"
+     "new": "22e37611"
     },
     {
      "op": "replace",
      "offset": 1491634,
      "old": "03e38978",
-     "new": "22e35315"
+     "new": "22e33116"
     },
     {
      "op": "replace",
      "offset": 1491788,
      "old": "03e33c78",
-     "new": "22e30615"
+     "new": "22e3e415"
     },
     {
      "op": "replace",
      "offset": 1495998,
      "old": "00e3c90a",
-     "new": "23e3a162"
+     "new": "23e3fb63"
     },
     {
      "op": "replace",
      "offset": 1511016,
      "old": "a2e02e00",
-     "new": "24e27453"
+     "new": "24e29c54"
     },
     {
      "op": "replace",
      "offset": 1511192,
      "old": "b2e04421",
-     "new": "24e2fc52"
+     "new": "24e22454"
     },
     {
      "op": "replace",
@@ -1495,49 +1495,49 @@
      "op": "replace",
      "offset": 1540524,
      "old": "0032e505",
-     "new": "23e2fb0c"
+     "new": "23e2550e"
     },
     {
      "op": "replace",
      "offset": 1542122,
      "old": "0032e505",
-     "new": "23e2ca09"
+     "new": "23e2240b"
     },
     {
      "op": "replace",
      "offset": 1548056,
      "old": "b45549e1a0ff",
-     "new": "564949e1e801"
+     "new": "0a4c49e1e801"
     },
     {
      "op": "replace",
      "offset": 1548076,
      "old": "00e80600",
-     "new": "22e214fe"
+     "new": "22e26eff"
     },
     {
      "op": "replace",
      "offset": 1550158,
      "old": "b45549e1a0ff",
-     "new": "564949e1e801"
+     "new": "0a4c49e1e801"
     },
     {
      "op": "replace",
      "offset": 1557896,
      "old": "b45549e1a0ff",
-     "new": "564949e1e801"
+     "new": "0a4c49e1e801"
     },
     {
      "op": "replace",
      "offset": 1558284,
      "old": "b45549e1a0ff",
-     "new": "564949e1e801"
+     "new": "0a4c49e1e801"
     },
     {
      "op": "replace",
      "offset": 1558384,
      "old": "b45549e1a0ff",
-     "new": "564949e1e801"
+     "new": "0a4c49e1e801"
     },
     {
      "op": "replace",
@@ -1555,7 +1555,7 @@
      "op": "replace",
      "offset": 1606522,
      "old": "a2e0c532",
-     "new": "23e227a2"
+     "new": "23e24fa3"
     },
     {
      "op": "replace",
@@ -1567,13 +1567,13 @@
      "op": "replace",
      "offset": 1640432,
      "old": "00e80000",
-     "new": "22e29148"
+     "new": "22e2eb49"
     },
     {
      "op": "replace",
      "offset": 1642064,
      "old": "ffe3433c",
-     "new": "22e2a645"
+     "new": "22e20047"
     },
     {
      "op": "replace",
@@ -1591,49 +1591,49 @@
      "op": "replace",
      "offset": 1643102,
      "old": "78ac01e8",
-     "new": "22e24342"
+     "new": "22e29d43"
     },
     {
      "op": "replace",
      "offset": 1668444,
      "old": "09e138a6",
-     "new": "20e26067"
+     "new": "20e23e68"
     },
     {
      "op": "replace",
      "offset": 1668856,
      "old": "fee32aa8",
-     "new": "1ee3c6e1"
+     "new": "1ee3d0e1"
     },
     {
      "op": "replace",
      "offset": 1669556,
      "old": "02e30a1d",
-     "new": "20e3d4b9"
+     "new": "20e3b2ba"
     },
     {
      "op": "replace",
      "offset": 1669688,
      "old": "02e3c81c",
-     "new": "20e392b9"
+     "new": "20e370ba"
     },
     {
      "op": "replace",
      "offset": 1670302,
      "old": "ffe38bfc",
-     "new": "20e3cd62"
+     "new": "20e3ab63"
     },
     {
      "op": "replace",
      "offset": 1670732,
      "old": "ffe3b4fb",
-     "new": "20e3f661"
+     "new": "20e3d462"
     },
     {
      "op": "replace",
      "offset": 1670992,
      "old": "ffe332fb",
-     "new": "20e37461"
+     "new": "20e35262"
     },
     {
      "op": "replace",
@@ -1645,181 +1645,181 @@
      "op": "replace",
      "offset": 1699642,
      "old": "a2e00d11",
-     "new": "22e2e3ef"
+     "new": "22e20bf1"
     },
     {
      "op": "replace",
      "offset": 1726496,
      "old": "ffe35e5d",
-     "new": "20e35228"
+     "new": "20e33029"
     },
     {
      "op": "replace",
      "offset": 1727300,
      "old": "fde3868f",
-     "new": "20e3e444"
+     "new": "20e3c245"
     },
     {
      "op": "replace",
      "offset": 1727598,
      "old": "fee39735",
-     "new": "1ee3196f"
+     "new": "1ee3236f"
     },
     {
      "op": "replace",
      "offset": 1727672,
      "old": "fee37235",
-     "new": "1ee3cc6e"
+     "new": "1ee3d66e"
     },
     {
      "op": "replace",
      "offset": 1729388,
      "old": "01e356a8",
-     "new": "20e32045"
+     "new": "20e3fe45"
     },
     {
      "op": "replace",
      "offset": 1729456,
      "old": "01e334a8",
-     "new": "20e3fe44"
+     "new": "20e3dc45"
     },
     {
      "op": "replace",
      "offset": 1743436,
      "old": "02e3822a",
-     "new": "1ee31c21"
+     "new": "1ee32621"
     },
     {
      "op": "replace",
      "offset": 1743618,
      "old": "02e3a12b",
-     "new": "1ee3ad20"
+     "new": "1ee3b720"
     },
     {
      "op": "replace",
      "offset": 1743906,
      "old": "ffe3affb",
-     "new": "1ee31f2c"
+     "new": "1ee3292c"
     },
     {
      "op": "replace",
      "offset": 1744218,
      "old": "ffe313fb",
-     "new": "1ee3832b"
+     "new": "1ee38d2b"
     },
     {
      "op": "replace",
      "offset": 1744924,
      "old": "00e80000",
-     "new": "21e24080"
+     "new": "21e29a81"
     },
     {
      "op": "replace",
      "offset": 1752936,
      "old": "fce3e41e01600860fce3e01e",
-     "new": "1ee34c1c016008601ee3481c"
+     "new": "1ee3561c016008601ee3521c"
     },
     {
      "op": "replace",
      "offset": 1753572,
      "old": "f8e33c30",
-     "new": "1ee3720b"
+     "new": "1ee37c0b"
     },
     {
      "op": "replace",
      "offset": 1755472,
      "old": "f8e3862c",
-     "new": "1ee3b606"
+     "new": "1ee3c006"
     },
     {
      "op": "replace",
      "offset": 1755484,
      "old": "f8e3802c",
-     "new": "1ee3b006"
+     "new": "1ee3ba06"
     },
     {
      "op": "replace",
      "offset": 1755782,
      "old": "f8e31130",
-     "new": "1ee36b06"
+     "new": "1ee37506"
     },
     {
      "op": "replace",
      "offset": 1756554,
      "old": "fce3d317",
-     "new": "1ee33b15"
+     "new": "1ee34515"
     },
     {
      "op": "replace",
      "offset": 1756578,
      "old": "fce3c717",
-     "new": "1ee32f15"
+     "new": "1ee33915"
     },
     {
      "op": "replace",
      "offset": 1758538,
      "old": "f8e33125",
-     "new": "1ee3b702"
+     "new": "1ee3c102"
     },
     {
      "op": "replace",
      "offset": 1758668,
      "old": "f8e3f024",
-     "new": "1ee37602"
+     "new": "1ee38002"
     },
     {
      "op": "replace",
      "offset": 1758798,
      "old": "f8e3af24",
-     "new": "1ee33502"
+     "new": "1ee33f02"
     },
     {
      "op": "replace",
      "offset": 1758962,
      "old": "f8e35d24",
-     "new": "1ee3e301"
+     "new": "1ee3ed01"
     },
     {
      "op": "replace",
      "offset": 1759120,
      "old": "ffe3a6e3",
-     "new": "1ee34801"
+     "new": "1ee35201"
     },
     {
      "op": "replace",
      "offset": 1759294,
      "old": "f8e3b723",
-     "new": "1ee33d01"
+     "new": "1ee34701"
     },
     {
      "op": "replace",
      "offset": 1761616,
      "old": "fce3f00d",
-     "new": "1ee3580b"
+     "new": "1ee3620b"
     },
     {
      "op": "replace",
      "offset": 1761638,
      "old": "fce3e50d",
-     "new": "1ee34d0b"
+     "new": "1ee3570b"
     },
     {
      "op": "replace",
      "offset": 1778280,
      "old": "ffe3c0fb",
-     "new": "1de3c6e3"
+     "new": "1de3d0e3"
     },
     {
      "op": "replace",
      "offset": 1800284,
      "old": "00e80900",
-     "new": "21e29411"
+     "new": "21e2ee12"
     },
     {
      "op": "replace",
-     "offset": 1800681,
-     "old": "8949e1a0ff",
-     "new": "4749e1e801"
+     "offset": 1800680,
+     "old": "4c8949e1a0ff",
+     "new": "004a49e1e801"
     },
     {
      "op": "replace",
@@ -1837,97 +1837,97 @@
      "op": "replace",
      "offset": 1851490,
      "old": "ffe3adda",
-     "new": "1de32929"
+     "new": "1de33329"
     },
     {
      "op": "replace",
      "offset": 1852458,
      "old": "b2e62b00",
-     "new": "20e3adae"
+     "new": "20e307b0"
     },
     {
      "op": "replace",
      "offset": 1854354,
      "old": "b2e62a00",
-     "new": "20e3e1aa"
+     "new": "20e33bac"
     },
     {
      "op": "replace",
      "offset": 1855856,
      "old": "ffe3e4f8",
-     "new": "1de3d263"
+     "new": "1de3dc63"
     },
     {
      "op": "replace",
      "offset": 1855894,
      "old": "ffe3d1f8",
-     "new": "1de3bf63"
+     "new": "1de3c963"
     },
     {
      "op": "replace",
      "offset": 1856206,
      "old": "ffe335f8",
-     "new": "1de32363"
+     "new": "1de32d63"
     },
     {
      "op": "replace",
      "offset": 1856258,
      "old": "ffe31bf8",
-     "new": "1de30963"
+     "new": "1de31363"
     },
     {
      "op": "replace",
      "offset": 1861800,
      "old": "00e80000",
-     "new": "1de2705b"
+     "new": "1de27a5b"
     },
     {
      "op": "replace",
      "offset": 1944092,
      "old": "00e80400",
-     "new": "1fe2f2fa"
+     "new": "1fe24cfc"
     },
     {
      "op": "replace",
      "offset": 1944188,
      "old": "fae35aeb",
-     "new": "1ee3fcb2"
+     "new": "1ee3dab3"
     },
     {
      "op": "replace",
      "offset": 1944278,
      "old": "ffe3cbf9",
-     "new": "1de3873b"
+     "new": "1de3913b"
     },
     {
      "op": "replace",
      "offset": 1944308,
      "old": "ffe3eef6",
-     "new": "1de3f245"
+     "new": "1de3cc46"
     },
     {
      "op": "replace",
      "offset": 1944332,
      "old": "00e80800",
-     "new": "1fe2a5fa"
+     "new": "1fe2fffb"
     },
     {
      "op": "replace",
      "offset": 1944396,
      "old": "fae3a0ea",
-     "new": "1ee3c8b2"
+     "new": "1ee3a6b3"
     },
     {
      "op": "replace",
      "offset": 1944448,
      "old": "ffe37cfa",
-     "new": "1de35c3b"
+     "new": "1de3663b"
     },
     {
      "op": "replace",
      "offset": 1944476,
      "old": "ffe3c4fb",
-     "new": "1de3ca45"
+     "new": "1de3a446"
     },
     {
      "op": "replace",
@@ -1939,38 +1939,38 @@
      "op": "replace",
      "offset": 1946882,
      "old": "fce36336",
-     "new": "1ee3bb49"
+     "new": "1ee3994a"
     },
     {
      "op": "replace",
      "offset": 1946904,
      "old": "00e80000",
-     "new": "1ee240ae"
+     "new": "1ee21eaf"
     },
     {
      "op": "replace",
      "offset": 1947040,
      "old": "00e80000",
-     "new": "1ee27c9c"
+     "new": "1ee25a9d"
     },
     {
      "op": "replace",
      "offset": 1947372,
      "old": "00e80400",
-     "new": "1ee2ac9b"
+     "new": "1ee28a9c"
     },
     {
      "op": "replace",
      "offset": 1947716,
      "old": "fce3c234",
-     "new": "1ee31a48"
+     "new": "1ee3f848"
     },
     {
      "op": "insert",
      "offset": 2171347,
      "blob": "OP1_vdk.ldr.insert.bin",
-     "sha256": "842decaa0b4d43078be414cd664a2c8ea1de10f3015e4eb42636da02bae7ef1c",
-     "size": 845692
+     "sha256": "e02d81dc9b7ef0ee8cf76a98f48b237a94a2fce69bc47df3f5c767f57ff08dc7",
+     "size": 845820
     }
    ]
   },
@@ -2836,9 +2836,9 @@
   "fx": []
  },
  "result": {
-  "tar_sha256": "915f3553f0b55d14b2be310643eff685d56aa26b8cef44a66e4b08fcc9eca6ae",
-  "sha256": "dbb19499f0d487d2110fd617b01d279bd6f162592780f441a15bdd7228672e27",
-  "size": 13387566
+  "tar_sha256": "c57b34ea140a20f95a0d011c52e48085137bfd543a7d7d56737ef878b5c7d6dd",
+  "sha256": "5a41a8addedb3d9ed66aeacf9288337baf288f3bd7689f0e41d02717e7912d40",
+  "size": 13387517
  },
  "drumtrim": {
   "blob": "drumtrim.json",

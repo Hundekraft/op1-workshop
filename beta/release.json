@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "release": {
-    "id": "4fe7215d68920cf1",
+    "id": "8aeda7d67585af3d",
     "product": {
       "name": "hundekraft",
-      "version": "3.4 beta 24",
-      "label": "hundekraft 3.4 beta 24",
-      "slug": "hundekraft-3.4-beta-24"
+      "version": "3.4 beta 25",
+      "label": "hundekraft 3.4 beta 25",
+      "slug": "hundekraft-3.4-beta-25"
     },
     "op1r_commit": "6b77bf3fe2a0a006dc79750b34c03c9ba8d8fe01",
     "experimental": true,
@@ -1967,18 +1967,18 @@
   },
   "devupd": true,
   "runtime_sha256": "7039fa7fa1501a5a310c60c3a94faf8e8f40c707416de4ad055e5daf0fab8321",
-  "base_sha256": "9267068d33bba41c6f5a03d6429e8ddfb32759612a13c066acd5771a28a28c3e",
+  "base_sha256": "1e0d99bd230b2972939d4899fe584d1472f84ab37575059d2de96c5865a1234c",
   "variants": {
     "200000000000007ff": {
-      "sha256": "2fc4d6083e4897e555980d207d86bf8f9c074d703ed9564f6d3eeafcec96f666",
+      "sha256": "88c8e0ef3f983fb186ddfeeec0b2fd84e7e2d18e94c7a36238b701eeeecb3b98",
       "sizes": {
         "image_bytes": 0,
         "memory_bytes": 70728,
-        "plugin_arena_bytes": 8386788,
+        "plugin_arena_bytes": 8387460,
         "plugin_arena_estimate": 7667712,
         "plugin_arena_room": 6291456,
         "plugin_arena_foreign": 0,
-        "plugin_cold_estimate": 1468872,
+        "plugin_cold_estimate": 1469552,
         "plugin_cold_room": 1572864,
         "plugin_arena_percent": 121.9,
         "plugin_arena_over_budget": true,
@@ -1986,7 +1986,7 @@
         "plugin_decl_room": 1048576,
         "plugin_fx_lease_bytes": 1048576,
         "plugin_file_max": 1048576,
-        "plugin_file_bytes": 8615212,
+        "plugin_file_bytes": 8615716,
         "branding_bytes": 68,
         "branding_address": "0x1f37f00"
       },
@@ -4040,8 +4040,8 @@
       },
       "core": {
         "start": 31457280,
-        "len": 744028,
-        "crc": 2963681937
+        "len": 744620,
+        "crc": 324244223
       }
     }
   },
@@ -4389,7 +4389,7 @@
           }
         ],
         "path": "content/denoise.knl",
-        "packed": 21606
+        "packed": 21572
       },
       {
         "name": "dots",
@@ -4613,7 +4613,7 @@
           }
         ],
         "path": "content/fluke.knl",
-        "packed": 34263
+        "packed": 34269
       },
       {
         "name": "flux",
@@ -4653,11 +4653,11 @@
         "claimsKnown": true,
         "priority": 610,
         "source": "knl",
-        "arena": 61926,
+        "arena": 62606,
         "artCache": false,
         "cold": true,
         "path": "content/fxpresets.knl",
-        "packed": 17940
+        "packed": 18345
       },
       {
         "name": "gin",
@@ -4695,10 +4695,10 @@
         "claimsKnown": true,
         "priority": 1000,
         "source": "knl",
-        "arena": 13770,
+        "arena": 13778,
         "artCache": false,
         "path": "content/grids.knl",
-        "packed": 7295
+        "packed": 7320
       },
       {
         "name": "grip",
@@ -4754,7 +4754,7 @@
           }
         ],
         "path": "content/hits.knl",
-        "packed": 30122
+        "packed": 30112
       },
       {
         "name": "hold",
@@ -4939,7 +4939,7 @@
           }
         ],
         "path": "content/keyvel.knl",
-        "packed": 4037
+        "packed": 3989
       },
       {
         "name": "latch",
@@ -5041,7 +5041,7 @@
           }
         ],
         "path": "content/meat.knl",
-        "packed": 24795
+        "packed": 24768
       },
       {
         "name": "meat_click",
@@ -5183,7 +5183,7 @@
           }
         ],
         "path": "content/naming.knl",
-        "packed": 9973
+        "packed": 9944
       },
       {
         "name": "nostromo",
@@ -5417,7 +5417,7 @@
           }
         ],
         "path": "content/perform.knl",
-        "packed": 9532
+        "packed": 9516
       },
       {
         "name": "pew",
@@ -5575,7 +5575,7 @@
           }
         ],
         "path": "content/punch.knl",
-        "packed": 3435
+        "packed": 3432
       },
       {
         "name": "quad",
@@ -5694,7 +5694,7 @@
           }
         ],
         "path": "content/randomiser.knl",
-        "packed": 32404
+        "packed": 32414
       },
       {
         "name": "reactor",
@@ -5825,7 +5825,7 @@
           }
         ],
         "path": "content/scenes.knl",
-        "packed": 11472
+        "packed": 11461
       },
       {
         "name": "sid",
@@ -5992,7 +5992,7 @@
           }
         ],
         "path": "content/supersaw.knl",
-        "packed": 10299
+        "packed": 10291
       },
       {
         "name": "sysmon",
@@ -6159,7 +6159,7 @@
           }
         ],
         "path": "content/trigguard.knl",
-        "packed": 2155
+        "packed": 2123
       },
       {
         "name": "undo",
@@ -6355,9 +6355,9 @@
   },
   "core": {
     "start": 31457280,
-    "len": 744028,
-    "crc": 2963681937
+    "len": 744620,
+    "crc": 324244223
   },
   "plugin_max": 1048576,
-  "cores_sha256": "764764964ecb13850739e43ee8f24a8c4c845520f32007336d6d35bc9f60bbd2"
+  "cores_sha256": "1f765caee2ef0a7f93141e0bd0fead9f081dbce236d4194ed21031eaf6ec4d93"
 }
