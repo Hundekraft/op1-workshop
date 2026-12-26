@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "release": {
-    "id": "8aeda7d67585af3d",
+    "id": "d6c8d7664b49d465",
     "product": {
       "name": "hundekraft",
-      "version": "3.4 beta 25",
-      "label": "hundekraft 3.4 beta 25",
-      "slug": "hundekraft-3.4-beta-25"
+      "version": "3.4 beta 26",
+      "label": "hundekraft 3.4 beta 26",
+      "slug": "hundekraft-3.4-beta-26"
     },
     "op1r_commit": "6b77bf3fe2a0a006dc79750b34c03c9ba8d8fe01",
     "experimental": true,
@@ -1967,18 +1967,18 @@
   },
   "devupd": true,
   "runtime_sha256": "7039fa7fa1501a5a310c60c3a94faf8e8f40c707416de4ad055e5daf0fab8321",
-  "base_sha256": "1e0d99bd230b2972939d4899fe584d1472f84ab37575059d2de96c5865a1234c",
+  "base_sha256": "33aab5b9e6d93fa5f2ff41bbf7514595ac6551a9f419d6a5ec6538ab83b256d7",
   "variants": {
     "200000000000007ff": {
-      "sha256": "88c8e0ef3f983fb186ddfeeec0b2fd84e7e2d18e94c7a36238b701eeeecb3b98",
+      "sha256": "0f926c5bb2f47c903516de02127739cb29af00758734e1c67d137aeb025fb550",
       "sizes": {
         "image_bytes": 0,
         "memory_bytes": 70728,
-        "plugin_arena_bytes": 8387460,
+        "plugin_arena_bytes": 8388132,
         "plugin_arena_estimate": 7667712,
         "plugin_arena_room": 6291456,
         "plugin_arena_foreign": 0,
-        "plugin_cold_estimate": 1469552,
+        "plugin_cold_estimate": 1469676,
         "plugin_cold_room": 1572864,
         "plugin_arena_percent": 121.9,
         "plugin_arena_over_budget": true,
@@ -1986,7 +1986,7 @@
         "plugin_decl_room": 1048576,
         "plugin_fx_lease_bytes": 1048576,
         "plugin_file_max": 1048576,
-        "plugin_file_bytes": 8615716,
+        "plugin_file_bytes": 8616896,
         "branding_bytes": 68,
         "branding_address": "0x1f37f00"
       },
@@ -4040,8 +4040,8 @@
       },
       "core": {
         "start": 31457280,
-        "len": 744620,
-        "crc": 324244223
+        "len": 745284,
+        "crc": 1564261375
       }
     }
   },
@@ -4653,11 +4653,11 @@
         "claimsKnown": true,
         "priority": 610,
         "source": "knl",
-        "arena": 62606,
+        "arena": 62730,
         "artCache": false,
         "cold": true,
         "path": "content/fxpresets.knl",
-        "packed": 18345
+        "packed": 18451
       },
       {
         "name": "gin",
@@ -4998,10 +4998,10 @@
         "claimsKnown": true,
         "priority": 400,
         "source": "knl",
-        "arena": 6910,
+        "arena": 7478,
         "artCache": false,
         "path": "content/markers.knl",
-        "packed": 4543
+        "packed": 4907
       },
       {
         "name": "mbira",
@@ -6355,9 +6355,9 @@
   },
   "core": {
     "start": 31457280,
-    "len": 744620,
-    "crc": 324244223
+    "len": 745284,
+    "crc": 1564261375
   },
   "plugin_max": 1048576,
-  "cores_sha256": "1f765caee2ef0a7f93141e0bd0fead9f081dbce236d4194ed21031eaf6ec4d93"
+  "cores_sha256": "eb38ee6aa7d06669189a3b3fbfa721b7ae81663f2918ace9ff3e0b290897a087"
 }
