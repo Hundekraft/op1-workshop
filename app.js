@@ -364,11 +364,14 @@ function ownScreens() {
 function catalogTick(path) {
   if (!path?.startsWith('content/') || !release) return null;
   const name = path.slice(8);
+  let first = null;                                              // a file several plugins share is on while any of them is
   for (const group of ['synths', 'effects', 'utilities', 'op1r_plugins']) for (const f of release.catalog[group] || []) {
     if (f.always || ![f.file, ...(f.files || [])].includes(name)) continue;
-    return document.querySelector(group === 'op1r_plugins' ? `input[data-plugin="${f.id}"]` : `#catalog input[data-group="${group}"][value="${f.id}"]`);
+    const input = document.querySelector(group === 'op1r_plugins' ? `input[data-plugin="${f.id}"]` : `#catalog input[data-group="${group}"][value="${f.id}"]`);
+    if (input?.checked) return input;
+    first ??= input;
   }
-  return null;
+  return first;
 }
 function catalogInput(name) {
   return [...document.querySelectorAll('#catalog input[type=checkbox]')].find(i => i.value === name || i.dataset.plugin === name);
