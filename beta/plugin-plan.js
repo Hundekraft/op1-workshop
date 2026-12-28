@@ -83,7 +83,8 @@ ${ask ? `<p data-consequence role="status"></p>${plan.offChanged ? '<p>Plugin on
       plan.conflicts.forEach((c, i) => { box.querySelector(`[data-implied="${i}"]`).hidden = !live.conflicts.find(x => x.claim === c.claim)?.implied; });
       box.querySelector('[data-consequence]').textContent = live.errors.length ? live.errors.join('. ') : live.off.length ? `Switched off on the OP–1: ${live.off.map(named).join(', ')}.` : '';
     };
-    box.onchange = refresh; refresh();
+    box.onchange = refresh;
+    refresh();
     let settled = false;
     const finish = value => { if (settled) return; settled = true; box.onchange = null; box.querySelectorAll('button, input').forEach(e => e.disabled = true); resolve(value); };
     box.querySelectorAll('[data-remove]').forEach(b => b.onclick = () => finish({remove: b.dataset.remove}));

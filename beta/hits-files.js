@@ -11,8 +11,8 @@
 // initWavFiles() is the "cab" controller of the presets section for both kinds of .wav: a row's pad is 0 for an Amp cabinet
 // and 1..6 for a HITS pad.
 // Copyright (C) 2026 Hundekraft. GPL-3.0-or-later.
-import {hitsPath, HITS_NAME, HITS_MAX_BYTES, HITS_PADS} from './op1push.js?v=3.4-hits-20261218';
-import {readWav, resample, cabName, cabInfo, initCabFiles, Refused} from './cab-files.js?v=3.4-hits-20261218';
+import {hitsPath, HITS_NAME, HITS_MAX_BYTES, HITS_PADS} from './op1push.js?v=3.4-songs-20261228';
+import {readWav, resample, cabName, cabInfo, initCabFiles, Refused} from './cab-files.js?v=3.4-songs-20261228';
 
 export const HITS_RATE = 44100, HITS_SECONDS = 2, FADE_MS = 5, SRC_MIN_RATE = 8000, SRC_MAX_RATE = 192000;
 const CUT = HITS_RATE * HITS_SECONDS;

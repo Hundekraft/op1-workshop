@@ -3,7 +3,7 @@
 // OP-1 keeps the first 16 and has no list of them, so the page remembers the names it sent from this browser (names only).
 // sclInfo() is kennel's kn_tune_scl_parse (synth_sdk/kennel/kn_tune.c) in JS, with the reason when a file is refused.
 // Copyright (C) 2026 Hundekraft. GPL-3.0-or-later.
-import {push, sclPath, SCL_NAME, SCL_BYTES, SCL_MAX_FILES} from './op1push.js?v=3.4-hits-20261218';
+import {push, sclPath, SCL_NAME, SCL_BYTES, SCL_MAX_FILES} from './op1push.js?v=3.4-songs-20261228';
 
 const DEG_MAX = 48;                                                // KN_TUNE_DEG_MAX: notes in one scale
 class Refused extends Error {}

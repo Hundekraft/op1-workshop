@@ -4,6 +4,7 @@
 
 Highlights:
 
+- [MIDI songs](https://hundekraft.github.io/op1-workshop/manual.html#midiseq-songs): a MIDI file from the workshop becomes a song in the MIDI sequencer. Pick which parts go on the four tracks, listen in the browser and send it without a restart. On the OP-1, hold [Shift] and push white to choose a song. Then print the tracks to tape one by one, each with its own sound.
 - [MEAT](https://hundekraft.github.io/op1-workshop/manual.html#meat), by Mainmeat, ported from his Meat Sequencer (GPL-3.0): a drum and synth sequencer. Record what you play, then give every drum key or synth note its own swing, feel, note length, echoes and loop length. It keeps four sequences for each instrument that you can switch between in time, and saves them with your projects.
 - [PLATTER](https://hundekraft.github.io/op1-workshop/manual.html#platter): a Rhodes, a Wurlitzer, a Clavinet and a Pianet, rebuilt from recordings and played off a record. The record warps, crackles and hisses, plays at 33, 45 or 78, and brakes to a stop with the chord on it. Nine presets. It isn't ticked by default; when you tick it, you pick which of the four instruments to install.
 - [TAPEEDIT](https://hundekraft.github.io/op1-workshop/manual.html#tapeedit), by pcppcp, from op1r: a clip editor for the tape. Hold [tape] and press the scissors, pick a part, then trim, cut, normalise, fade, reverse or change its gain, and play or scrub it. Lift and drop work inside it, [Shift] + [drop] repeats the selection up to 16 times or to the end of the clip (BarneyBrown's idea), gain mode can flip the polarity (Fab.t's idea), a clip library keeps parts you want again, and [REC] saves the part as a sampler sound. Every edit can be undone with the tape's undo. It isn't ticked by default.
@@ -88,6 +89,7 @@ Sounds and effects:
 
 Sequencers and tape:
 
+- [MIDI sequencer](https://hundekraft.github.io/op1-workshop/manual.html#midiseq-print): printing a track works when its first note is at the very start of the tape. The OP-1 said PRINT DIDN'T START before. After a print, the next track with notes is selected.
 - Tape markers are kept for each tape.
 - [Grids](https://hundekraft.github.io/op1-workshop/manual.html#grids) has chaos and accent for each part; [Shift] + the red push links all three.
 - In a list you opened with [Shift] + a key, [Shift] + the same key closes it and puts back what was loaded when you opened it.
@@ -113,7 +115,7 @@ Settings and system:
 - [Safe mode](https://hundekraft.github.io/op1-workshop/manual.html#safe-mode): hold [help] while you switch on and the OP-1 starts without plugin files and saved plugin settings. Nothing is deleted. Switch off and on to leave it. (op1r)
 - [Low battery](https://hundekraft.github.io/op1-workshop/manual.html#low-battery): at 5 % or less, with no power plugged in, for 30 seconds, the OP-1 saves and switches itself off.
 - A nearly full flash: DROP on tapes 2 to 4 says "flash full" below 16 MB free, an update that wouldn't fit is refused, and a start with under 4 MB free clears the undo history and old update files to make room. [Safer recording](https://hundekraft.github.io/op1-workshop/manual.html#badblock).
-- [Erasing](https://hundekraft.github.io/op1-workshop/manual.html#erase) tape 2, 3 or 4 gives its space back. Before, an erased tape kept all the space its old recordings had used. A tape with something on its album keeps the album, and its space.
+- [Erasing](https://hundekraft.github.io/op1-workshop/manual.html#erase) a tape gives its space back. Before, an erased tape kept all the space its old recordings had used. A tape with something on its album keeps the album, and its space.
 - A full flash no longer crashes the OP-1 in disk mode. Under about 10 MB free the disk turns write-protected, disk mode won't open under 8 MB free, and a start that would fill the flash with sounds copied in disk mode leaves them out and says so. [Safer recording](https://hundekraft.github.io/op1-workshop/manual.html#badblock)
 - RENAME in the DISPLAY topic of the settings: IN PLACE renames a preset on its row in the preset browser or the effect, LFO and sequencer preset lists, without the letter grid. Renaming always moves one letter a click, whatever ENCODER STEP is set to. NAME ON SAVE set to AUTO saves sounds and effect, LFO and sequencer presets without the grid, under the name it would have offered. [Settings](https://hundekraft.github.io/op1-workshop/manual.html#settings-rows)
 - The workshop refuses a drum kit `.aif` that the OP-1's disk-mode import can't read, and a damaged sample read there is silence instead of a crash.
@@ -127,6 +129,13 @@ Settings and system:
 - A message such as LOOP CLEARED goes away as soon as you press a key or turn an encoder.
 - USB updates send files compressed, so they go faster.
 - The metronome's TICK and WOOD are 6 dB louder at full volume.
+
+## 3.3.3
+
+Fixes:
+
+- If you hold a key and pick a preset saved in another octave, the note stops when you let go. Before, it could play on until a restart. Thanks to u/paragraphnot for the report.
+- When your OP-1 is connected but doesn't answer, the workshop no longer says it isn't running hundekraft. It tells you what to check, and you can try again straight away.
 
 ## 3.3.2
 

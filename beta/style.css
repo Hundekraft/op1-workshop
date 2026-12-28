@@ -202,6 +202,39 @@ label.blink{display:inline}.blink:has(input:disabled){opacity:.5;cursor:default}
 /* the plugin memory bar by kind: one track, its parts, and a line for each */
 .arena-segs{display:flex;height:100%}.arena-segs i{display:block;height:100%;flex:none;border-right:1px solid var(--paper);transition:width .2s}
 #arena .arena-track{height:16px}.arena[data-level=red] #arena-pct{color:#9b3026}.arena-segs .free,.arena-kinds .free{background:#c2c7bb}
+.tape-space .arena-track{height:16px}.tape-title{font-size:21px;font-weight:500;line-height:1.25;margin:0 0 3px}.tape-sub{color:var(--muted);margin:0 0 11px}.tape-space[data-level=orange] .tape-title{color:#a85a12}
+.tape-space .t1{background:#2f6fc4}.tape-space .t2{background:#1d9e75}.tape-space .t3{background:#c79a2b}.tape-space .t4{background:#d4537e}.tape-space .sounds{background:#7f77dd}.tape-space .rest{background:#6f756b}
 .arena-kinds{list-style:none;margin:10px 0 0;padding:0}.arena-kinds li{display:flex;align-items:center;gap:8px;padding:2px 0}.arena-kinds i{width:9px;height:9px;border-radius:2px;flex:none}.arena-kinds b{margin-left:auto;font:12px "SFMono-Regular",Consolas,monospace}
 .cat-parts{display:block;padding:4px 0 2px}.cat-parts-open{font:12px "Helvetica Neue",Helvetica,sans-serif;padding:0;border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left}.cat-parts-open:disabled{opacity:.45;cursor:default}
 .bdialog .part-row{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid rgba(37,41,38,.15);font-size:14px;cursor:pointer}.bdialog .part-row input{display:inline-block;width:16px;height:16px;margin:0;padding:0;accent-color:var(--ink)}.part-row .part-kb{margin-left:auto;font:11px "SFMono-Regular",Consolas,monospace;color:var(--muted)}.bdialog .part-total{margin:0;padding:10px 0 12px;border-top:1px solid rgba(37,41,38,.15)}
+
+/* MIDI songs (songs-panel.js, docs/design/midi-import/) */
+.songs-intro{display:inline-block;margin:20px 0 0 24px;font-size:12px}
+.panel-songs{container-type:inline-size;margin:48px 0 0;padding:24px;background:#f3f2ec;border:1px solid var(--line);scroll-margin-top:12px}
+.panel-songs h2{font-size:28px;line-height:1.1;letter-spacing:-.6px;margin:0 0 6px;font-weight:500}.panel-songs h3{font-size:17px;margin:24px 0 0}
+.panel-songs .task-sub{font-size:15px;line-height:1.5;color:var(--muted);margin:0;max-width:760px}.panel-songs [hidden]{display:none!important}
+.panel-songs .drop{display:block;margin:16px 0 0;padding:26px;text-align:center;font-size:15px;color:var(--muted)}.panel-songs .drop input{position:absolute;width:1px;height:1px;opacity:0}.panel-songs .drop:focus-within{outline:3px solid #267bb2}.panel-songs .drop.dragover{outline:3px solid var(--blue)}
+.panel-songs button{cursor:pointer}.panel-songs button:disabled{cursor:default}
+.songhead{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px 20px;margin:18px 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.songhead .name{font:500 24px/1.15 "Helvetica Neue",Helvetica,sans-serif;letter-spacing:-.4px;border:0;border-bottom:1px dashed #9aa094;border-radius:0;background:none;padding:0 0 3px;width:290px;max-width:100%;color:var(--ink)}
+.songhead .meta{display:flex;gap:6px 26px;flex-wrap:wrap;font-size:14px;align-items:baseline;color:var(--muted)}.songhead .meta b{font:400 14px "SFMono-Regular",Consolas,monospace;color:var(--ink)}
+.songhead .play{border:1px solid var(--ink);background:none;padding:9px 16px;font-size:14px;color:var(--ink);min-width:98px}.songhead .play.on{background:var(--ink);color:#fff}
+.panel-songs .row{display:grid;grid-template-columns:44px 190px minmax(0,1fr) 118px;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.panel-songs .row.dragover{background:#e7ede1;outline:2px solid #5b7854}.panel-songs .row.off .roll{opacity:.45}
+.panel-songs .num{width:38px;height:38px;display:grid;place-items:center;border:1.5px solid var(--ink);font-size:18px;font-weight:500}
+.panel-songs select{font:15px "Helvetica Neue",Helvetica,sans-serif;padding:7px 8px;border:1px solid var(--line);border-radius:0;background:#fff;width:100%;color:var(--ink)}
+.panel-songs .info{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+.panel-songs .roll{position:relative;display:block;height:52px;background:#101013;overflow:hidden}.panel-songs .roll canvas{display:block;width:100%;height:100%}.song-head-line{position:absolute;top:0;bottom:0;width:1px;background:#ff3a5d}
+.panel-songs .acts{display:flex;gap:14px;justify-content:flex-end}.panel-songs .acts button{background:none;border:0;padding:6px 0;font-size:13.5px;text-decoration:underline;color:var(--ink)}.panel-songs .acts button[aria-pressed=true]{font-weight:600;text-decoration:none;background:var(--ink);color:#fff;padding:6px 7px;margin:0 -7px}
+.panel-songs .left{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0 0;font-size:14px;color:var(--muted)}.panel-songs .left .chip{font-size:13.5px;padding:5px 11px;border-radius:14px;cursor:grab}.panel-songs .left .link-button{margin-left:auto;color:var(--ink)}
+.panel-songs .warn{background:#fff6e6;border-left:4px solid var(--orange);padding:12px 14px;font-size:14px;line-height:1.5;margin:0 0 14px}.panel-songs p.warn{margin:14px 0 0}.panel-songs .warn label{display:block;margin:4px 0 0}.panel-songs .warn b{font-weight:600}
+.panel-songs .warn input[type=number]{width:4.2em;font:inherit;padding:1px 4px;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:none;color:var(--ink)}
+.panel-songs .presets-bar{background:var(--paper)}
+.panel-songs .done{background:#e7ede1;border-left:4px solid #5b7854;padding:14px 16px;font-size:14.5px;line-height:1.55;margin:14px 0 0}.panel-songs .done b{font-weight:600}.panel-songs .done p{margin:0}.panel-songs .done .link-button{margin-top:8px}
+#songs-status{margin:12px 0 0;font-size:14px;line-height:1.5}#songs-status:empty{display:none}#songs-status.error{color:#9b3026}
+.panel-songs .songs{list-style:none;margin:10px 0 0;padding:0;font-size:14.5px}.panel-songs .songs li{display:grid;grid-template-columns:minmax(0,1fr) 90px 50px 100px;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.panel-songs .songs b{font-weight:500;overflow-wrap:anywhere}.panel-songs .songs span{color:var(--muted);font:13px/20px "SFMono-Regular",Consolas,monospace;white-space:nowrap}.panel-songs .songs button{background:none;border:0;padding:0;text-decoration:underline;font-size:13.5px;text-align:right;color:var(--ink)}.panel-songs .songs em{font-style:normal;font-size:13.5px;color:var(--muted);text-align:right}
+.songs-hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+@container (max-width:720px){.panel-songs .row{grid-template-columns:38px minmax(0,1fr) auto;gap:8px 12px}.panel-songs .roll{grid-column:1/-1;grid-row:2}.songhead .name{width:100%}}
+@container (max-width:460px){.panel-songs .songs li{grid-template-columns:minmax(0,1fr) auto auto;gap:2px 12px}.panel-songs .songs li>:last-child{grid-column:3}.panel-songs .songs b{grid-column:1/-1}.panel-songs .songs span:nth-child(2){grid-column:1}}
+@media(max-width:640px){.panel-songs{padding:16px}.panel-songs h2{font-size:24px}.songs-intro{margin-left:0;display:block}}

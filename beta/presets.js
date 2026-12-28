@@ -5,12 +5,12 @@
 // FX presets (.json, HELLO byte 5 bit 32) go the same live way: presets/fx/<fx type>/<name>.json; with bit 4 too the LFO
 // and sequencer presets: presets/lfo/<lfo type>/, presets/seq-synth/<sequencer>/ and presets/seq-drum/<sequencer>/.
 // Copyright (C) 2026 Hundekraft. GPL-3.0-or-later.
-import {push, session, presetPath, fxPresetPath, morePresetPath, PRESET_BATCH, PRESET_FOLDER, PRESET_NAME, PRESET_RESULT, DX_NAME, DX_MAX_BANKS, SCL_NAME, SCL_MAX_FILES, CAB_NAME, CAB_MAX_FILES} from './op1push.js?v=3.4-hits-20261218';
-import {bankName} from './dx-banks.js?v=3.4-kitpatch-20261126';
-import {sclName} from './scl-files.js?v=3.4-kitpatch-20261126';
-import {cabName, curveSvg} from './cab-files.js?v=3.4-hits-20261218';
-import {padSelect, isHitsKey, hitsName} from './hits-files.js?v=3.4-hits-20261218';
-import {virusRows, refusedText} from './virus-banks.js?v=3.4-kitpatch-20261126';
+import {push, session, presetPath, fxPresetPath, morePresetPath, PRESET_BATCH, PRESET_FOLDER, PRESET_NAME, PRESET_RESULT, DX_NAME, DX_MAX_BANKS, SCL_NAME, SCL_MAX_FILES, CAB_NAME, CAB_MAX_FILES} from './op1push.js?v=3.4-songs-20261228';
+import {bankName} from './dx-banks.js?v=3.4-songs-20261228';
+import {sclName} from './scl-files.js?v=3.4-songs-20261228';
+import {cabName, curveSvg} from './cab-files.js?v=3.4-songs-20261228';
+import {padSelect, isHitsKey, hitsName} from './hits-files.js?v=3.4-songs-20261228';
+import {virusRows, refusedText} from './virus-banks.js?v=3.4-songs-20261228';
 
 // a name the OP-1 accepts over USB: lower case, a-z 0-9 space _ -, no space at the ends, at most `max` characters
 export function usbName(s, max = PRESET_NAME) {
@@ -151,6 +151,36 @@ export function planPack(pack, device, {replace = false} = {}) {
   const there = new Set(device.map(fold));
   const existing = pack.filter(p => there.has(fold(p)));
   return {send: replace ? pack : pack.filter(p => !existing.includes(p)), existing};
+}
+
+// The workshop's own presets go with a synth an update takes off the OP-1, without asking (owner 2026-12-28). plan: planPlugins' result; device:
+// the OP-1's preset list; pack: the release's whole preset pack (packPresets); catalog: the release's.
+// A preset belongs to a synth by its folder, the synth's saved type name. A folder that any plugin still on the OP-1
+// answers to is left alone (an old copy, or a replaced file), and so is a retired port with a replacement. A preset with
+// the pack's folder and name counts as ours, whatever was changed in it since: the list has no contents to compare.
+// Anything else saved in the folder is the player's and stays. Cut rows and names the update protocol can't carry are left out.
+const catalogOf = (path, catalog) => {
+  const file = String(path || '').replace(/^(content|plugins)\//, '');
+  return !file || file === path ? [] : ['synths', 'effects', 'utilities', 'op1r_plugins'].flatMap(group => (catalog?.[group] || [])
+    .filter(f => !f.reserved && [f.file, ...(f.files || [])].includes(file)).map(f => ({f, synth: group === 'synths' || f.kind === 'synth'})));
+};
+const typeNames = (e, catalog) => [...catalogOf(e.path, catalog).map(({f}) => f.saved || f.id),
+  ...[e.name, e.id, e.savedName, e.was?.name, e.was?.id].filter(n => n && !n.includes('/'))].map(usbFolder);
+export function removedSynths(plan, catalog) {
+  const kept = new Set(plan.entries.flatMap(e => typeNames(e, catalog))), out = new Map();
+  for (const r of plan.removed) {
+    if (typeof r.retired === 'string') continue;
+    const known = catalogOf(r.path, catalog);
+    if (known.length ? !known.some(k => k.synth) : r.kind !== 'synth') continue;
+    for (const folder of typeNames(r, catalog)) if (!kept.has(folder) && !out.has(folder))
+      out.set(folder, known.find(k => k.synth)?.f.name || r.id || r.name);
+  }
+  return [...out].map(([folder, label]) => ({folder, label}));
+}
+export function goingPresets(synths, device, pack = []) {
+  const ours = new Set(pack.map(p => `${usbFolder(p.folder)}/${usbName(p.name)}`)), going = new Set(synths.map(s => s.folder));
+  return [...new Map(device.filter(p => p.kind === 'synth' && !p.cut && going.has(usbFolder(p.folder)) && ours.has(`${usbFolder(p.folder)}/${usbName(p.name)}`)
+    && presetPath(devicePath(p))).map(p => [key(p), p])).values()];
 }
 
 // split adds and deletes into updates of at most `batch` files: every delete before any add, so room is made first
@@ -670,6 +700,17 @@ export function initPresets({withDevice, openDevice, pack = async () => null, dx
     },
     // the OP–1's installed plugins (inventory records), for the read-only group in the list
     plugins: records => { state.installed = records || []; if (!$('presets-device').hidden) render(); },
+    // delete these presets now, live (after an update that took their synth off). The caller holds the device lock.
+    // -> {done, failed}; throws when the OP-1 can't be reached
+    remove: async list => {
+      const port = await openDevice(), results = [];
+      try {
+        for (const b of presetBatches([], list)) results.push(...await applyPresets(port, b, {log}));
+        await load(port).catch(e => log(`presets: ${e.message}`));
+      } finally { port?.close(); }
+      const done = results.filter(r => r.code === 3 || r.code === 4).length;      // removed, or already gone
+      return {done, failed: list.length - done};
+    },
     // the plugin list changed: read the pack again (only while the section is showing)
     releaseChanged: () => { if (!$('presets-device').hidden && !state.busy) return loadRelease(); },
   };

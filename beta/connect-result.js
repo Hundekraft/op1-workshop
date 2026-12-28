@@ -1,12 +1,14 @@
 // What the device card says after Connect my OP–1 / Review changes: one message per connection result.
 // No browser dependencies (tools/firmware/qa/connect_result_js_test.mjs runs it in Node). The error codes come
-// from op1push.js: 'no-midi', 'midi-denied', 'no-port' (no MIDI port named like the OP-1), 'no-reply' (+ error.cmd).
+// from op1push.js: 'no-midi', 'midi-denied', 'no-port' (no MIDI port named like the OP-1), 'port-busy', 'no-reply' (+ error.cmd).
 const HELLO = 1;                                                  // op1push.js HELLO: the first message of a session
 
 export const MIDI_ASK = "Your browser will ask to use MIDI devices. Click Allow: that's how the update reaches the OP–1.";
 export const NO_MIDI = "This browser can't talk to the OP–1. Open the page in Chrome, Edge or Firefox on a computer, or install with a file.";
 export const NO_ANSWER = "No OP–1 found. Check that it's switched on and not in disk mode or the boot menu. Use a cable that carries data, since some only charge. If the browser asked about MIDI, click Allow.";
-export const NOT_HUNDEKRAFT = "Your OP–1 is connected but isn't running hundekraft 3 yet. Install it once with a file. After that, updates go over USB.";
+export const NOT_HUNDEKRAFT = "If your OP–1 has hundekraft 3 already, quit other music programs, switch the OP–1 off and on, and try again. If it doesn't, install it once with a file. After that, updates go over USB.";
+// 2026's Windows 11 updates (KB5077181, KB5074105) drop or split SysEx from some programs; no fix is documented
+export const WINDOWS = 'Still no answer on Windows? Some Windows 11 updates from 2026 block these messages. Try another computer, or install with a file.';
 // Under a connection to an OP-1 that runs another firmware, or a hundekraft before 3.0: those answer the update without
 // an inventory (op1r's updater uses the same SysEx), so the page can't see what an install would leave behind
 export const START_CLEAN = 'Coming from op1r or another firmware? For a clean start, back up your tapes and sounds, format, then install with a file.';
@@ -43,15 +45,18 @@ const JUST_SENT = 'Just pressed T1 for an update? Wait for the tape screen, then
 // shows the error as before). pending: an update was sent recently (recentlySent), so a silent OP-1 is most likely
 // still restarting. retry: show Try again. file: the label of the button that opens the firmware file panel, or null.
 // review: whether Review changes stays offered; false means the retry/file buttons are the primary actions.
-export function connectionProblem(error, {pending = false} = {}) {
+export function connectionProblem(error, {pending = false, windows = false} = {}) {
   const code = error?.code;
   if (code === 'no-midi' || code === 'midi-denied')
     return {kind: 'no-midi', state: "This browser can't talk to the OP–1", text: NO_MIDI, hint: '', retry: false, file: 'Use a firmware file instead', review: false};
+  if (code === 'port-busy')
+    return {kind: 'busy', state: "Couldn't open your OP–1", text: error.message, hint: '', retry: true, file: 'Use a firmware file instead', review: false};
   if (code !== 'no-port' && !(code === 'no-reply' && error.cmd === HELLO)) return null;
   if (pending) return {kind: 'restarting', state: 'Waiting for your OP–1', text: RESTARTING, hint: '', retry: true, file: null, review: true};
-  // The OP-1's MIDI port is there, but nothing answers HELLO: stock R246, op1r or hundekraft 2.7 and older
+  // The OP-1's MIDI port is there, but nothing answers HELLO: stock R246, op1r or hundekraft 2.7 and older, or a hundekraft 3
+  // that the message or its reply doesn't get through to (another program, input stopped until a restart, Windows)
   if (code === 'no-reply')
-    return {kind: 'not-hundekraft', state: "OP–1 isn't running hundekraft 3 yet", text: NOT_HUNDEKRAFT, hint: JUST_SENT, retry: false, file: 'Build firmware file', review: false};
+    return {kind: 'not-hundekraft', state: "Your OP–1 didn't answer", text: NOT_HUNDEKRAFT, hint: windows ? WINDOWS : JUST_SENT, retry: true, file: 'Build firmware file', review: false};
   return {kind: 'no-answer', state: 'No OP–1 found', text: NO_ANSWER, hint: JUST_SENT, retry: true, file: 'Use a firmware file instead', review: false};
 }
 

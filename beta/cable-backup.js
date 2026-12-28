@@ -8,6 +8,7 @@
 // runs it on fakes in Node.
 import {crc32} from './op1push.js';
 import {FOLDERS, findFolders} from './backup.js';
+import {withAudio, markedKit, kitJson, MARKED_MAX} from './kitmirror.js';
 
 export const FORMAT = 'op1-workshop-backup', VERSION = 1, MANIFEST = 'manifest.json', PREFIX = 'disk/';
 export const CHUNK = 1 << 20, FAT_SLACK_MS = 2000, ZIP_MAX = 0xFFFFFFFF;
@@ -154,19 +155,29 @@ export async function readManifest(zip) {
 }
 
 // ---- backup ----
-export async function backupToZip(root, sink, {device = null, firmware = null, workshop = null, now = new Date(), signal, onProgress} = {}) {
+// readKit: op1push.js session(port).readKit bound to a connected OP-1 (kennel with kits without audio on the disk), or null. Disk mode shows user kits
+// without their audio (kitmirror.js); with readKit each such kit goes into the archive as the full .aif R246 exports,
+// its sample read over USB. The result lists kitsFull (sound fetched) and kitsWithoutAudio (copied as the disk shows).
+export async function backupToZip(root, sink, {device = null, firmware = null, workshop = null, now = new Date(), signal, onProgress, readKit = null} = {}) {
   const {files, missing} = await scanDisk(root, {signal, onFile: (p, n) => onProgress?.({stage: 'scan', path: p, files: n})});
   if (!files.length) throw Error("This doesn't look like the OP–1 disk: it has no tape, album, drum or synth files.");
   const total = files.reduce((s, f) => s + f.size, 0), zip = new ZipWriter(sink), done = [];
   let bytes = 0, n = 0;
+  const kitsFull = [], kitsWithoutAudio = [];
   for (const f of files) {
-    const r = await zip.addFile(PREFIX + f.path, await f.handle.getFile(), f.mtime, {signal, onBytes: k => { bytes += k; onProgress?.({stage: 'copy', path: f.path, files: n, total: files.length, bytes, totalBytes: total}); }});
+    let blob = await f.handle.getFile();
+    if (/^drum\//i.test(f.path) && blob.size <= MARKED_MAX) {
+      onProgress?.({stage: 'kit', path: f.path, files: n, total: files.length, bytes, totalBytes: total});
+      const k = await withAudio(new Uint8Array(await blob.arrayBuffer()), readKit);
+      if (k.full) { kitsFull.push(f.path); blob = new Blob([k.bytes]); } else if (k.marked) kitsWithoutAudio.push(f.path);
+    }
+    const r = await zip.addFile(PREFIX + f.path, blob, f.mtime, {signal, onBytes: k => { bytes += k; onProgress?.({stage: 'copy', path: f.path, files: n, total: files.length, bytes, totalBytes: total}); }});
     done.push({path: f.path, size: r.size, crc: r.crc, mtime: f.mtime}); n++;
   }
   const manifest = buildManifest(done, {created: now, device, firmware, workshop});
   await zip.addText(MANIFEST, JSON.stringify(manifest, null, 1));
   await zip.finish();
-  return {manifest, missing};
+  return {manifest, missing, kitsFull, kitsWithoutAudio};
 }
 
 // every entry (or only the paths in `only`) read and its CRC compared: the paths that don't match
@@ -182,17 +193,29 @@ export async function checkArchive(zip, manifest, {only = null, signal, onProgre
   return bad;
 }
 
+// a full kit from a backup and the OP-1's copy of it without audio (kennel with kits without audio on the disk): the same kit settings (the "op-1"
+// JSON). The sound itself can't be compared from the disk; the OP-1 keeps its own.
+export async function kitMatches(backupBlob, deviceBlob) {
+  if (deviceBlob.size > MARKED_MAX) return false;
+  const dev = new Uint8Array(await deviceBlob.arrayBuffer());
+  if (!markedKit(dev)) return false;
+  const a = kitJson(new Uint8Array(await backupBlob.arrayBuffer())), b = kitJson(dev);
+  return a !== null && a === b;
+}
+
 // ---- restore ----
 // manifest + what is on the OP-1 now -> one row per backup file. status: new (not on the OP-1), same (same bytes),
 // newer (differs and the OP-1's copy was changed after the backup), older (differs, not changed since).
-// crcOf(path) reads the OP-1's copy; asked only when the sizes match.
-export async function planRestore(manifest, device, crcOf, {signal} = {}) {
+// crcOf(path) reads the OP-1's copy; asked only when the sizes match. kitSame(manifestFile, deviceFile): the device's
+// file is the same kit shown without its audio (kitMatches), so it counts as same and the kit isn't written back.
+export async function planRestore(manifest, device, crcOf, {signal, kitSame = null} = {}) {
   const have = new Map(device.map(d => [d.path.toLowerCase(), d])), items = [];
   for (const f of manifest.files) {
     const d = have.get(f.path.toLowerCase());
     let status;
     if (!d) status = 'new';
     else if (d.size === f.size && hex(await crcOf(d.path, signal)) === f.crc32) status = 'same';
+    else if (kitSame && d.size <= MARKED_MAX && await kitSame(f, d)) status = 'same';
     else status = d.mtime > f.mtime + FAT_SLACK_MS ? 'newer' : 'older';
     items.push({path: f.path, size: f.size, crc: parseInt(f.crc32, 16) >>> 0, status, deviceSize: d?.size ?? null, deviceMtime: d?.mtime ?? null, handle: d?.handle ?? null});
   }
@@ -293,7 +316,8 @@ export const backupFileName = (d = new Date()) => {
 };
 
 // ---- the Back up or restore panel (the task hub's #backup, hub.js) ----
-export function initCableBackup(doc = document, win = window, {getInventory = () => null, getFirmware = () => null, workshop = null} = {}) {
+// getKitReader: () => readKit (op1push.js session(port).readKit of a connected OP-1) or null
+export function initCableBackup(doc = document, win = window, {getInventory = () => null, getFirmware = () => null, workshop = null, getKitReader = () => null} = {}) {
   const $ = id => doc.getElementById(id), panel = $('cable-backup');
   if (!panel) return;
   if (typeof win.showDirectoryPicker !== 'function' || typeof win.showSaveFilePicker !== 'function') {
@@ -305,6 +329,7 @@ export function initCableBackup(doc = document, win = window, {getInventory = ()
   const busy = on => { for (const id of ['cb-backup', 'cb-pick', 'cb-restore']) $(id).disabled = on; stop.hidden = !on; };
   const progress = p => {
     if (p.stage === 'scan') say(`Looking at the OP–1… ${p.files} files`);
+    else if (p.stage === 'kit') say(`Getting the sound of ${p.path} over USB…`);
     else if (p.stage === 'check') say(`Checking… ${p.files} of ${p.total}. ${p.path}`);
     else say(`${p.stage === 'write' ? 'Writing' : 'Copying'}… ${mb(p.bytes)} of ${mb(p.totalBytes)}. ${p.path}`);
   };
@@ -325,14 +350,15 @@ export function initCableBackup(doc = document, win = window, {getInventory = ()
     const handle = await win.showSaveFilePicker({id: 'op1-backup', suggestedName: backupFileName(), types: [{description: 'OP–1 backup', accept: {'application/zip': ['.zip']}}]});
     const sink = await handle.createWritable();
     let result;
-    try { result = await backupToZip(root, sink, {device: deviceInfo(getInventory()), firmware: getFirmware(), workshop, signal, onProgress: progress}); await sink.close(); }
+    try { result = await backupToZip(root, sink, {device: deviceInfo(getInventory()), firmware: getFirmware(), workshop, signal, onProgress: progress, readKit: getKitReader()}); await sink.close(); }
     catch (e) { try { await sink.abort(); } catch { /* already closed */ } throw e; }
     say('Checking the saved file…');
     const file = await handle.getFile(), zip = await readZip(file), manifest = await readManifest(zip);
     const bad = await checkArchive(zip, manifest, {signal, onProgress: progress});
     if (bad.length) { say(`${plural(bad.length, 'file')} didn't save right, for example ${bad[0]}. Try again.`, true); return; }
     const m = result.manifest;
-    say(`Done: ${plural(m.fileCount, 'file')}, ${mb(m.totalBytes)}, saved as ${handle.name} and checked.${result.missing.length ? ` No ${result.missing.join(' or ')} folder on the OP–1.` : ''} Eject the OP–1 disk before you switch it off.`);
+    const nk = result.kitsWithoutAudio.length;
+    say(`Done: ${plural(m.fileCount, 'file')}, ${mb(m.totalBytes)}, saved as ${handle.name} and checked.${result.missing.length ? ` No ${result.missing.join(' or ')} folder on the OP–1.` : ''}${nk ? ` ${plural(nk, 'drum kit')} saved without sound: the OP–1 keeps kit samples off the disk. Connect the OP–1 over USB and back up again to include them.` : ''} Eject the OP–1 disk before you switch it off.`, !!nk);
   });
 
   $('cb-pick').onclick = () => run(async signal => {
@@ -343,7 +369,8 @@ export function initCableBackup(doc = document, win = window, {getInventory = ()
     const root = await win.showDirectoryPicker({id: 'op1-disk', mode: 'readwrite'});
     say('Comparing with the OP–1…');
     const disk = await scanDisk(root, {signal, onFile: (p, n) => progress({stage: 'scan', files: n})});
-    const plan = await planRestore(manifest, disk.files, async p => crcOfBlob(await disk.files.find(d => d.path === p).handle.getFile(), signal), {signal});
+    const plan = await planRestore(manifest, disk.files, async p => crcOfBlob(await disk.files.find(d => d.path === p).handle.getFile(), signal),
+      {signal, kitSame: async (f, d) => kitMatches(await zip.data(zip.entries.get(PREFIX + f.path)), await d.handle.getFile())});
     restoreState = {root, zip, manifest, plan, file};
     render();
     say(`Backup from ${new Date(manifest.created).toLocaleString()}: ${plural(manifest.fileCount, 'file')}, ${mb(manifest.totalBytes)}.`);

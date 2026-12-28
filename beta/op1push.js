@@ -67,7 +67,8 @@ export const PRESET_RESULT = {1: 'added', 2: 'replaced', 3: 'deleted', 4: 'not o
   17: 'the preset text can’t be read', 18: 'the sample must be 16-bit mono, up to 6 s (synth) or 12 s (kit)',
   19: 'no room for more synth presets', 20: 'no room for more sampler presets', 21: 'no room for more kits',
   22: 'the OP–1 refused the sound settings', 23: 'couldn’t be written', 24: 'the OP–1 didn’t report its preset limit',
-  25: 'couldn’t be deleted', 26: 'name not allowed', 27: 'this OP–1 doesn’t have that effect', 28: 'no room for more FX presets'};                                   // files per update (du.h DU_MAX_FILES)
+  25: 'couldn’t be deleted', 26: 'name not allowed', 27: 'this OP–1 doesn’t have that effect', 28: 'no room for more FX presets',
+  29: 'the OP–1 has it open', 30: 'the OP–1 can’t read this song', 31: 'the OP–1 has 64 songs already. Delete one first'};                                   // files per update (du.h DU_MAX_FILES)
 export function presetPath(p) {
   const m = /^presets\/(synth|drum)\/([a-z0-9 _-]+)\/([a-z0-9 _-]+)\.aif$/.exec(p || '');
   if (!m || p.length >= 96) return false;
@@ -116,6 +117,11 @@ export const cabPath = p => /^user\/amp\/[a-z0-9_-]{1,13}\.cab$/.test(p || '') &
 // it. Both are applied at the restart (T1). HITS reads one file per pad and the OP-1 doesn't list them.
 export const CAP2_HITS_WAV = 128, HITS_NAME = 13, HITS_MAX_BYTES = 384100, HITS_PADS = 6;
 export const hitsPath = p => /^user\/hits\/0[1-6]_[a-z0-9_-]{1,13}\.wav$/.test(p || '') && !/te-boot|te_boot|teboot/.test(p);
+// MIDI songs (kennel devupd, HELLO byte 6 = capability word 3, bit value 2; kennel docs/inventory.md "MIDI songs"):
+// user/songs/<name>.mseq, name 1..13 of a-z 0-9 _ -, 4 KB plus 0..2048 slots of 512 bytes (midi-songs.js encodeSong). Sent
+// and deleted live with PRESET_APPLY, no restart; the song the MIDI sequencer has open is refused. PRESET_LIST what 8 lists them.
+export const CAP3_SONGS = 2, SONG_FILE = 13;
+export const songPath = p => /^user\/songs\/[a-z0-9_-]{1,13}\.mseq$/.test(p || '') && !/te-boot|te_boot|teboot/.test(p);
 // The plugin bridge (kennel synth_sdk/opus, HELLO capability 128): Opus plugin files the user picks go to
 // opus/<name>.opmod (kn_foreign_path_ok: name 1..33 of a-z 0-9 _ -); a DELETE of that path removes one. Both are
 // applied at the restart (T1). Files the workshop bundles ship as content/<name>.opmod, beside the .knl files.
@@ -130,18 +136,19 @@ export const kitSpacePath = p => kitPath(p) && p.slice(27).includes(' ');
 // takes the spaced .knp since branch kit-patches; push() leaves the spaced kits out on older cores anyway).
 export const kitPatchOk = (p, caps, caps2) => kitPath(p) && !!(caps & CAP_FILE_PATCH) && (!kitSpacePath(p) || !!(caps2 & CAP2_KITS));
 export function pathOk(p) {
-  if (presetPath(p) || jsonPresetPath(p) || dxPath(p) || sclPath(p) || cabPath(p) || hitsPath(p) || opusPath(p) || kitSpacePath(p)) return true;
+  if (presetPath(p) || jsonPresetPath(p) || dxPath(p) || sclPath(p) || cabPath(p) || hitsPath(p) || songPath(p) || opusPath(p) || kitSpacePath(p)) return true;
   if (!p || p.length >= 96 || !/^[A-Za-z0-9_.\/-]+$/.test(p) || p.startsWith('/') || p.endsWith('/')) return false;
   if (/te-boot|te_boot|teboot/i.test(p) || p.includes('..') || p.includes('//')) return false;
   return p === 'OP1_vdk.ldr' || p === CORE_PATCH || p.startsWith('content/') || /^plugins\/[^/.][^/]*\.(knl|op1p)$/.test(p);
 }
 // The OP-1's MIDI port is there but nothing answers HELLO: no USB update on it. Released units get it with 3.0, so the unit
 // runs hundekraft 2.7 or older, op1r or TE's firmware (or it's busy restarting), and needs one install through the update menu.
-export const NO_UPDATE_TEXT = "Your OP–1 is connected but doesn't answer the USB update. It probably runs hundekraft 2.7 or older, op1r or TE's own firmware, and those can't be updated over USB. Install 3.0 once through the update menu: download the firmware, switch the OP–1 off, hold COM while you switch it on, press T1 and copy the file to the OP–1 disk. After that, Send to OP–1 works. If you just confirmed an update, wait for the tape screen and try again.";
+export const NO_UPDATE_TEXT = "Your OP–1 is connected but didn't answer. If it has hundekraft 3 already, quit other music programs, switch the OP–1 off and on, and try again. If you just confirmed an update, wait for the tape screen first. hundekraft 2.7 and older, op1r and TE's own firmware can't be updated over USB. Then install 3.0 or newer once through the update menu: download the firmware, switch the OP–1 off, hold COM while you switch it on, press T1 and copy the file to the OP–1 disk. After that, Send to OP–1 works.";
 // a plugin file the OP-1 may delete (du_plugin_path): content/ or plugins/ <file>.knl|.op1p
 // error.code on the connection failures below, so the page can tell them apart without reading the text:
-// 'no-midi' (no Web MIDI), 'midi-denied', 'no-port' (no OP-1 port), 'no-reply' (error.cmd got no answer)
+// 'no-midi' (no Web MIDI), 'midi-denied', 'no-port' (no OP-1 port), 'port-busy' (it wouldn't open), 'no-reply' (error.cmd got no answer)
 const coded = (error, code, cmd) => Object.assign(error, {code}, cmd === undefined ? {} : {cmd});
+export const BUSY_TEXT = "Your OP–1 is connected, but the browser couldn't open it. Quit other music programs, close other tabs that use the OP–1 and try again.";
 export const pluginPath = p => pathOk(p) && (/^(content|plugins)\/[^/.][^/]*\.(knl|op1p)$/.test(p) || /^content\/[a-z0-9_-]{1,33}\.opmod$/.test(p));
 const u32 = v => [v & 0xFF, v >>> 8 & 0xFF, v >>> 16 & 0xFF, v >>> 24 & 0xFF];
 const rd32 = b => (b[0] | b[1] << 8 | b[2] << 16 | b[3] << 24) >>> 0;
@@ -271,8 +278,8 @@ export async function push(port, files, {window = 1, spacingMs = SPACING_MS, tim
                                          deletes = [], off, apply = false, patches, compress, legacy, confirmTimeoutMs = CONFIRM_TIMEOUT_MS, now = clock} = {}) {
   window = Math.max(1, Math.min(WINDOW_MAX, Math.floor(window) || 1));
   for (const [p] of files) if (!pathOk(p)) throw Error(`${p}: not allowed (only OP1_vdk.ldr, content/ and plugin files)`);
-  for (const p of deletes) if (!pluginPath(p) && !presetPath(p) && !jsonPresetPath(p) && !dxPath(p) && !sclPath(p) && !cabPath(p) && !hitsPath(p) && !opusPath(p)) throw Error(`${p}: only plugin files can be removed`);
-  if (apply && [...files.map(([p]) => p), ...deletes].some(p => !presetPath(p) && !jsonPresetPath(p))) throw Error('Only presets go in without a restart');
+  for (const p of deletes) if (!pluginPath(p) && !presetPath(p) && !jsonPresetPath(p) && !dxPath(p) && !sclPath(p) && !cabPath(p) && !hitsPath(p) && !songPath(p) && !opusPath(p)) throw Error(`${p}: only plugin files can be removed`);
+  if (apply && [...files.map(([p]) => p), ...deletes].some(p => !presetPath(p) && !jsonPresetPath(p) && !songPath(p))) throw Error('Only presets and MIDI songs go in without a restart');
   for (const [p] of files) {                                       // BEGIN must fit in one USB transfer too
     try { build(BEGIN, 0, Uint8Array.from([0, 0, 0, 0, 0, 0, 0, 0, ...new TextEncoder().encode(p), 0])); }
     catch { throw Error(`${p}: path too long to send over USB MIDI`); }
@@ -323,6 +330,8 @@ export async function push(port, files, {window = 1, spacingMs = SPACING_MS, tim
     throw coded(Error('This OP–1 can’t take cabinet files for Amp over USB yet. Update it to the newest hundekraft first.'), 'no-cab');
   if ([...files.map(([p]) => p), ...deletes].some(hitsPath) && !(hello[1][5] & CAP2_HITS_WAV))
     throw coded(Error('This OP–1 can’t take samples for HITS over USB yet. Update it to the newest hundekraft first.'), 'no-hits');
+  if ([...files.map(([p]) => p), ...deletes].some(songPath) && !(hello[1][6] & CAP3_SONGS))
+    throw coded(Error('Your OP–1 needs an update before it can take MIDI songs.'), 'no-songs');
   if ([...files.map(([p]) => p), ...deletes].some(opusPath) && !(hello[1][4] & CAP_FOREIGN))   // (bundled content/ files ride a full update to any core)
     throw coded(Error('This OP–1 can’t take Opus plugin files yet. Update it to the newest hundekraft first.'), 'no-opus');
   if (files.some(([p]) => kitSpacePath(p)) && !(hello[1][5] & CAP2_KITS)) {
@@ -480,8 +489,8 @@ export async function push(port, files, {window = 1, spacingMs = SPACING_MS, tim
     const r = await final(PRESET_APPLY);
     if (!r) throw silent(PRESET_APPLY);
     resume.key = null;
-    if (r[0] !== OK) throw Error(`The OP–1 refused the presets (${statusText(r[0])})`);
-    log('presets applied on the OP–1');
+    if (r[0] !== OK) throw Error(`The OP–1 refused the ${[...files.map(([p]) => p), ...deletes].every(songPath) ? 'song' : 'presets'} (${statusText(r[0])})`);
+    log('applied on the OP–1');
     return {apply: rd32(r[1])};
   }
   log('confirm on the OP-1: T1 restart, T2 cancel');
@@ -519,7 +528,9 @@ export async function openWebMidi(nav = globalThis.navigator, debug = false, {si
   let access;
   try { access = await wait(nav.requestMIDIAccess({sysex: true})); }
   catch { if (signal?.aborted) throw cancelled(); throw coded(Error('MIDI access was blocked. Allow it in the site settings, or install the downloaded firmware as usual.'), 'midi-denied'); }
-  const find = ports => [...ports.values()].find(p => p.state !== 'disconnected' && /op-?1/i.test(p.name || ''));
+  // the OP-1's own port: not a name that only contains the letters ("Loop1"), and an OP-1 field only when there is no other
+  const field = p => /op-?1 ?f/i.test(p.name);
+  const find = ports => [...ports.values()].filter(p => p.state !== 'disconnected' && /(^|[^a-z])op-?1(?!\d)/i.test(p.name || '')).sort((a, b) => field(a) - field(b))[0];
   const output = find(access.outputs), input = find(access.inputs);
   if (!output || !input) {
     const error = coded(Error('No OP–1 found. Connect it by USB and try again.'), 'no-port');
@@ -533,7 +544,10 @@ export async function openWebMidi(nav = globalThis.navigator, debug = false, {si
   const receive = e => { if (debug && e.data[0] !== 0xF8) console.log('op1push in', hex(e.data)); if (cb) cb(e.data); else early.push(e.data); };
   input.onmidimessage = receive;
   try { await wait(Promise.all([input.open(), output.open()])); }
-  catch (error) { if (input.onmidimessage === receive) input.onmidimessage = null; throw error; }
+  catch (error) {                                                 // Windows: another program has the port
+    if (input.onmidimessage === receive) input.onmidimessage = null;
+    throw signal?.aborted ? error : coded(Error(BUSY_TEXT), 'port-busy');
+  }
   return {
     name: output.name,
     watchConnection: f => {
@@ -556,6 +570,10 @@ export const LIST = 7, OFF_GET = 8, OFF_SET = 9, DELETE = 10, RESTART = 11, CAP_
 // core patches (kennel docs: devupd du.h): STAT reads the CRC of the OP-1's own OP1_vdk.ldr; CORE_PATCH is staged
 // and applied to it at the restart, so a new core needs no R246 (docs/sysex-update.md "Core patches")
 export const STAT = 12, CAP_PATCH = 4, CORE_PATCH = 'OP1_vdk.ldr.knp', STAT_MAX = 0x40000;
+// READ (HELLO byte 6 = capability word 3, bit 1; kennel devupd du.h "READ"): a user kit's sample, read only, for the backups now
+// that disk mode shows kits without audio (kitmirror.js). Path "kit/<folder>/<name>". op 0: the CRC over up to STAT_MAX
+// bytes (chained, as STAT); op 1: 64 bytes from an offset. Nothing else on the OP-1 can be read this way.
+export const READ = 20, CAP3_READ = 1, READ_CHUNK = 64;
 const OFF_CHUNK = 64;
 const E_OFFSET = 5;
 // the LIST text -> {core: {start, len, crc} or null, records: [...]}; the header's core field: CRC of the running
@@ -569,7 +587,10 @@ export function parseInventory(text) {
   const presets = pc.length === 4 && pc[2] === 'cap' ? {count: parseInt(pc[1], 10), cap: parseInt(pc[3], 10)} : null;
   const ma = (head.find(f => f.startsWith('memory arena ')) || '').split(' ');   // 'memory arena <used> <room> decl ...' (hex bytes of the code arena)
   const arena = ma.length >= 4 && /^[0-9a-f]+$/i.test(ma[2]) && /^[0-9a-f]+$/i.test(ma[3]) ? {used: parseInt(ma[2], 16), room: parseInt(ma[3], 16)} : null;
-  return {presets, arena, core: core && core.len ? core : null, records: lines.slice(1).filter(l => l).map(l => {
+  // 'space <ready> <full1> <total> <free> <sounds> <tape 1> .. <tape 4>' (hex bytes; kennel kn_inv.c): what the tapes take
+  const sp = (head.find(f => f.startsWith('space ')) || '').split(' '), hex = i => parseInt(sp[i], 16);
+  const space = sp.length === 10 ? {ready: sp[1] === '1', full1: sp[2] === '1', total: hex(3), free: hex(4), sounds: hex(5), tapes: [6, 7, 8, 9].map(hex)} : null;
+  return {presets, arena, space, core: core && core.len ? core : null, records: lines.slice(1).filter(l => l).map(l => {
     const [kind, name, source, path, version, author, size, crc, state, claims, reason] = l.split('\t');
     let list = (claims ? claims.split(',') : []).map(c => ({name: c.slice(1), state: {'+': 'won', '!': 'lost', '~': 'none'}[c[0]] || 'none'}));
     // the plugin bridge's files carry their manifest's CPU figure as a "cpu N" line (plan D8: shown, never a claim)
@@ -633,7 +654,9 @@ export function session(port, {timeoutMs = 3000, tries = 5, log = () => {}, sign
                  presets: !!(caps & CAP_PRESETS), presetsLive: !!(caps & CAP_PRESET_LIVE), dxBanks: !!(caps & CAP_DX_BANKS),
                  foreign: !!(caps & CAP_FOREIGN), tunerScl: !!(caps2 & CAP2_TUNER_SCL), ampCab: !!(caps2 & CAP2_AMP_CAB), hitsWav: !!(caps2 & CAP2_HITS_WAV), filePatch: !!(caps & CAP_FILE_PATCH),
                  compress: !!(caps2 & CAP2_COMPRESS), fxPresets: !!(caps2 & CAP2_FX_PRESETS),
-                 morePresets: !!(caps2 & CAP2_FX_PRESETS) && !!(caps2 & CAP2_MORE_PRESETS)};
+                 morePresets: !!(caps2 & CAP2_FX_PRESETS) && !!(caps2 & CAP2_MORE_PRESETS),
+                 read: !!((r[3].length > 6 ? r[3][6] : 0) & CAP3_READ),
+                 songs: !!((r[3].length > 6 ? r[3][6] : 0) & CAP3_SONGS)};
         log(`OP–1 update protocol ${hello.version}${hello.inventory ? ', inventory' : ''}`);
       }
       return hello;
@@ -641,6 +664,30 @@ export function session(port, {timeoutMs = 3000, tries = 5, log = () => {}, sign
     async coreFile() {                                             // {size, crc} of the OP-1's OP1_vdk.ldr, or null
       if (!(await s.hello()).patch) return null;
       return statFile(async (cmd, payload) => { const r = await ask(cmd, payload); return [r[2], r[3]]; }, 'OP1_vdk.ldr', true);
+    },
+    // a user kit's sample as the OP-1 stores it (16-bit mono, little-endian), checked against the OP-1's CRC; null when
+    // the OP-1 can't (no READ: an older core). path: "kit/<folder>/<name>" (kitmirror.js readPath). onBytes(n) per chunk.
+    async readKit(path, {onBytes} = {}) {
+      if (!(await s.hello()).read) return null;
+      const name = new TextEncoder().encode(path);
+      let off = 0, crc = 0, size = 0;
+      for (;;) {                                                   // op 0: size and CRC, chained over STAT_MAX reads
+        const r = await ask(READ, Uint8Array.from([0, ...u32(off), ...u32(STAT_MAX), ...u32(crc), ...name, 0]));
+        if (r[2] !== OK) throw Error(`The OP–1 couldn't read the kit ${path.slice(4)} (${statusText(r[2])})`);
+        size = rd32(r[3]); crc = rd32(r[3].subarray(4)); const n = rd32(r[3].subarray(8));
+        off += n;
+        if (!n || off >= size) break;
+      }
+      const out = new Uint8Array(size);
+      for (let at = 0; at < size;) {                               // op 1: the bytes
+        const r = await ask(READ, Uint8Array.from([1, ...u32(at), ...name, 0]));
+        if (r[2] !== OK || rd32(r[3]) !== size || rd32(r[3].subarray(4)) !== at) throw Error(`Reading the kit ${path.slice(4)} failed (${statusText(r[2])})`);
+        const d = r[3].subarray(8);
+        if (!d.length) throw Error(`Reading the kit ${path.slice(4)} failed (no data)`);
+        out.set(d.subarray(0, size - at), at); at += d.length; onBytes?.(d.length);
+      }
+      if (crc32(out) !== crc) throw Error(`The kit ${path.slice(4)} changed while it was read. Try again.`);
+      return out;
     },
     async presetAsk(what, from) {                                  // PRESET_LIST: the payload after the status
       const r = await ask(PRESET_LIST, Uint8Array.from([what, ...u32(from)]));
@@ -672,6 +719,20 @@ export function session(port, {timeoutMs = 3000, tries = 5, log = () => {}, sign
       }
       return out;
     },
+    // the MIDI songs: {sw: 'on' | 'off' | 'none' (the MIDI SEQ switch; none: no MIDI sequencer), open: a file name or '.',
+    // songs: [{file ('.' = Song 1), name, bpm, length (tape samples); 0 = not known}]}, or null (an older OP-1)
+    async songs() {
+      if (!(await s.hello()).songs) return null;
+      const out = {sw: 'none', open: '.', songs: []};
+      for (let from = 0, k = 0; k < 200; k++) {
+        const p = await s.presetAsk(8, from), next = rd32(p), row = new TextDecoder().decode(p.subarray(5)).split('\n')[0].split('\t');
+        if (!from) { out.sw = row[0]; out.open = row[1] || '.'; }
+        else if (row.length > 3) out.songs.push({file: row[0], name: row[1] || row[0], bpm: +row[2] / 256 || 0, length: +row[3] || 0});
+        if (!p[4] || next <= from) break;
+        from = next;
+      }
+      return out;
+    },
     async presetResults() {                                        // {apply, running, results: [code per sent file]}
       const p = await s.presetAsk(2, 0), n = p[5], results = [...p.subarray(6)];
       while (results.length < n) results.push(...(await s.presetAsk(2, results.length)).subarray(6));
@@ -698,6 +759,24 @@ export function session(port, {timeoutMs = 3000, tries = 5, log = () => {}, sign
       const all = new Uint8Array(got); let o = 0;
       for (const p of parts) { all.set(p, o); o += p.length; }
       return parseInventory(new TextDecoder().decode(all));
+    },
+    // the header's tape space again: reading the list made the OP-1 count anew, so wait up to ~2.5 s for that. was: the
+    // numbers so far, kept when the OP-1 doesn't answer
+    async space(was) {
+      try {
+        for (let k = 0; k < 8; k++) {
+          let text = '';
+          while (!text.includes('\n')) {
+            const r = await ask(LIST, Uint8Array.from(u32(text.length)));
+            if (r[2] !== OK || r[3].length < 5) return was;
+            text += new TextDecoder().decode(r[3].subarray(4));
+          }
+          was = parseInventory(text.slice(0, text.indexOf('\n') + 1)).space || was;
+          if (was.ready) break;
+          await new Promise(r => setTimeout(r, 300));
+        }
+      } catch { /* the panel says it is still counting */ }
+      return was;
     },
     async getOff({atBoot = false} = {}) {                          // names switched off (stored, or in effect), or null
       if (!(await s.hello()).inventory) return null;
@@ -740,6 +819,7 @@ export async function readInventory(port, opts) {
   const s = session(port, opts);
   const inv = await s.inventory();
   if (!inv) return null;
+  if (inv.space) inv.space = await s.space(inv.space);
   return {...inv, plugins: (await s.hello()).plugins, patch: (await s.hello()).patch, presetsLive: (await s.hello()).presetsLive,
           dxBanks: (await s.hello()).dxBanks, tunerScl: (await s.hello()).tunerScl, ampCab: (await s.hello()).ampCab, hitsWav: (await s.hello()).hitsWav, foreign: (await s.hello()).foreign, filePatch: (await s.hello()).filePatch,
           off: await s.getOff(), offBoot: await s.getOff({atBoot: true})};

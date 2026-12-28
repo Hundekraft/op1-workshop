@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "release": {
-    "id": "7ac73975034fd447",
+    "id": "2e0d37fa753ca6b4",
     "product": {
       "name": "hundekraft",
-      "version": "3.4 beta 27",
-      "label": "hundekraft 3.4 beta 27",
-      "slug": "hundekraft-3.4-beta-27"
+      "version": "3.4 beta 28",
+      "label": "hundekraft 3.4 beta 28",
+      "slug": "hundekraft-3.4-beta-28"
     },
     "op1r_commit": "6b77bf3fe2a0a006dc79750b34c03c9ba8d8fe01",
     "experimental": true,
@@ -1967,18 +1967,18 @@
   },
   "devupd": true,
   "runtime_sha256": "7039fa7fa1501a5a310c60c3a94faf8e8f40c707416de4ad055e5daf0fab8321",
-  "base_sha256": "bb831774228dc0f121f17ab36f6a2491f9df7b8456a55daef8702b7f40258a05",
+  "base_sha256": "09c5963cbec32be7edd77411d792041c31fc76076f14d26f4f59cd7dd87bd9e0",
   "variants": {
     "200000000000007ff": {
-      "sha256": "a115898c0adb0adf35c5094e6658ecac47abd8a02fa9a5e91401fedbd985474c",
+      "sha256": "14f4c00511a366fdce9b2a4885634f522e0baceb02488ecd4d8b8522c7c8148f",
       "sizes": {
         "image_bytes": 0,
         "memory_bytes": 70728,
-        "plugin_arena_bytes": 8388132,
+        "plugin_arena_bytes": 8397892,
         "plugin_arena_estimate": 7667712,
         "plugin_arena_room": 6291456,
         "plugin_arena_foreign": 0,
-        "plugin_cold_estimate": 1469676,
+        "plugin_cold_estimate": 1470152,
         "plugin_cold_room": 1572864,
         "plugin_arena_percent": 121.9,
         "plugin_arena_over_budget": true,
@@ -1986,7 +1986,7 @@
         "plugin_decl_room": 1048576,
         "plugin_fx_lease_bytes": 1048576,
         "plugin_file_max": 1048576,
-        "plugin_file_bytes": 8616896,
+        "plugin_file_bytes": 8631532,
         "branding_bytes": 68,
         "branding_address": "0x1f37f00"
       },
@@ -4040,8 +4040,8 @@
       },
       "core": {
         "start": 31457280,
-        "len": 746636,
-        "crc": 506562903
+        "len": 771356,
+        "crc": 1616959823
       }
     }
   },
@@ -4399,11 +4399,11 @@
         "claimsKnown": true,
         "priority": 1000,
         "source": "knl",
-        "arena": 103398,
+        "arena": 103874,
         "artCache": false,
         "cold": true,
         "path": "content/dots.knl",
-        "packed": 16251
+        "packed": 16521
       },
       {
         "name": "drift",
@@ -5082,10 +5082,10 @@
         "claimsKnown": true,
         "priority": 1000,
         "source": "knl",
-        "arena": 37130,
+        "arena": 46366,
         "artCache": false,
         "path": "content/midiseq.knl",
-        "packed": 16904
+        "packed": 23353
       },
       {
         "name": "mixtur",
@@ -6064,10 +6064,10 @@
         "claimsKnown": true,
         "priority": 440,
         "source": "knl",
-        "arena": 4534,
+        "arena": 4618,
         "artCache": false,
         "path": "content/tapes.knl",
-        "packed": 2811
+        "packed": 2873
       },
       {
         "name": "tilttwist",
@@ -6355,9 +6355,9 @@
   },
   "core": {
     "start": 31457280,
-    "len": 746636,
-    "crc": 506562903
+    "len": 771356,
+    "crc": 1616959823
   },
   "plugin_max": 1048576,
-  "cores_sha256": "a46c673f7fa06a0a5b5016ebd88e94632cd7472267030179d0a7dbc6f9033ad5"
+  "cores_sha256": "5eb555fc7a5e58bef104fe7d5975ad0039e3a0bdd4b6a54fc5aae68c30e37209"
 }

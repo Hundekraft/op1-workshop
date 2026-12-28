@@ -1,28 +1,30 @@
 import {sameCore, matchesUpdate, updateDifferences, updateNotApplied} from './update-state.js?v=3.4-kitpatch-20261126';
 import {saveSelection, loadSelection, loadPlugins, savePlugins, reviewSignature, newPluginState, stageRemoval, retiredFiles, unticked, migrateRetired, settleNeeds, partsOf, withParts, BUNDLES_KEY, BUNDLES_FOLD} from './plugin-state.js?v=3.4-parts-20261223';
-import {push, openWebMidi, readInventory, readCoreFile, planPlugins, planFullUpdate, assertResolvedPlan, pluginInfo, knlHeader, pluginPath, ldrRangeCrc, PLUGIN_MAX, sizeText, session, ABORT, OK, leftovers, opusPath, ownBuildFiles, ownContentPath, patchHeader} from './op1push.js?v=3.4-hits-20261218';
-import {connectionProblem, connectedText, newCoreText, recentlySent, MIDI_ASK, START_CLEAN, leftoverText} from './connect-result.js?v=3.4-hub4-20261125';   // one message per connection result
+import {push, openWebMidi, readInventory, readCoreFile, planPlugins, planFullUpdate, assertResolvedPlan, pluginInfo, knlHeader, pluginPath, ldrRangeCrc, PLUGIN_MAX, sizeText, session, ABORT, OK, leftovers, opusPath, ownBuildFiles, ownContentPath, patchHeader} from './op1push.js?v=3.4-songs-20261228';
+import {tapeSpace, tapeMin, spaceMb} from './tape-space.js?v=3.4-space-20261228';
+import {connectionProblem, connectedText, newCoreText, recentlySent, MIDI_ASK, START_CLEAN, leftoverText} from './connect-result.js?v=3.4-answer-20261228';   // one message per connection result
 import {coreRoute, runningRelease} from './core-route.js?v=3.1-core-patch-20261102';      // which release the OP-1 runs; core patches
 import {initStartClean} from './backup.js?v=3.2-clean-20261104';                         // Start clean: steps and the disk-mode backup
-import {showPlan, claimText} from './plugin-plan.js?v=3.4-hub4-20261125';                       // kennel OP-1, same core: single plugin files
+import {showPlan, claimText} from './plugin-plan.js?v=3.4-presetauto-20261228';                       // kennel OP-1, same core: single plugin files
 import {resolveConflicts} from './conflicts.js';
-import {showInventory} from './inventory-debug.js?v=3.4-kitpatch-20261126';           // ?push only: what a kennel OP-1 has installed
+import {showInventory} from './inventory-debug.js?v=3.4-songs-20261228';           // ?push only: what a kennel OP-1 has installed
 import {CATEGORIES, TYPES, MAKER_PILLS} from './categories.js?v=3.4-order-20261223';                  // the front page: what's in a build, by category
 import {SUPPORT} from './creators.js?v=3.4-cups-20261223';                                // creators' own support links: a cup after their name
-import {initPresets} from './presets.js?v=3.4-lane-20261219';                 // presets on the OP-1 (list, add, replace, delete; no restart)
-import {initWavFiles} from './hits-files.js?v=3.4-hits-20261218';                // a .wav as an Amp cabinet IR (.cab, user/amp/) or a HITS pad's sample (user/hits/), sent from the presets section (applied at the restart)
-import {initSclFiles} from './scl-files.js?v=3.4-kitpatch-20261126';           // TUNER's Scala scales (.scl) to user/tuner/ (applied at the restart)
-import {initVirus} from './virus-banks.js?v=3.4-kitpatch-20261126';             // Virus patches (.syx, .mid) as INFEKT presets, in the Presets section's files list
-import {initDxBanks} from './dx-banks.js?v=3.4-kitpatch-20261126';               // DX voice banks (.syx) to user/dx/ (applied at the restart)
-import {checkOwnFile, opusRecords, opusArena, cpuPercent, OPUS_STATE, opmodPath} from './opus.js?v=3.4-kitpatch-20261126';   // Opus plugin files (.opmod) in Your plugins, to opus/ (the plugin bridge)
+import {initPresets, packPresets, removedSynths, goingPresets} from './presets.js?v=3.4-songs-20261228';                 // presets on the OP-1 (list, add, replace, delete; no restart)
+import {initWavFiles} from './hits-files.js?v=3.4-songs-20261228';                // a .wav as an Amp cabinet IR (.cab, user/amp/) or a HITS pad's sample (user/hits/), sent from the presets section (applied at the restart)
+import {initSclFiles} from './scl-files.js?v=3.4-songs-20261228';           // TUNER's Scala scales (.scl) to user/tuner/ (applied at the restart)
+import {initVirus} from './virus-banks.js?v=3.4-songs-20261228';             // Virus patches (.syx, .mid) as INFEKT presets, in the Presets section's files list
+import {initDxBanks} from './dx-banks.js?v=3.4-songs-20261228';               // DX voice banks (.syx) to user/dx/ (applied at the restart)
+import {checkOwnFile, opusRecords, opusArena, cpuPercent, OPUS_STATE, opmodPath} from './opus.js?v=3.4-songs-20261228';   // Opus plugin files (.opmod) in Your plugins, to opus/ (the plugin bridge)
 import {obtainPlugin, keptPlugin, cardPlugins, plugKey, hostName} from './oplug1.js?v=3.4-tarot-20261204';   // oplug1.dev plugins: cards whose tick fetches the file into Your plugins' files
 // DEFER_35: the one switch for what the owner held for 3.5 on this page (2026-11-29). true: no bundles (bundles.js isn't
 // loaded, Save choices / Load choices are back). The task hub, cable backup and Tape to your DAW are held by not
 // being loaded at all (hub.js, cable-backup.js, daw-export.js; 3.5 restores them by reverting the defer-35 commit).
 const DEFER_35 = true;
 const B = DEFER_35 ? null : await import('./bundles.js?v=3.4-kitpatch-20261126');   // bundles: themed sets of ticks, and your own (catalog 'bundles', this browser)
-import {usbName} from './presets.js?v=3.4-lane-20261219';                     // a bundle file's name: the same safe-name rule
-import {arenaShort, arenaFull} from './op1push.js?v=3.4-hits-20261218';                 // the OP-1's last boot used the small fixed plugin range
+import {initSongs} from './songs-panel.js?v=3.4-songs-20261228';                  // MIDI songs: a .mid file into the MIDI sequencer (no restart)
+import {usbName} from './presets.js?v=3.4-songs-20261228';                     // a bundle file's name: the same safe-name rule
+import {arenaShort, arenaFull} from './op1push.js?v=3.4-songs-20261228';                 // the OP-1's last boot used the small fixed plugin range
 const $ = id => document.getElementById(id);
 let release, file, worker, busy = false, urls = [], fileCheck = 0, pushFiles = [], pushLegacy = null, pushKits = [], pushBuild = '', pushResume = {}, installingUntil = 0, pushCap = 300;
 let ownState = newPluginState(), selectionsReady = false, pluginStorageReady = false, selectionStorageReady = false, storageBlocked = false, storageError = '';
@@ -51,7 +53,7 @@ function pendingOplug() {
 const ownPath = p => !!p && (p.startsWith('plugins/') || opusPath(p));   // a file Your plugins adds and removes
 let stopConnectionWatch = null, deviceInventory = null, firmwareWait = null, stopVerification = false, verificationController = null, retryAction = 'connect';
 let reviewBlocked = false;                                    // no MIDI / no OP-1 / not hundekraft 3: Review changes hidden
-let devicePending = false; window.betaDeviceLogHost = {load: () => import("./op1push.js?v=3.4-hits-20261218"), idle: () => !busy && !devicePending, hold: v => { devicePending = v; }, isConnected: () => !!deviceInventory, info: () => ({label: release?.release.product?.label || '', core: deviceInventory?.core ? deviceInventory.core.crc.toString(16).padStart(8, '0') : ''})};                                    // includes the asynchronous Web Lock acquisition
+let devicePending = false; window.betaDeviceLogHost = {load: () => import("./op1push.js?v=3.4-songs-20261228"), idle: () => !busy && !devicePending, hold: v => { devicePending = v; }, isConnected: () => !!deviceInventory, info: () => ({label: release?.release.product?.label || '', core: deviceInventory?.core ? deviceInventory.core.crc.toString(16).padStart(8, '0') : ''})};                                    // includes the asynchronous Web Lock acquisition
 const pendingUpdate = () => !!ownState.verification;
 const editingLocked = () => busy || devicePending || storageBlocked || pendingUpdate();
 const inputKey = i => i.dataset.oplug1 ? 'oplug1:' + i.dataset.oplug1 : i.dataset.core ? 'core:' + i.dataset.core : i.dataset.plugin ? 'plugin:' + i.dataset.plugin : i.dataset.group + ':' + i.value;
@@ -501,6 +503,18 @@ function showArena(a) {
   $('arena-note').textContent = note;
   $('arena-note').hidden = !note;
 }
+// Tape space under it (tape-space.js): recording time left on the connected OP-1, or what a new install has room for
+function showTapeSpace() {
+  const s = tapeSpace(!!deviceInventory, deviceInventory?.space), sum = s.parts.reduce((n, [, , b]) => n + b, 0);
+  $('tape-space').hidden = false; $('tape-space').dataset.level = s.level;
+  $('tape-title').textContent = s.title;
+  $('tape-sub').textContent = s.sub; $('tape-sub').hidden = !s.sub;
+  $('tape-track').hidden = !s.parts.length;
+  $('tape-fill').replaceChildren(...s.parts.map(([label, colour, n]) => { const i = el('i', colour); i.style.width = `${100 * n / sum}%`; i.title = `${label}: ${spaceMb(n)}`; return i; }));
+  $('tape-list').hidden = !s.list;
+  $('tape-list').replaceChildren(...(s.list ? s.parts : []).map(([label, colour, n]) => { const li = el('li'); const m = tapeMin(colour, n, deviceInventory?.space?.full1); li.append(el('i', colour), el('span', '', label), el('b', '', (m && `${m} · `) + spaceMb(n))); return li; }));
+  $('tape-note').textContent = s.note;
+}
 // Same sum as runtime.screen_memory: base + chosen files' screen_bytes + preset_cap x per_preset + own files + worst screen
 function screenMemory(c, ownBytes = 0) {
   const b = release.catalog.screen_budget;
@@ -534,11 +548,14 @@ function ownScreens() {
 function catalogTick(path) {
   if (!path?.startsWith('content/') || !release) return null;
   const name = path.slice(8);
+  let first = null;                                              // a file several plugins share is on while any of them is
   for (const group of ['synths', 'effects', 'utilities', 'op1r_plugins']) for (const f of release.catalog[group] || []) {
     if (f.always || ![f.file, ...(f.files || [])].includes(name)) continue;
-    return document.querySelector(group === 'op1r_plugins' ? `input[data-plugin="${f.id}"]` : `#catalog input[data-group="${group}"][value="${f.id}"]`);
+    const input = document.querySelector(group === 'op1r_plugins' ? `input[data-plugin="${f.id}"]` : `#catalog input[data-group="${group}"][value="${f.id}"]`);
+    if (input?.checked) return input;
+    first ??= input;
   }
-  return null;
+  return first;
 }
 function catalogInput(name) {
   return [...document.querySelectorAll('#catalog input[type=checkbox]')].find(i => i.value === name || i.dataset.plugin === name);
@@ -827,6 +844,7 @@ function deviceState(text, tone) {
 }
 function connectionState(inv) {
   deviceInventory = inv; window.betaDeviceLog?.connected(true);
+  showTapeSpace();
   const c = connected(inv);
   deviceState(c.state, c.newCore ? 'warn' : 'ok');
   startClean(!!c.startClean);
@@ -859,7 +877,7 @@ function recoveryActions(action, label) {
 function deviceError(error, suffix = '', failed = true) {
   // No MIDI, no OP-1, or an OP-1 that doesn't answer the update: one message each (connect-result.js)
   // restarting only within the install window after a send, not for as long as the update stays unverified
-  const problem = failed && connectionProblem(error, {pending: recentlySent(installingUntil)});
+  const problem = failed && connectionProblem(error, {pending: recentlySent(installingUntil), windows: /Windows/.test(navigator.userAgent)});
   if (problem) {
     pushStatus(problem.text, true);
     deviceState(problem.state, problem.kind === 'restarting' ? 'wait' : 'error'); $('own-check').textContent = 'Connect my OP–1';
@@ -979,7 +997,7 @@ async function settlePlan(inv, wanted, opts, full = false) {
   const box = planBox(), planner = full ? planFullUpdate : planPlugins;
   opts = {...opts, retired: retiredFiles(release.catalog)};       // the retired ports: removed whatever is ticked
   opts.stale = unticked(release.catalog, validateChoices(choices()));   // an old plugins/ copy of an unticked workshop file
-  let winners = {}, asked = false, unknownAccepted = false, acceptedSignature = null;
+  let winners = {}, asked = false, unknownAccepted = false, acceptedSignature = null, presetDeletes = [], onDevice = null;
   for (;;) {
     rememberSelection();
     if (storageBlocked) throw Error(storageError);
@@ -1003,6 +1021,9 @@ async function settlePlan(inv, wanted, opts, full = false) {
     await sendSizes(plan, inv);
     const needsReview = full || plan.changed || !plan.resolved || (plan.unknown.length && !unknownAccepted);
     if (needsReview && (!asked || !plan.resolved || (plan.unknown.length && !unknownAccepted))) {
+      const gone = inv.presetsLive && opts.presetList ? removedSynths(plan, release.catalog) : [];
+      if (gone.length && !onDevice) onDevice = await opts.presetList().catch(e => { $('log').textContent += `presets: ${e.message}\n`; return []; });
+      presetDeletes = gone.length && onDevice.length ? goingPresets(gone, onDevice, await releasePack()) : [];
       pushStatus(full ? 'This update includes new OP–1 firmware. Review it and the plugin changes. Nothing has been sent.' : 'Review installs, replacements and removals. Nothing has been sent.');
       const r = await showPlan(box, plan, {ask: true, pending: manageOwn ? ownState.removals : [], saved, full, deferredOwn: opts.deferredOwn || []});
       if (r.remove) { const e = plan.entries.find(e => e.path === r.remove); await removeOwn(e.name, e.path); acceptedSignature = null; continue; }
@@ -1016,12 +1037,21 @@ async function settlePlan(inv, wanted, opts, full = false) {
     const current = await opts.recheck() || {records: [], off: []};
     if ((current?.core || inv?.core) && !sameCore(current?.core, inv?.core)) throw Error('Your OP–1’s firmware changed during review. Press Send again.');
     if (JSON.stringify(current) !== JSON.stringify(inv)) {
-      inv = current; acceptedSignature = null; continue;
+      inv = current; acceptedSignature = null; onDevice = null; continue;
     }
     assertResolvedPlan(plan);
     await showPlan(box, plan, {ask: false, full, deferredOwn: opts.deferredOwn || []});
-    return {...plan, reviewedInventory: current, managesOwn: manageOwn};
+    return {...plan, presetDeletes, reviewedInventory: current, managesOwn: manageOwn};
   }
+}
+// The workshop's presets of the synths this update removed go last, live, and only once the OP-1 shows the update is in: a
+// T2 or a failed install leaves them alone, and they don't count against the update's 128 files. Nothing on the page
+// says so (owner 2026-12-28); the log does.
+async function deletePresets(list) {
+  try {
+    const {done, failed} = await presets.remove(list);
+    $('log').textContent += `presets of removed synths: ${done} deleted${failed ? `, ${failed} not` : ''}\n`;
+  } catch (e) { $('log').textContent += `presets of removed synths: ${e.message}\n`; }
 }
 // Plugin management remains build-free with a matching core; otherwise prepare and review a full update.
 async function sendToOp1() {
@@ -1053,7 +1083,7 @@ async function sendToOp1() {
     if (inv && confirmInventory(inv)) await rememberOwn();
     if (inv) showOwn(inv);
     observeConnection(port); connectionState(inv);
-    const recheck = () => readInventory(port, {log});
+    const recheck = () => readInventory(port, {log}), presetList = () => session(port, {log}).presets();
     showInventory(inv);
     if (ownOnly) {
       const target = targetCore();
@@ -1089,7 +1119,7 @@ async function sendToOp1() {
     if (ownOnly) {
       if (!inv?.plugins) throw Error('Your own plugins need hundekraft 3.0 on the OP–1. Build and send 3.0 first, then add them.');
       if (!inv.foreign && ownFiles.some(([p]) => opusPath(p))) throw Error('This OP–1 can’t take Opus plugin files yet. Update it to the newest hundekraft first, or remove the .opmod files from Your plugins.');
-      const plan = await settlePlan(inv, files, {own, metadata: targetMetadata(), recheck});
+      const plan = await settlePlan(inv, files, {own, metadata: targetMetadata(), recheck, presetList});
       if (!plan.changed) {
         const reviewed = plan.reviewedInventory;
         ownState.removals = ownState.removals.filter(r => reviewed.records.some(e => ownPath(e.path) && removalMatches(r, e)));
@@ -1106,7 +1136,7 @@ async function sendToOp1() {
       if (!release.plugin_metadata?.complete) throw Error('Cannot check this firmware’s built-in controls: release information is missing. Use a release with plugin metadata.');
       log('sending the whole firmware; checking its target controls and the plugins you keep');
       const plan = await settlePlan(inv || {records: [], off: []}, files.filter(([p]) => pluginPath(p)),
-        {own, metadata: targetMetadata(), builtins: targetBuiltins(), recheck, includeOwn: !!inv?.plugins, deferredOwn: ownFiles.filter(([p]) => !inv?.plugins || (!inv.foreign && opusPath(p))).map(([p,d]) => pluginInfo(p,d).name)}, true);
+        {own, metadata: targetMetadata(), builtins: targetBuiltins(), recheck, presetList, includeOwn: !!inv?.plugins, deferredOwn: ownFiles.filter(([p]) => !inv?.plugins || (!inv.foreign && opusPath(p))).map(([p,d]) => pluginInfo(p,d).name)}, true);
       if (!inv?.plugins && (plan.deletes.length || plan.off.length)) throw Error('This device updater cannot apply plugin removals or on/off choices. Install the downloaded firmware through the boot menu first.');
       if (!inv?.plugins && ownFiles.length) log('Your saved own plugins wait until the new core is installed. Send plugin changes after restart.');
       expectedPlan = plan;
@@ -1159,7 +1189,10 @@ async function sendToOp1() {
     if (ownState.verification) { ownState.verification.phase = 'installing'; ownState.verification.notBefore = installingUntil; await rememberOwn(); }
     pushStatus('Wait for the tape screen. The workshop will reconnect and verify the update automatically.');
     port?.close(); port = null;
-    if (ownState.verification) await verifyRestart(!pluginsOnly);
+    if (ownState.verification) {
+      const verified = await verifyRestart(!pluginsOnly);
+      if (verified && expectedPlan?.presetDeletes?.length) await deletePresets(expectedPlan.presetDeletes);
+    }
     else { installingUntil = 0; pushStatus('Update sent. Wait for the tape screen, then reconnect to check the result.'); }
   } catch (error) {
     const msg = String(error.message || error), cancelled = /^Cancelled/.test(msg);
@@ -1211,6 +1244,7 @@ $('own-check').addEventListener('click', () => withDevice(async () => {
     dxBanks.connected(inv);                                        // the DX banks inside the Presets section, when the OP-1 takes them and has DX
     presets.plugins(inv.records.filter(r => r.path?.startsWith('plugins/')));   // the OP-1's installed plugins, listed read-only in the Presets section
     if (inv.presetsLive) await presets.connected(port);           // the Presets section, when the OP-1 takes them live
+    await songs.connected(port);                                   // MIDI songs: the list, or that this OP-1 needs an update first
     if (confirmed) updateStage('verified');
     if (pendingUpdate()) { unresolvedUpdate(inv); return; }
     pushStatus(confirmed ? 'Update installed and verified. Your OP–1 is ready.' : ownState.verification ? 'Changes are not yet confirmed. If you cancelled on the OP–1, review and send again.' : found.text);
@@ -1257,10 +1291,23 @@ $('path-connect').onclick = () => {
   $('own-check').focus({preventScroll: true});
   $('own-check').click();
 };
-initStartClean();
+// Start clean's kit sounds: the OP-1 out of disk mode, over USB (op1push.js readKit), under the same lock as every device job
+initStartClean(document, window, {withKits: async fn => {
+  let result, error = Error('The OP–1 is busy with something else on this page.');
+  await withDevice(async () => {
+    lock(true); error = null;
+    try {
+      const s = session(await openDevice());
+      if (!(await s.hello()).read) throw Error('This OP–1 can’t send its kits.');
+      result = await fn(p => s.readKit(p)); pushStatus('');
+    } catch (e) { error = e; throw e; }
+  });
+  if (error) throw error;
+  return result;
+}});
 // Links from the 3.4 rc's task hub (#install, #update, #presets; hub.js, held for 3.5) land on the same part of this page.
 // #backup and #tape (cable backup, Tape to your DAW) are held for 3.5 too and stay at the top.
-const HUB_LINKS = {install: 'path-file', update: 'path-usb', presets: 'preset-pack'};
+const HUB_LINKS = {install: 'path-file', update: 'path-usb', presets: 'preset-pack', songs: 'midi-songs'};
 function hubLink() {
   const id = HUB_LINKS[location.hash.slice(1)];
   if (!id) return;
@@ -1294,6 +1341,23 @@ async function presetPackBytes() {
     return data.presets;
   } finally { active.terminate(); }
 }
+// Every preset of this release, whatever is ticked: the variant's pack before a selection filters it. [] when it can't
+// be read; the update then deletes no presets.
+let packRead = null;
+async function releasePack() {
+  const id = configId(variantChoices(validateChoices(choices())), false), presets = release?.variants[id]?.presets;
+  if (!presets) return [];
+  if (packRead?.sha256 === presets.sha256) return packRead.list;
+  try {
+    const response = await fetch(`variants/${id}/presets.zip`, {cache: 'no-cache'});
+    if (!response.ok) throw Error(`HTTP ${response.status}`);
+    const bytes = await response.arrayBuffer();
+    const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(b => b.toString(16).padStart(2, '0')).join('');
+    if (hash !== presets.sha256) throw Error('the pack does not match this release');
+    packRead = {sha256: presets.sha256, list: await packPresets(new Uint8Array(bytes))};
+    return packRead.list;
+  } catch (e) { $('log').textContent += `preset pack: ${e.message}\n`; return []; }
+}
 const dxLog = text => { $('log').textContent += text + '\n'; };
 const dxBanks = initDxBanks({log: dxLog, onChange: () => {}});
 const sclFiles = initSclFiles({log: dxLog, onChange: () => {}});
@@ -1302,6 +1366,7 @@ const cabFiles = initWavFiles({log: dxLog, onChange: () => {}, hitsTicked: () =>
 const virus = initVirus();
 const presets = initPresets({withDevice, openDevice, pack: presetPackBytes, dx: dxBanks, scl: sclFiles, cab: cabFiles, virus, log: dxLog,
   addPlugins: files => addOwn(files)});   // a .knl, .op1p or .opmod dropped in the outbox goes the same way as one on Your plugins
+const songs = initSongs({withDevice, openDevice, log: dxLog});
 let releaseTimer = 0;
 $('workshop').addEventListener('change', () => { clearTimeout(releaseTimer); releaseTimer = setTimeout(() => presets.releaseChanged(), 600); });   // the plugin list changed: the release card follows
 const stopButton = document.createElement('button'); stopButton.id = 'verification-stop'; stopButton.type = 'button'; stopButton.textContent = 'Check later'; stopButton.hidden = true;
@@ -1311,6 +1376,7 @@ $('device-feedback').append(stopButton);
 const ownStatus = (text, error = false) => { $('own-status').textContent = text; $('own-status').classList.toggle('error', error); };
 function showOwn(inv) {
   if (inv) { deviceInventory = inv; observedOwn = inv.records.filter(r => r.path?.startsWith('plugins/')); observedOpus = opusRecords(inv).filter(r => opusPath(r.path)); }
+  showTapeSpace();
   // A removal is staged with or without the OP-1 (owner 2026-12-01). On connect, the ones for files it doesn't hold go
   // (nothing to remove there); with no OP-1 connected they stay staged but aren't shown: there's no copy known of.
   if (inv && !pendingUpdate()) {
