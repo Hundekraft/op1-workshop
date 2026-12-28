@@ -61,6 +61,7 @@ export function parseReply(m) {
 // removes the preset. Capability 32: PRESET_APPLY puts them in at once (no restart), PRESET_LIST reads them back.
 export const CAP_PRESETS = 16, CAP_PRESET_LIVE = 32, PRESET_APPLY = 13, PRESET_LIST = 14, PRESET_FOLDER = 24, PRESET_NAME = 32;
 export const PRESET_BATCH = 128;
+export const UPDATE_FILES = 128;                                    // files and removals in one update (du.h DU_MAX_FILES)
 // what the OP-1 did with each sent preset (kennel kn_presets.c), PRESET_LIST what 2
 export const PRESET_RESULT = {1: 'added', 2: 'replaced', 3: 'deleted', 4: 'not on the OP–1', 16: 'not an OP–1 preset file',
   17: 'the preset text can’t be read', 18: 'the sample must be 16-bit mono, up to 6 s (synth) or 12 s (kit)',
@@ -334,6 +335,25 @@ export async function push(port, files, {window = 1, spacingMs = SPACING_MS, tim
   if (files.some(([p]) => contentPatchPath(p)) && !(hello[1][4] & CAP_FILE_PATCH))
     throw Error('This OP–1 can’t take plugin patches. Send the whole files instead.');
   const patched = [], kept = [];
+  // Screens, sounds and databases the OP-1 has already stay out: a send is at most UPDATE_FILES files and removals together,
+  // and 3.3.2 to 3.4 is past that with them. (Factory kits are compared below.) Still past it: the plugin files too. The
+  // inventory has compared those, but not after a start that skipped them all.
+  if ((hello[1][4] & CAP_FILE_PATCH) && !apply) {
+    const leaveOut = async which => {
+      const left = [];
+      for (const f of files) {
+        if (f[0].startsWith('content/') && !kitPath(f[0]) && !contentPatchPath(f[0]) && which(f[0])) {
+          const have = await statFile(ask, f[0]);
+          if (have && have.size === f[1].length && have.crc === crc32(f[1])) { kept.push(f[0]); continue; }
+        }
+        left.push(f);
+      }
+      files = left;
+    };
+    await leaveOut(p => !pluginPath(p));
+    if (files.length + deletes.length > UPDATE_FILES) await leaveOut(pluginPath);
+    if (kept.length) log(`${kept.length} files are already on the OP–1`);
+  }
   if (patches && (hello[1][4] & CAP_FILE_PATCH) && !apply) {       // a patch instead of the file where the OP-1 has its base
     files = files.slice();
     for (let i = 0; i < files.length; i++) {
@@ -362,6 +382,8 @@ export async function push(port, files, {window = 1, spacingMs = SPACING_MS, tim
       log(`${path}: patch of the OP–1’s copy, ${script.length} bytes instead of ${data.length}`);
     }
   }
+  if (files.length + deletes.length > UPDATE_FILES)                 // (said now, not after ten minutes of sending)
+    throw coded(Error(`This update changes ${files.length + deletes.length} files, and the OP–1 takes ${UPDATE_FILES} at a time over USB. Install the downloaded firmware through the update menu instead.`), 'too-many');
   // compressed files (HELLO byte 5 bit 2): what goes over the wire per file, the same bytes again on a resume
   const z = !!(hello[1][5] & CAP2_COMPRESS) && compress !== false;
   const key = files.map(([p, d]) => `${p}:${d.length}:${crc32(d)}`).join('|') + JSON.stringify({deletes, off, z});
