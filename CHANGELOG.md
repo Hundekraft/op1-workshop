@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.3.3
+
+Fixes:
+
+- If you hold a key and pick a preset saved in another octave, the note stops when you let go. Before, it could play on until a restart. Thanks to u/paragraphnot for the report.
+- When your OP-1 is connected but doesn't answer, the workshop no longer says it isn't running hundekraft. It tells you what to check, and you can try again straight away.
+
 ## 3.3.2
 
 Fixes:

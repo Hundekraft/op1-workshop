@@ -1,17 +1,17 @@
 import {sameCore, matchesUpdate, updateDifferences, updateNotApplied} from './update-state.js?v=3.3.1-opmodown-20261118';
 import {saveSelection, loadSelection, loadPlugins, savePlugins, reviewSignature, newPluginState, retiredFiles, migrateRetired} from './plugin-state.js?v=3.3.1-retired-20261118';
-import {push, openWebMidi, readInventory, readCoreFile, planPlugins, planFullUpdate, assertResolvedPlan, pluginInfo, knlHeader, pluginPath, ldrRangeCrc, PLUGIN_MAX, sizeText, session, ABORT, OK, leftovers, opusPath} from './op1push.js?v=3.3.1-opmodown-20261118';
-import {connectionProblem, connectedText, newCoreText, recentlySent, MIDI_ASK, START_CLEAN, leftoverText} from './connect-result.js?v=3.2-leftovers-20261104';   // one message per connection result
+import {push, openWebMidi, readInventory, readCoreFile, planPlugins, planFullUpdate, assertResolvedPlan, pluginInfo, knlHeader, pluginPath, ldrRangeCrc, PLUGIN_MAX, sizeText, session, ABORT, OK, leftovers, opusPath} from './op1push.js?v=3.3.3-answer-20261228';
+import {connectionProblem, connectedText, newCoreText, recentlySent, MIDI_ASK, START_CLEAN, leftoverText} from './connect-result.js?v=3.3.3-answer-20261228';   // one message per connection result
 import {coreRoute, runningRelease} from './core-route.js?v=3.1-core-patch-20261102';      // which release the OP-1 runs; core patches
 import {initStartClean} from './backup.js?v=3.2-clean-20261104';                         // Start clean: steps and the disk-mode backup
 import {showPlan, claimText} from './plugin-plan.js?v=3.3.1-planrow-20261118';                       // kennel OP-1, same core: single plugin files
 import {resolveConflicts} from './conflicts.js';
-import {showInventory} from './inventory-debug.js?v=3.3.1-opmodown-20261118';           // ?push only: what a kennel OP-1 has installed
+import {showInventory} from './inventory-debug.js?v=3.3.3-answer-20261228';           // ?push only: what a kennel OP-1 has installed
 import {CATEGORIES, TYPES, MAKER_PILLS} from './categories.js?v=3.3.1-cats8-20261118';                  // the front page: what's in a build, by category
 import {SUPPORT} from './creators.js?v=3.3.1-support3-20261118';                                // creators' own support links: a cup after their name
-import {initPresets} from './presets.js?v=3.3.1-opmodown-20261118';                 // presets on the OP-1 (list, add, replace, delete; no restart)
-import {initDxBanks} from './dx-banks.js?v=3.3.1-opmodown-20261118';               // DX voice banks (.syx) to user/dx/ (applied at the restart)
-import {checkOwnFile, opusRecords, opusArena, cpuPercent, OPUS_STATE} from './opus.js?v=3.3.1-opmodown-20261118';   // Opus plugin files (.opmod) in Your plugins, to opus/ (the plugin bridge)
+import {initPresets} from './presets.js?v=3.3.3-answer-20261228';                 // presets on the OP-1 (list, add, replace, delete; no restart)
+import {initDxBanks} from './dx-banks.js?v=3.3.3-answer-20261228';               // DX voice banks (.syx) to user/dx/ (applied at the restart)
+import {checkOwnFile, opusRecords, opusArena, cpuPercent, OPUS_STATE} from './opus.js?v=3.3.3-answer-20261228';   // Opus plugin files (.opmod) in Your plugins, to opus/ (the plugin bridge)
 const $ = id => document.getElementById(id);
 let release, file, worker, busy = false, urls = [], fileCheck = 0, pushFiles = [], pushBuild = '', pushResume = {}, installingUntil = 0, pushCap = 300;
 let ownState = newPluginState(), selectionsReady = false, pluginStorageReady = false, selectionStorageReady = false, storageBlocked = false, storageError = '';
@@ -671,7 +671,7 @@ function recoveryActions(action, label) {
 function deviceError(error, suffix = '', failed = true) {
   // No MIDI, no OP-1, or an OP-1 that doesn't answer the update: one message each (connect-result.js)
   // restarting only within the install window after a send, not for as long as the update stays unverified
-  const problem = failed && connectionProblem(error, {pending: recentlySent(installingUntil)});
+  const problem = failed && connectionProblem(error, {pending: recentlySent(installingUntil), windows: /Windows/.test(navigator.userAgent)});
   if (problem) {
     pushStatus(problem.text, true);
     deviceState(problem.state, problem.kind === 'restarting' ? 'wait' : 'error'); $('own-check').textContent = 'Connect my OP–1';

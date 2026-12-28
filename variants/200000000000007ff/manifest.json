@@ -21,12 +21,12 @@
     "preset_cap": 1024
   },
   "release": {
-    "id": "f2ee565d2711a1f4",
+    "id": "b975e5416d9c047f",
     "product": {
       "name": "hundekraft",
-      "version": "3.3.2",
-      "label": "hundekraft 3.3.2",
-      "slug": "hundekraft-3.3.2"
+      "version": "3.3.3",
+      "label": "hundekraft 3.3.3",
+      "slug": "hundekraft-3.3.3"
     },
     "op1r_commit": "6b77bf3fe2a0a006dc79750b34c03c9ba8d8fe01",
     "experimental": true,
@@ -49,7 +49,7 @@
     "branding_bytes": 64,
     "branding_address": "0x1ef0000"
   },
-  "filename": "hundekraft-3.3.2-200000000000007ff.op1",
+  "filename": "hundekraft-3.3.3-200000000000007ff.op1",
   "presets": {
     "count": 443,
     "by_engine": {
@@ -1868,20 +1868,20 @@
   "patched_files": [
     {
       "path": "OP1_vdk.ldr",
-      "orig_sha256": "9f015550b0eef30254c39999cf39059b28c7e53699eefca96ae94d5f9a5215df",
-      "result_sha256": "e4e257cbbad0a098ab2e4c03b4f5c87504e8651bed5bdaa5e29128dc27d91cd3",
+      "orig_sha256": "39e68adca5b898728fdaa2d60abec5798a7d6f16a7ab6f9a63099abb9dd22ad4",
+      "result_sha256": "06fdfae1054939341e3bd9b941a7b9340e5f420ba80c423ee0d93461c3ba1a30",
       "ops": [
         {
           "op": "replace",
           "offset": 2,
-          "old": "40",
-          "new": "e3"
+          "old": "7b",
+          "new": "9a"
         },
         {
           "op": "replace",
           "offset": 12,
-          "old": "f835",
-          "new": "5836"
+          "old": "c036",
+          "new": "2037"
         },
         {
           "op": "replace",
@@ -1993,9 +1993,9 @@
         },
         {
           "op": "insert",
-          "offset": 2700535,
+          "offset": 2700735,
           "blob": "OP1_vdk.ldr.insert.bin",
-          "sha256": "4c3a709f5a9c8e3d847376921087a7aab74fd6270c5856fa6a9d1d91ed9a56c6",
+          "sha256": "326f1d4127dca9d8601d1151add7814e58301f10ce22f74d174f74f31b0e80b6",
           "size": 96
         }
       ]
@@ -2596,6 +2596,6 @@
     }
   ],
   "result": {
-    "tar_sha256": "e4bb3cce05a314f8bf4283fe7850f541bacdec78d5fe454410cdf479b9437841"
+    "tar_sha256": "cf981d88e272d7c893dff6f6a69ebca5abca182cb517db4a087243e7cc0320f0"
   }
 }

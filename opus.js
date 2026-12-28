@@ -3,7 +3,7 @@
 // this browser per base) and the reviewed plan sends it to opus/<name>.opmod or removes it there, applied at the restart
 // (T1). The inventory's "foreign" records say what the OP-1 made of each file at its last start.
 // Copyright (C) 2026 Hundekraft. GPL-3.0-or-later.
-import {crc32, checkPlugin, pluginInfo} from './op1push.js?v=3.3.1-opmodown-20261118';
+import {crc32, checkPlugin, pluginInfo} from './op1push.js?v=3.3.3-answer-20261228';
 
 export const OPMOD_MAGIC = 0x444D504F, OPMOD_HDR = 0x60, OPMOD_MAX = 512 * 1024;   // opus.h OPMOD_MAX_FILE
 export const PER_FILE = 6144, LFO_STATE = 20 * 1024;                               // opus_boot.c kn_foreign_need

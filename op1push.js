@@ -91,11 +91,12 @@ export function pathOk(p) {
 }
 // The OP-1's MIDI port is there but nothing answers HELLO: no USB update on it. Released units get it with 3.0, so the unit
 // runs hundekraft 2.7 or older, op1r or TE's firmware (or it's busy restarting), and needs one install through the update menu.
-export const NO_UPDATE_TEXT = "Your OP–1 is connected but doesn't answer the USB update. It probably runs hundekraft 2.7 or older, op1r or TE's own firmware, and those can't be updated over USB. Install 3.0 once through the update menu: download the firmware, switch the OP–1 off, hold COM while you switch it on, press T1 and copy the file to the OP–1 disk. After that, Send to OP–1 works. If you just confirmed an update, wait for the tape screen and try again.";
+export const NO_UPDATE_TEXT = "Your OP–1 is connected but didn't answer. If it has hundekraft 3 already, quit other music programs, switch the OP–1 off and on, and try again. If you just confirmed an update, wait for the tape screen first. hundekraft 2.7 and older, op1r and TE's own firmware can't be updated over USB. Then install 3.0 or newer once through the update menu: download the firmware, switch the OP–1 off, hold COM while you switch it on, press T1 and copy the file to the OP–1 disk. After that, Send to OP–1 works.";
 // a plugin file the OP-1 may delete (du_plugin_path): content/ or plugins/ <file>.knl|.op1p
 // error.code on the connection failures below, so the page can tell them apart without reading the text:
-// 'no-midi' (no Web MIDI), 'midi-denied', 'no-port' (no OP-1 port), 'no-reply' (error.cmd got no answer)
+// 'no-midi' (no Web MIDI), 'midi-denied', 'no-port' (no OP-1 port), 'port-busy' (it wouldn't open), 'no-reply' (error.cmd got no answer)
 const coded = (error, code, cmd) => Object.assign(error, {code}, cmd === undefined ? {} : {cmd});
+export const BUSY_TEXT = "Your OP–1 is connected, but the browser couldn't open it. Quit other music programs, close other tabs that use the OP–1 and try again.";
 export const pluginPath = p => pathOk(p) && (/^(content|plugins)\/[^/.][^/]*\.(knl|op1p)$/.test(p) || /^content\/[a-z0-9_-]{1,33}\.opmod$/.test(p));
 const u32 = v => [v & 0xFF, v >>> 8 & 0xFF, v >>> 16 & 0xFF, v >>> 24 & 0xFF];
 const rd32 = b => (b[0] | b[1] << 8 | b[2] << 16 | b[3] << 24) >>> 0;
@@ -296,7 +297,9 @@ export async function openWebMidi(nav = globalThis.navigator, debug = false, {si
   let access;
   try { access = await wait(nav.requestMIDIAccess({sysex: true})); }
   catch { if (signal?.aborted) throw cancelled(); throw coded(Error('MIDI access was blocked. Allow it in the site settings, or install the downloaded firmware as usual.'), 'midi-denied'); }
-  const find = ports => [...ports.values()].find(p => p.state !== 'disconnected' && /op-?1/i.test(p.name || ''));
+  // the OP-1's own port: not a name that only contains the letters ("Loop1"), and an OP-1 field only when there is no other
+  const field = p => /op-?1 ?f/i.test(p.name);
+  const find = ports => [...ports.values()].filter(p => p.state !== 'disconnected' && /(^|[^a-z])op-?1(?!\d)/i.test(p.name || '')).sort((a, b) => field(a) - field(b))[0];
   const output = find(access.outputs), input = find(access.inputs);
   if (!output || !input) {
     const error = coded(Error('No OP–1 found. Connect it by USB and try again.'), 'no-port');
@@ -310,7 +313,10 @@ export async function openWebMidi(nav = globalThis.navigator, debug = false, {si
   const receive = e => { if (debug && e.data[0] !== 0xF8) console.log('op1push in', hex(e.data)); if (cb) cb(e.data); else early.push(e.data); };
   input.onmidimessage = receive;
   try { await wait(Promise.all([input.open(), output.open()])); }
-  catch (error) { if (input.onmidimessage === receive) input.onmidimessage = null; throw error; }
+  catch (error) {                                                 // Windows: another program has the port
+    if (input.onmidimessage === receive) input.onmidimessage = null;
+    throw signal?.aborted ? error : coded(Error(BUSY_TEXT), 'port-busy');
+  }
   return {
     name: output.name,
     watchConnection: f => {

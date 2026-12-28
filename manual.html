@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hundekraft 3.3.2 / Manual</title>
+<title>hundekraft 3.3.3 / Manual</title>
 <meta name="description" content="How to use everything hundekraft adds to the original OP-1: synths, effects, chord mode, op1r, Musica Obscura and the Maiko toolkit.">
 <link rel="icon" href="favicon.ico?v=3" sizes="any"><link rel="icon" type="image/png" href="favicon-32.png?v=3"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
-<link rel="stylesheet" href="style.css?v=3.0-web-review-20261018"><link rel="stylesheet" href="manual/manual.css?v=hundekraft-3.3.2-nav-20261101">
+<link rel="stylesheet" href="style.css?v=3.0-web-review-20261018"><link rel="stylesheet" href="manual/manual.css?v=hundekraft-3.3.3-nav-20261101">
 </head>
 <body class="manual-page">
 <header><a href="index.html" class="wordmark">hundekraft <span>instruments / experiments</span></a><nav class="tabs" aria-label="Pages"><a href="index.html">Workshop</a><a href="manual.html" aria-current="page">Manual</a></nav><span class="edition">ORIGINAL OP–1 · R246</span></header>
 <main class="manual">
-<section class="intro manual-intro"><div class="eyebrow">hundekraft 3.3.2 / MANUAL</div><h1>How to play it.</h1><p>Every synth, effect and shortcut hundekraft adds to your OP-1, plus a guide to making your own plugins.</p><div class="manual-actions"><a href="#map">Where things live ↓</a><a href="#make-plugins">Make a plugin ↓</a></div></section>
+<section class="intro manual-intro"><div class="eyebrow">hundekraft 3.3.3 / MANUAL</div><h1>How to play it.</h1><p>Every synth, effect and shortcut hundekraft adds to your OP-1, plus a guide to making your own plugins.</p><div class="manual-actions"><a href="#map">Where things live ↓</a><a href="#make-plugins">Make a plugin ↓</a></div></section>
 <p id="manual-link-notice" role="status" hidden></p>
 <div class="buildbar" id="buildbar" hidden><p id="buildbar-text"></p><label class="switch"><input type="checkbox" id="show-all"> Show everything</label></div>
 <div class="manual-grid">
@@ -28,7 +28,9 @@
 </div>
 </section>
 <section class="chapter" id="whats-new"><h2>What&#x27;s new</h2>
-<p>The current release is 3.3.2. This list starts with what 3.3.2 fixes, then what 3.3.1 adds, then 3.3, then what came with 3.2, 3.1 and 3.0.</p>
+<p>The current release is 3.3.3. This list starts with what 3.3.3 and 3.3.2 fix, then what 3.3.1 adds, then 3.3, then what came with 3.2, 3.1 and 3.0.</p>
+<p><strong>New in 3.3.3</strong></p>
+<ul><li>If you hold a key and pick a preset saved in another octave, the note stops when you let go. Before, it could play on until a restart. Thanks to u/paragraphnot for the report.</li><li>When your OP-1 is connected but doesn&#x27;t answer, the workshop no longer says it isn&#x27;t running hundekraft. It tells you what to check, and you can try again straight away.</li></ul>
 <p><strong>New in 3.3.2</strong></p>
 <ul><li>Each tape keeps its own tempo when you restart the OP-1. The tempo is saved as soon as you change it and when you power off, and starting up no longer copies the last tape&#x27;s tempo onto tape 1. 3.3.1 may have saved some tapes with the wrong tempo: set those once and they stay.</li><li>After a count-in, the metronome level on the tempo screen no longer drops to 0.</li><li>QUANT keeps clicking through a take when the tape is stopped.</li><li>STEFAN keeps each track&#x27;s position, loop points and speed, and which track is selected, when you restart the OP-1.</li><li>With STEFAN switched off, the tape page no longer shows STEFAN&#x27;s screen after an update prompt.</li><li>Copying a drum kit with an apostrophe (&#x27;) in its name or folder over in disk mode no longer crashes the OP-1.</li><li>An OP-1 with full flash starts again instead of stopping before the first screen.</li><li>Letting go of a key no longer does something on a page that didn&#x27;t see you press it, and pressing <img class="okey" src="manual/keys/drum.png?v=c" alt="drum" title="drum"> shows the right drum page straight away.</li><li>sampler+ ping-pong loops keep turning when the play position is past the loop end or the loop is very short.</li><li>If the master effect you used has been removed, the OP-1 no longer starts with a wrong master effect selected.</li><li>MOAI&#x27;s cutoff no longer glitches when it slides down to 0, and a few rare timing faults in punch-in, tape markers and Dots are fixed.</li><li>With PLOC installed, pushing blue on another synth no longer closes page 2 again when you let go, and switching sounds no longer clears another synth&#x27;s pages.</li></ul>
 <p><strong>New in 3.3.1</strong></p>
@@ -1516,6 +1518,7 @@
 <p><strong>The OP-1 hangs on the boot screen.</strong> Hold <span class="okey okey-text" title="COM">COM</span> while switching on and install a new build. If you went back to stock or an older build, a saved sound may use an effect that firmware doesn&#x27;t have; see <a href="#recovery">Go back, or get unstuck</a>.</p>
 <p><strong>The OP-1 shows a crash screen.</strong> The firmware stopped on an error, or the OP-1 noticed it had locked up. The screen says what went wrong and, if a plugin was running, which one. Press a key to restart. If it happens again, take a photo of the screen and note the plugin.</p>
 <p><strong>The workshop cannot find the OP-1.</strong> Connect it by USB and wait for the tape screen before checking or sending. If you just confirmed an update, let it finish restarting. Otherwise reconnect the USB cable and try again. Use a supported desktop browser and allow MIDI access when asked.</p>
+<p><strong>The workshop says the OP-1 didn&#x27;t answer.</strong> Quit other music programs and close other tabs that use the OP-1. Switch the OP-1 off and on, wait for the tape screen, and press Try again. On Windows 11, some updates from 2026 can block these messages, so try another computer if it keeps happening. You can always install with a file instead.</p>
 <p><strong>The workshop rejects my firmware file.</strong> It only accepts the original, unmodified <code>op1_246.op1</code>. Get a fresh copy from Teenage Engineering.</p>
 <p><strong>The Presets section doesn&#x27;t show.</strong> It appears only after the page has connected to an OP-1 running hundekraft 3.3. Press <strong>Connect my OP-1</strong> first.</p>
 <p><strong>The page says &quot;This selection is unavailable. Reload the workshop&quot;.</strong> Your browser kept an old copy of the page. Reload it.</p>
