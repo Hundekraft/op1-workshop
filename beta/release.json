@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "release": {
-    "id": "97ac5384b42bab40",
+    "id": "1929c9afac9ecdbd",
     "product": {
       "name": "hundekraft",
-      "version": "3.4 beta 29",
-      "label": "hundekraft 3.4 beta 29",
-      "slug": "hundekraft-3.4-beta-29"
+      "version": "3.4 beta 30",
+      "label": "hundekraft 3.4 beta 30",
+      "slug": "hundekraft-3.4-beta-30"
     },
     "op1r_commit": "6b77bf3fe2a0a006dc79750b34c03c9ba8d8fe01",
     "experimental": true,
@@ -1967,10 +1967,10 @@
   },
   "devupd": true,
   "runtime_sha256": "7039fa7fa1501a5a310c60c3a94faf8e8f40c707416de4ad055e5daf0fab8321",
-  "base_sha256": "948ab883d6abfd2242728a221a947fd314fe0ac137bc16f31bbb0844033c5eb4",
+  "base_sha256": "cbc225f3086c54ab15c5cb469c995d7d0cdc68005e3162d8e7d0db3d351c9770",
   "variants": {
     "200000000000007ff": {
-      "sha256": "fda7d0b9ed16c7173e82574b16844694741eed1efaf8ec1200dbbdaaa65e7551",
+      "sha256": "1c53705844f235f1c430c9afb47aed99418f6187336131b1262d566c2599449d",
       "sizes": {
         "image_bytes": 0,
         "memory_bytes": 70728,
@@ -4040,8 +4040,8 @@
       },
       "core": {
         "start": 31457280,
-        "len": 771956,
-        "crc": 2680950257
+        "len": 774440,
+        "crc": 3395006583
       }
     }
   },
@@ -6355,9 +6355,9 @@
   },
   "core": {
     "start": 31457280,
-    "len": 771956,
-    "crc": 2680950257
+    "len": 774440,
+    "crc": 3395006583
   },
   "plugin_max": 1048576,
-  "cores_sha256": "1e94501a2e5b31d386fe27578e18f153150d30351818e91b2e414d269022d080"
+  "cores_sha256": "84e5e6a87c054a26e8d72af5ec48f9430a40a1b2dc7483c75fd1cd1b1e182913"
 }
