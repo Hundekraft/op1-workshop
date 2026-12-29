@@ -128,6 +128,7 @@ Settings and system:
 - Disk mode works better with Linux. (op1r)
 - A message such as LOOP CLEARED goes away as soon as you press a key or turn an encoder.
 - USB updates send files compressed, so they go faster.
+- Extra plugins that are already on your OP-1 no longer stop the workshop from sending.
 - The metronome's TICK and WOOD are 6 dB louder at full volume.
 
 ## 3.3.3

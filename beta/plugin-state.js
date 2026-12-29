@@ -167,6 +167,13 @@ export function savePlugins(base, state) {
 }
 export const providerSignature = e => JSON.stringify([e.name, e.path || null, e.crc ?? null, e.version || '', e.claimsKnown,
   (e.claims || []).map(c => typeof c === 'string' ? c : c.name).sort()]);
+// The same OP-1 as when the review was drawn? Tape space is left out: every read counts it anew, so a save or a recording moves
+// it, and Send went back to the review without a word (beta 28, forum t/32216 #430). So is what each screen takes: it comes
+// when the page is first shown on the OP-1
+export function sameInventory(a, b) {
+  const rest = ({space, records, ...inv}) => JSON.stringify([inv, records?.map(({screen, ...r}) => r)]);
+  return rest(a || {}) === rest(b || {});
+}
 export const reviewSignature = (inv, entries) => JSON.stringify([inv?.core || null,
   entries.map(providerSignature).sort()]);
 

@@ -21,12 +21,12 @@
     "preset_cap": 1024
   },
   "release": {
-    "id": "2e0d37fa753ca6b4",
+    "id": "97ac5384b42bab40",
     "product": {
       "name": "hundekraft",
-      "version": "3.4 beta 28",
-      "label": "hundekraft 3.4 beta 28",
-      "slug": "hundekraft-3.4-beta-28"
+      "version": "3.4 beta 29",
+      "label": "hundekraft 3.4 beta 29",
+      "slug": "hundekraft-3.4-beta-29"
     },
     "op1r_commit": "6b77bf3fe2a0a006dc79750b34c03c9ba8d8fe01",
     "experimental": true,
@@ -51,7 +51,7 @@
     "branding_bytes": 68,
     "branding_address": "0x1f37f00"
   },
-  "filename": "hundekraft-3.4-beta-28-200000000000007ff.op1",
+  "filename": "hundekraft-3.4-beta-29-200000000000007ff.op1",
   "presets": {
     "count": 500,
     "by_engine": {
@@ -2103,20 +2103,20 @@
   "patched_files": [
     {
       "path": "OP1_vdk.ldr",
-      "orig_sha256": "443bc54158c36228be3e76b9dfc2db3a5f7e0b35344753dd735bb3ba14472e6f",
-      "result_sha256": "10b2800d3b98685e4fe37b5c2e6846f293bb217d4e76d22dae6b63217cd0cfa5",
+      "orig_sha256": "462c2cc98772f0f3281f1d78cdfc58efc83fe4733b1bd6cd8167adab22f80f76",
+      "result_sha256": "de8af4b5a5f5cab072705189771508cd2333cfad40a6755b1374976346a0b1c4",
       "ops": [
         {
           "op": "replace",
           "offset": 2,
-          "old": "db",
-          "new": "67"
+          "old": "71",
+          "new": "1d"
         },
         {
           "op": "replace",
           "offset": 12,
-          "old": "2c",
-          "new": "90"
+          "old": "84",
+          "new": "e8"
         },
         {
           "op": "replace",
@@ -2228,9 +2228,9 @@
         },
         {
           "op": "insert",
-          "offset": 3046441,
+          "offset": 3047041,
           "blob": "OP1_vdk.ldr.insert.bin",
-          "sha256": "7d2759d104b9e6f45cc8a5e1217dde7817e28b3ca8f8d03510be513620ed0c15",
+          "sha256": "1de1846dd2984481d31be6d5c55372dc2a33b1b42e75f7afdea194eeb3683ceb",
           "size": 100
         }
       ]
@@ -2981,6 +2981,6 @@
     }
   ],
   "result": {
-    "tar_sha256": "ad82d3007ba4f53ad345c54821085026f0028ed4c52bdd7e0482d1af912be7ad"
+    "tar_sha256": "bb083c6d9edb8ea87411ea849919b82d45f1015cafd5eebf0aa55f60b923b286"
   }
 }

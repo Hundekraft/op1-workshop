@@ -591,14 +591,17 @@ export function parseInventory(text) {
   const sp = (head.find(f => f.startsWith('space ')) || '').split(' '), hex = i => parseInt(sp[i], 16);
   const space = sp.length === 10 ? {ready: sp[1] === '1', full1: sp[2] === '1', total: hex(3), free: hex(4), sounds: hex(5), tapes: [6, 7, 8, 9].map(hex)} : null;
   return {presets, arena, space, core: core && core.len ? core : null, records: lines.slice(1).filter(l => l).map(l => {
-    const [kind, name, source, path, version, author, size, crc, state, claims, reason] = l.split('\t');
+    const [kind, name, source, path, version, author, size, crc, state, claims, reason, scr] = l.split('\t');
+    // '<svg> <cost> <l|e>' (hex bytes; kennel kn_inv.c, cores after 3.4 beta 28): the screen SVG in the file, what its parsed page takes of
+    // the drawing memory (0: not parsed since the start), and l for a page that is only parsed while it is in use
+    const sm = /^([0-9a-f]{8}) ([0-9a-f]{8}) ([le])$/.exec(scr || ''), screen = sm && {svg: parseInt(sm[1], 16), cost: parseInt(sm[2], 16), lazy: sm[3] === 'l'};
     let list = (claims ? claims.split(',') : []).map(c => ({name: c.slice(1), state: {'+': 'won', '!': 'lost', '~': 'none'}[c[0]] || 'none'}));
     // the plugin bridge's files carry their manifest's CPU figure as a "cpu N" line (plan D8: shown, never a claim)
     const cpu = source === 'foreign' ? list.find(c => /^cpu \d+$/.test(c.name))?.name.slice(4) ?? null : null;
     if (source === 'foreign') list = list.filter(c => !/^cpu /.test(c.name));
     // a bridge file goes by its path: the inventory cuts the manifest id at 15 characters, so two files could share a name
     return {kind, name: source === 'foreign' && path ? path : name, source, path, version, author, size: +size, crc: parseInt(crc, 16) >>> 0, state, reason: reason || '',
-            claims: list, ...(source === 'foreign' ? {cpu: cpu === null ? null : +cpu, id: name} : {})};
+            claims: list, ...(screen ? {screen} : {}), ...(source === 'foreign' ? {cpu: cpu === null ? null : +cpu, id: name} : {})};
   })};
 }
 // the OP-1's last boot put its plugins in the small fixed 2.5 MiB range instead of the full plugin memory (kennel

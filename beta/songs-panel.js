@@ -3,7 +3,7 @@
 // restart (op1push.js songPath, kennel docs/inventory.md "MIDI songs"). Also the songs on a connected OP-1.
 // The panel stands outside the build form on purpose: its fields are no part of the build.
 // Copyright (C) 2026 Hundekraft. GPL-3.0-or-later.
-import {push, session, PRESET_RESULT} from './op1push.js?v=3.4-songs-20261228';
+import {push, session, PRESET_RESULT} from './op1push.js?v=3.4-screens-20261229';
 import {parseMidi, mainTempo, bpmText, clock, bars, lastBarThatFits, place, songLength, suggest, encodeSong, songNames, plainText, noteName, timeText,
   MidiError, RATE, TAPE, NAME_MAX, PART_MAX} from './midi-songs.js?v=3.4-songs-20261228';
 

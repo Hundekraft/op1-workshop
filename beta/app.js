@@ -1,6 +1,6 @@
 import {sameCore, matchesUpdate, updateDifferences, updateNotApplied} from './update-state.js?v=3.4-kitpatch-20261126';
-import {saveSelection, loadSelection, loadPlugins, savePlugins, reviewSignature, newPluginState, stageRemoval, retiredFiles, unticked, migrateRetired, settleNeeds, partsOf, withParts, BUNDLES_KEY, BUNDLES_FOLD} from './plugin-state.js?v=3.4-parts-20261223';
-import {push, openWebMidi, readInventory, readCoreFile, planPlugins, planFullUpdate, assertResolvedPlan, pluginInfo, knlHeader, pluginPath, ldrRangeCrc, PLUGIN_MAX, sizeText, session, ABORT, OK, leftovers, opusPath, ownBuildFiles, ownContentPath, patchHeader} from './op1push.js?v=3.4-songs-20261228';
+import {saveSelection, loadSelection, loadPlugins, savePlugins, sameInventory, reviewSignature, newPluginState, stageRemoval, retiredFiles, unticked, migrateRetired, settleNeeds, partsOf, withParts, BUNDLES_KEY, BUNDLES_FOLD} from './plugin-state.js?v=3.4-send-20261229';
+import {push, openWebMidi, readInventory, readCoreFile, planPlugins, planFullUpdate, assertResolvedPlan, pluginInfo, knlHeader, pluginPath, ldrRangeCrc, PLUGIN_MAX, sizeText, session, ABORT, OK, leftovers, opusPath, ownBuildFiles, ownContentPath, patchHeader} from './op1push.js?v=3.4-screens-20261229';
 import {tapeSpace, tapeMin, spaceMb} from './tape-space.js?v=3.4-space-20261228';
 import {connectionProblem, connectedText, newCoreText, recentlySent, MIDI_ASK, START_CLEAN, leftoverText} from './connect-result.js?v=3.4-answer-20261228';   // one message per connection result
 import {coreRoute, runningRelease} from './core-route.js?v=3.1-core-patch-20261102';      // which release the OP-1 runs; core patches
@@ -24,7 +24,7 @@ const DEFER_35 = true;
 const B = DEFER_35 ? null : await import('./bundles.js?v=3.4-kitpatch-20261126');   // bundles: themed sets of ticks, and your own (catalog 'bundles', this browser)
 import {initSongs} from './songs-panel.js?v=3.4-songs-20261228';                  // MIDI songs: a .mid file into the MIDI sequencer (no restart)
 import {usbName} from './presets.js?v=3.4-songs-20261228';                     // a bundle file's name: the same safe-name rule
-import {arenaShort, arenaFull} from './op1push.js?v=3.4-songs-20261228';                 // the OP-1's last boot used the small fixed plugin range
+import {arenaShort, arenaFull} from './op1push.js?v=3.4-screens-20261229';                 // the OP-1's last boot used the small fixed plugin range
 const $ = id => document.getElementById(id);
 let release, file, worker, busy = false, urls = [], fileCheck = 0, pushFiles = [], pushLegacy = null, pushKits = [], pushBuild = '', pushResume = {}, installingUntil = 0, pushCap = 300;
 let ownState = newPluginState(), selectionsReady = false, pluginStorageReady = false, selectionStorageReady = false, storageBlocked = false, storageError = '';
@@ -53,7 +53,7 @@ function pendingOplug() {
 const ownPath = p => !!p && (p.startsWith('plugins/') || opusPath(p));   // a file Your plugins adds and removes
 let stopConnectionWatch = null, deviceInventory = null, firmwareWait = null, stopVerification = false, verificationController = null, retryAction = 'connect';
 let reviewBlocked = false;                                    // no MIDI / no OP-1 / not hundekraft 3: Review changes hidden
-let devicePending = false; window.betaDeviceLogHost = {load: () => import("./op1push.js?v=3.4-songs-20261228"), idle: () => !busy && !devicePending, hold: v => { devicePending = v; }, isConnected: () => !!deviceInventory, info: () => ({label: release?.release.product?.label || '', core: deviceInventory?.core ? deviceInventory.core.crc.toString(16).padStart(8, '0') : ''})};                                    // includes the asynchronous Web Lock acquisition
+let devicePending = false; window.betaDeviceLogHost = {load: () => import("./op1push.js?v=3.4-screens-20261229"), idle: () => !busy && !devicePending, hold: v => { devicePending = v; }, isConnected: () => !!deviceInventory, info: () => ({label: release?.release.product?.label || '', core: deviceInventory?.core ? deviceInventory.core.crc.toString(16).padStart(8, '0') : ''})};                                    // includes the asynchronous Web Lock acquisition
 const pendingUpdate = () => !!ownState.verification;
 const editingLocked = () => busy || devicePending || storageBlocked || pendingUpdate();
 const inputKey = i => i.dataset.oplug1 ? 'oplug1:' + i.dataset.oplug1 : i.dataset.core ? 'core:' + i.dataset.core : i.dataset.plugin ? 'plugin:' + i.dataset.plugin : i.dataset.group + ':' + i.value;
@@ -293,14 +293,9 @@ function selectionReview() {
     return `<label><input type="radio" name="selection-claim${i}" value="${escapeText(n)}" ${possible && !editingLocked() ? '' : 'disabled'}> ${escapeText(n)}${possible ? '' : ' (would remove a plugin that is always included)'}</label>`;
   }).join('')}</fieldset>`).join('') + (plan.conflicts.length ? '<p>The other whole plugin is left out of your firmware and preset pack.</p><button type="button" data-apply disabled>Apply choices</button>' : '')
     + (own.length ? `<p>Your own files go into the firmware download too, and are added when you send.${sending.conflicts.length ? ` Before sending, choose which whole plugin stays on: ${sending.conflicts.map(x => `${x.names.join(' / ')} (${claimText(x.claim)})`).map(escapeText).join('; ')}.` : ''}${sending.unknown.length ? ` Compatibility could not be checked for ${sending.unknown.map(escapeText).join(', ')}.` : ''} The OP–1’s installed plugins are checked again before sending.</p>` : '');
-  // R246's drawing heap (runtime.screen_memory): the chosen files' screens, the preset cap and the user's own files
-  const screens = screenMemory(c, ownScreens());
-  const screenText = screens.over ? 'That’s a bit more than the OP–1 has room for. Untick a plugin or two and it will fit.' : '';
   // the updater takes 15,000,000 bytes at most (runtime.MAX_PACKAGE): estimated here, before the build refuses it
   const pkg = packageEstimate(c, ownFiles.reduce((n, [, d]) => n + d.length, 0));
   // the package limit belongs to the firmware file only (te-boot's upload disk): it never blocks or shows under the USB update
-  if (screenText) box.insertAdjacentHTML('beforeend', `<p class="screen-over" role="alert">${escapeText(screenText)}</p>`);
-  if ($('screen-note')) { $('screen-note').textContent = screenText; $('screen-note').hidden = !screenText; }
   showPackage(pkg);
   const apply = box.querySelector('[data-apply]');
   if (apply) {
@@ -317,7 +312,7 @@ function selectionReview() {
   }
   const arena = pluginArena(c, ownArena());
   showArena(arena);
-  return {...plan, ...(screens.over || arena?.over ? {blocked: true} : {}), ...(pkg?.over ? {packageOver: true} : {})};
+  return {...plan, ...(arena?.over ? {blocked: true} : {}), ...(pkg?.over ? {packageOver: true} : {})};
 }
 // The updater package for this selection (runtime.package_estimate; release.json 'package' and each file's plugin_metadata
 // 'packed'): base + ratio x the chosen files' packed sizes. over: bytes past the 15,000,000-byte limit; biggest: the
@@ -516,9 +511,9 @@ function showTapeSpace() {
   $('tape-note').textContent = s.note;
 }
 // Same sum as runtime.screen_memory: base + chosen files' screen_bytes + preset_cap x per_preset + own files + worst screen
-function screenMemory(c, ownBytes = 0) {
+function screenMemory(c, ownBytes = 0, ownLazy = []) {   // ownLazy: your own engine, FX and sequencer pages, [[kind, bytes]]
   const b = release.catalog.screen_budget;
-  if (!b) return {over: 0, heaviest: []};
+  if (!b) return {need: 0, room: 0, over: 0};
   const chosen = ['synths', 'effects', 'utilities', 'op1r_plugins'].flatMap(g => (release.catalog[g] || []).filter(f => f.screen_bytes &&
     (f.always || (g === 'op1r_plugins' ? !c.hidden?.includes(f.id) : c[g].includes(f.id)))));
   // lazy_cap (svg-lazy cores): engine, FX and sequencer pages are parsed when in the screen table; resident at most
@@ -526,23 +521,40 @@ function screenMemory(c, ownBytes = 0) {
   const kindOf = f => (release.catalog.synths || []).includes(f) ? 'synth' : (release.catalog.effects || []).includes(f) ? 'fx' : f.kind;
   const kinds = ['synth', 'fx', 'seq'];
   const lazy = b.lazy_cap ? chosen.filter(f => kinds.includes(kindOf(f))) : [];
-  const heaviest = k => Math.max(0, ...lazy.filter(f => kindOf(f) === k).map(f => f.screen_bytes));
-  const lazySum = lazy.reduce((n, f) => n + f.screen_bytes, 0);
+  const pages = [...lazy.map(f => [kindOf(f), f.screen_bytes]), ...(b.lazy_cap ? ownLazy : [])];
+  const heaviest = k => Math.max(0, ...pages.filter(([kind]) => kind === k).map(([, n]) => n));
+  const lazySum = pages.reduce((n, [, m]) => n + m, 0), lazyCatalog = lazy.reduce((n, f) => n + f.screen_bytes, 0);
   const table = kinds.reduce((n, k) => n + heaviest(k), 0);
-  const screens = chosen.reduce((n, f) => n + f.screen_bytes, 0) - lazySum + Math.min(lazySum, Math.max(b.lazy_cap || 0, table) + table);
+  const screens = chosen.reduce((n, f) => n + f.screen_bytes, 0) - lazyCatalog + (b.lazy_cap ? 0 : ownLazy.reduce((n, [, m]) => n + m, 0)) + Math.min(lazySum, Math.max(b.lazy_cap || 0, table) + table);
   const need = b.base + screens + (c.preset_cap || 300) * b.per_preset + ownBytes + b.worst_screen;
-  return {over: Math.max(0, need - (b.limit - b.margin)), heaviest: chosen.sort((x, y) => y.screen_bytes - x.screen_bytes).slice(0, 5).map(f => f.name || f.id)};
+  return {need, room: b.limit - b.margin, over: Math.max(0, need - (b.limit - b.margin))};
 }
-// Your own plugins' screens: files listed here (from the SVG each .knl starts with, as runtime.own_screen_bytes) and
-// plugins the connected OP-1 reports that aren't listed (only their size is known: own_size_factor x file size)
-function ownScreens() {
+// The screens' memory, one line for the build log only: never shown as a warning and never stops a send (owner, 2026-12-29). For looking
+// into a crash report. "~": estimated, the OP-1 hasn't measured that screen (screen.cost)
+function screenNote(c) {
+  if (!release?.catalog?.screen_budget) return '';
+  const own = ownScreenList(), kb = n => `${Math.round(n / 1024)} KB`;
+  const m = screenMemory(c, own.filter(o => !o.lazy).reduce((n, o) => n + o.bytes, 0), own.filter(o => o.lazy).map(o => [o.lazy, o.bytes]));
+  return `screens: ${kb(m.need)} of ${kb(m.room)}${m.over ? ' (over)' : ''}${own.length ? `, own: ${own.map(o => `${o.name} ${o.sure ? '' : '~'}${kb(o.bytes)}`).join(', ')}` : ''}`;
+}
+// Your own plugins' screens, [{name, bytes, sure, lazy}]: files listed here and plugins the connected OP-1 reports that aren't
+// listed. bytes: what the OP-1 measured for the same file (sure), else from the SVG a .knl starts with (as runtime.own_screen_bytes;
+// oplug1.json has its size too), else own_size_factor x the file size, at most the heaviest screen in the catalog (QATSI is 328 KB
+// of code and data with a 159-byte SVG, and counted as 739 KB). lazy: 'synth', 'fx' or 'seq' for a page parsed only while in use
+function ownScreenList() {
   const b = release?.catalog?.screen_budget;
-  if (!b) return 0;
-  const listed = new Map(ownFiles.filter(([p]) => !opusPath(p)).map(([p, d]) => [pluginInfo(p, d).name, d]));   // .opmod: no screen record
-  let n = 0;
-  for (const d of listed.values()) { const svg = d[0] === 0x3C ? d.indexOf(0) : 0; n += Math.max(b.own_min, Math.ceil(Math.max(svg, 0) * b.own_svg_factor)); }
-  for (const r of observedOwn) if (!listed.has(r.name) && !/off|removed/.test(r.state || '')) n += Math.max(b.own_min, Math.ceil((r.size || 0) * b.own_size_factor));
-  return n;
+  if (!b) return [];
+  const bySvg = svg => Math.max(b.own_min, Math.ceil(svg * b.own_svg_factor));
+  const lazyKind = (kind, scr) => kind === 'synth' || kind === 'fx' ? kind : scr?.lazy ? 'seq' : null;
+  const known = new Map([...oplug.values()].filter(p => p.file?.svg !== undefined).flatMap(p => [[p.file.op1_name, p.file.svg], [oplugName(p), p.file.svg]]));
+  const most = Math.max(b.own_min, ...['synths', 'effects', 'utilities', 'op1r_plugins'].flatMap(g => (release.catalog[g] || []).map(f => f.screen_bytes || 0)));
+  const listed = new Map(ownFiles.filter(([p]) => !opusPath(p)).map(([p, d]) => { const i = pluginInfo(p, d); return [i.name, {...i, d}]; }));   // .opmod: no screen record
+  return [...[...listed.values()].map(({name, kind, crc, d}) => {
+    const scr = observedOwn.find(r => r.name === name && r.crc === crc)?.screen;
+    return {name, sure: !!scr?.cost, bytes: scr?.cost || bySvg(d[0] === 0x3C ? Math.max(d.indexOf(0), 0) : 0), lazy: lazyKind(kind, scr)};
+  }), ...observedOwn.filter(r => !listed.has(r.name) && !/off|removed/.test(r.state || '') && !ownState.removals.some(x => removalMatches(x, r))).map(({name, kind, size, screen: scr}) => ({
+    name, sure: !!scr?.cost, lazy: lazyKind(kind, scr),
+    bytes: scr?.cost || (scr || known.has(name) ? bySvg(scr ? scr.svg : known.get(name)) : Math.max(b.own_min, Math.min(most, Math.ceil((size || 0) * b.own_size_factor))))}))];
 }
 // The main-page tick for a workshop plugin file (content/<file>), or null: the review's On / Off follows it
 function catalogTick(path) {
@@ -997,7 +1009,7 @@ async function settlePlan(inv, wanted, opts, full = false) {
   const box = planBox(), planner = full ? planFullUpdate : planPlugins;
   opts = {...opts, retired: retiredFiles(release.catalog)};       // the retired ports: removed whatever is ticked
   opts.stale = unticked(release.catalog, validateChoices(choices()));   // an old plugins/ copy of an unticked workshop file
-  let winners = {}, asked = false, unknownAccepted = false, acceptedSignature = null, presetDeletes = [], onDevice = null;
+  let winners = {}, asked = false, unknownAccepted = false, acceptedSignature = null, presetDeletes = [], onDevice = null, moved = false;
   for (;;) {
     rememberSelection();
     if (storageBlocked) throw Error(storageError);
@@ -1024,7 +1036,7 @@ async function settlePlan(inv, wanted, opts, full = false) {
       const gone = inv.presetsLive && opts.presetList ? removedSynths(plan, release.catalog) : [];
       if (gone.length && !onDevice) onDevice = await opts.presetList().catch(e => { $('log').textContent += `presets: ${e.message}\n`; return []; });
       presetDeletes = gone.length && onDevice.length ? goingPresets(gone, onDevice, await releasePack()) : [];
-      pushStatus(full ? 'This update includes new OP–1 firmware. Review it and the plugin changes. Nothing has been sent.' : 'Review installs, replacements and removals. Nothing has been sent.');
+      pushStatus(moved ? 'Something on your OP–1 changed while this list was open. Look it over and press Send again. Nothing has been sent.' : full ? 'This update includes new OP–1 firmware. Review it and the plugin changes. Nothing has been sent.' : 'Review installs, replacements and removals. Nothing has been sent.');
       const r = await showPlan(box, plan, {ask: true, pending: manageOwn ? ownState.removals : [], saved, full, deferredOwn: opts.deferredOwn || []});
       if (r.remove) { const e = plan.entries.find(e => e.path === r.remove); await removeOwn(e.name, e.path); acceptedSignature = null; continue; }
       if (r.undo) { await undoRemoval(r.undo); acceptedSignature = null; continue; }
@@ -1036,8 +1048,8 @@ async function settlePlan(inv, wanted, opts, full = false) {
     }
     const current = await opts.recheck() || {records: [], off: []};
     if ((current?.core || inv?.core) && !sameCore(current?.core, inv?.core)) throw Error('Your OP–1’s firmware changed during review. Press Send again.');
-    if (JSON.stringify(current) !== JSON.stringify(inv)) {
-      inv = current; acceptedSignature = null; onDevice = null; continue;
+    if (!sameInventory(current, inv)) {
+      inv = current; acceptedSignature = null; onDevice = null; moved = true; continue;
     }
     assertResolvedPlan(plan);
     await showPlan(box, plan, {ask: false, full, deferredOwn: opts.deferredOwn || []});
@@ -1062,8 +1074,6 @@ async function sendToOp1() {
     unresolvedUpdate();
     return;
   }
-  const screens = screenMemory(choices(), ownScreens());
-  if (screens.over) { ownStatus('That’s a bit more than the OP–1 has room for. Untick a plugin or two and it will fit. Nothing has been sent.', true); return; }
   if (pluginArena(choices(), ownArena())?.over) { ownStatus('Too much for the OP–1’s plugin memory: the last plugins wouldn’t load. Untick one or two first. Nothing has been sent.', true); return; }
   const own = ownFiles.map(([p, d]) => [p, d]);
   let expectedPlan = null;
@@ -1085,6 +1095,7 @@ async function sendToOp1() {
     observeConnection(port); connectionState(inv);
     const recheck = () => readInventory(port, {log}), presetList = () => session(port, {log}).presets();
     showInventory(inv);
+    log(screenNote(choices()));
     if (ownOnly) {
       const target = targetCore();
       const coreMatches = sameCore(target, inv?.core);

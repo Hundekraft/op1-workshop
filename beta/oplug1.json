@@ -24,7 +24,8 @@
     "sha256": "8d9b5daf5d63562695418f96430db2eedd977662109ffda5f304779531354077",
     "d_url": "https://oplug1.dev/d/264/bitsy.knl",
     "op1_name": "bitsy",
-    "arena": 72826
+    "arena": 72826,
+    "svg": 109
    },
    "cover": "oplug1/lsf-bitsy.webp",
    "date": "2026-12-17",
@@ -50,7 +51,8 @@
     "sha256": "f4d5b941109a8a97045801792d54f63fdc6daa92070aca977be0ff3f731e9186",
     "d_url": "https://oplug1.dev/d/263/woof.knl",
     "op1_name": "woof",
-    "arena": 112938
+    "arena": 112938,
+    "svg": 107
    },
    "cover": "oplug1/lsf-woof.webp",
    "date": "2026-12-17",
@@ -76,7 +78,8 @@
     "sha256": "98a17d7ad8b6b73334c9ca53f4e94f997e308002589b04508f6aa499e24dbee7",
     "d_url": "https://oplug1.dev/d/203/uz1.knl",
     "op1_name": "uz1",
-    "arena": 40822
+    "arena": 40822,
+    "svg": 89
    },
    "cover": "oplug1/grifty-uz1.webp",
    "date": "2026-11-29",
@@ -102,7 +105,8 @@
     "sha256": "3031eace471d079ecd0368b4ddb2e0d7ff04208589ad6bc79b0f67280fd3fdd1",
     "d_url": "https://oplug1.dev/d/200/tyr8.knl",
     "op1_name": "tyr8",
-    "arena": 57006
+    "arena": 57006,
+    "svg": 89
    },
    "cover": "oplug1/grifty-tyr8.webp",
    "date": "2026-11-29",
@@ -128,7 +132,8 @@
     "sha256": "e850d338ab21410698e4e1b7b91a05f224e3da8d110c51b279ed1f9c6f06391d",
     "d_url": "https://oplug1.dev/d/194/ensemble.knl",
     "op1_name": "ensemble",
-    "arena": 15674
+    "arena": 15674,
+    "svg": 11263
    },
    "cover": "oplug1/coldsoldr-ensemble.webp",
    "date": "2026-11-29",
@@ -154,7 +159,8 @@
     "sha256": "d4902576e2ec77da6889ec69a71f0563161fb30be2d024689eb2dbb029bf9200",
     "d_url": "https://oplug1.dev/d/192/freq_shift.knl",
     "op1_name": "freq shift",
-    "arena": 16996
+    "arena": 16996,
+    "svg": 16517
    },
    "cover": "oplug1/coldsoldr-freq-shift.webp",
    "date": "2026-11-29",
@@ -180,7 +186,8 @@
     "sha256": "e5285aba57166fcefc094845e4ab450ef2f1c0dcd8764f87e594a34944e7e0e9",
     "d_url": "https://oplug1.dev/d/190/wavefolder.knl",
     "op1_name": "wavefolder",
-    "arena": 12826
+    "arena": 12826,
+    "svg": 16347
    },
    "cover": "oplug1/coldsoldr-wavefolder.webp",
    "date": "2026-11-29",
@@ -206,7 +213,8 @@
     "sha256": "e3b835fb906f24fc12e032feb9d859d2eef15ee8759bfa648aa4cfadff74a772",
     "d_url": "https://oplug1.dev/d/188/tape_drive.knl",
     "op1_name": "tape drive",
-    "arena": 15690
+    "arena": 15690,
+    "svg": 15064
    },
    "cover": "oplug1/coldsoldr-tape-drive.webp",
    "date": "2026-11-29",
@@ -232,7 +240,8 @@
     "sha256": "497f346e58d9f72cfe73b3b4888c212dca1f8f251d07c4f2bdca3ada2759aa1b",
     "d_url": "https://oplug1.dev/d/186/bitcrusher.knl",
     "op1_name": "bitcrusher",
-    "arena": 6050
+    "arena": 6050,
+    "svg": 29389
    },
    "cover": "oplug1/coldsoldr-bitcrusher.webp",
    "date": "2026-11-29",
@@ -258,7 +267,8 @@
     "sha256": "c321d5f14956ca4674c4ec8a41441d08dff30b27810a6ddd89fe337dc3c859c1",
     "d_url": "https://oplug1.dev/d/184/petri.knl",
     "op1_name": "petri",
-    "arena": 29355
+    "arena": 29355,
+    "svg": 5067
    },
    "cover": "oplug1/coldsoldr-petri.webp",
    "date": "2026-11-29",
@@ -284,7 +294,8 @@
     "sha256": "b7eec6b23e484de60ab18954b1e8dfeed832cd3b7eee3988563c6fb55559ff6c",
     "d_url": "https://oplug1.dev/d/182/fickle.knl",
     "op1_name": "fickle",
-    "arena": 26839
+    "arena": 26839,
+    "svg": 6685
    },
    "cover": "oplug1/coldsoldr-fickle.webp",
    "date": "2026-11-29",
@@ -310,7 +321,8 @@
     "sha256": "34dd95191dfbf4a130fde1b4ad8a71809921bad6e8ed0dcf6d5c941622c9316a",
     "d_url": "https://oplug1.dev/d/180/drive.knl",
     "op1_name": "drive",
-    "arena": 11650
+    "arena": 11650,
+    "svg": 18092
    },
    "cover": "oplug1/coldsoldr-drive.webp",
    "date": "2026-11-29",
@@ -336,7 +348,8 @@
     "sha256": "c8ebb465de163237eb9386cf62865480b7e9601cb77dd3bdff404d4a65856722",
     "d_url": "https://oplug1.dev/d/178/rings.knl",
     "op1_name": "rings",
-    "arena": 94082
+    "arena": 94082,
+    "svg": 13512
    },
    "cover": "oplug1/coldsoldr-rings.webp",
    "date": "2026-11-29",
@@ -388,7 +401,8 @@
     "sha256": "d871b20cb49c99b2195bcf3e91fe6d7b7f3231720df6002d78bf0c75edcc3fda",
     "d_url": "https://oplug1.dev/d/51/compactor.knl",
     "op1_name": "compactor",
-    "arena": 4614
+    "arena": 4614,
+    "svg": 519
    },
    "cover": "oplug1/nvmsocool-compactor.webp",
    "date": "2026-11-29",
@@ -414,7 +428,8 @@
     "sha256": "22581b6759708a320f10f746816e70d7df775259254af8af3e0183a5a0abf724",
     "d_url": "https://oplug1.dev/d/50/brick.knl",
     "op1_name": "brick",
-    "arena": 1294
+    "arena": 1294,
+    "svg": 3716
    },
    "cover": "oplug1/nvmsocool-brick.webp",
    "date": "2026-11-29",
@@ -440,7 +455,8 @@
     "sha256": "13ad7936fe77c655f329b332406fe8ee2828a2958ef2076bc85e5b4cf40cebe1",
     "d_url": "https://oplug1.dev/d/52/scope-b.knl",
     "op1_name": "scope-b",
-    "arena": 75130
+    "arena": 75130,
+    "svg": 575
    },
    "cover": "oplug1/nvmsocool-scope-b.webp",
    "date": "2026-11-29",
@@ -466,7 +482,8 @@
     "sha256": "02009fff7d20384c5879ffadb360dce60b63c105c110c7e23aeb23e9798966e8",
     "d_url": "https://oplug1.dev/d/53/snake.knl",
     "op1_name": "snake",
-    "arena": 8622
+    "arena": 8622,
+    "svg": 459
    },
    "cover": "oplug1/nvmsocool-snake.webp",
    "date": "2026-11-29",
@@ -492,7 +509,8 @@
     "sha256": "f06807a527f5f54560604f42a8574e67ae32cb9626443c4dce1fedfad4e11bcb",
     "d_url": "https://oplug1.dev/d/91/erdtree.knl",
     "op1_name": "erdtree",
-    "arena": 41794
+    "arena": 41794,
+    "svg": 9571
    },
    "cover": "oplug1/sammibabe666-erdtree.webp",
    "date": "2026-11-29",
@@ -544,7 +562,8 @@
     "sha256": "e59723887b6eedc2b499ea48e580a6d620ae533f7e5134ea747ac220031fd410",
     "d_url": "https://oplug1.dev/d/262/shanti.knl",
     "op1_name": "shanti",
-    "arena": 617118
+    "arena": 617118,
+    "svg": 2577
    },
    "cover": "oplug1/nfpafk-shanti.webp",
    "date": "2026-12-17",
@@ -570,7 +589,8 @@
     "sha256": "9f1256c79961cd12ec7e2e85bf3f2b8d2a1b9e7d2720cfe478a3b5dc8567f657",
     "d_url": "https://oplug1.dev/d/273/qatsi.knl",
     "op1_name": "qatsi",
-    "arena": 316738
+    "arena": 316738,
+    "svg": 159
    },
    "cover": "oplug1/nfpafk-qatsi.webp",
    "date": "2026-12-22",
@@ -598,7 +618,8 @@
     "d_url": "https://raw.githubusercontent.com/SammiBabe666/op1-tarot-reader-for-HK/26830b8f4c9e92bcfbb93b071b142295667afffa/build/tarot.knl",
     "op1_name": "tarot",
     "arena": 361230,
-    "cold": true
+    "cold": true,
+    "svg": 0
    },
    "cover": "oplug1/sammibabe666-tarot.webp",
    "date": "2026-12-04",
@@ -625,7 +646,8 @@
     "sha256": "0a881d199a384e45966844c0c59aab1ba1d4370d0682913594ccd5026bb56db2",
     "d_url": "hosted/jasonbunting/mouth.knl",
     "op1_name": "mouth",
-    "arena": 13470
+    "arena": 13470,
+    "svg": 260
    },
    "cover": "oplug1/jasonbunting-mouth.webp",
    "date": "2026-12-05",
@@ -653,7 +675,8 @@
     "d_url": "hosted/jasonbunting/norn.knl",
     "op1_name": "norn",
     "arena": 78070,
-    "art_cache": true
+    "art_cache": true,
+    "svg": 11579
    },
    "cover": "oplug1/jasonbunting-norn.webp",
    "date": "2026-12-05",
@@ -681,7 +704,8 @@
     "d_url": "hosted/jasonbunting/ratatoskr.knl",
     "op1_name": "ratatoskr",
     "arena": 16026,
-    "art_cache": true
+    "art_cache": true,
+    "svg": 5304
    },
    "cover": "oplug1/jasonbunting-ratatoskr.webp",
    "date": "2026-12-05",
@@ -708,7 +732,8 @@
     "sha256": "5dcf573596d797ae88b43ed86044220db58b44ff06aded4e70b629958c23bb33",
     "d_url": "hosted/jasonbunting/rotor147.knl",
     "op1_name": "rotor147",
-    "arena": 20014
+    "arena": 20014,
+    "svg": 146
    },
    "cover": "oplug1/jasonbunting-rotor147.webp",
    "date": "2026-12-17",
@@ -735,7 +760,8 @@
     "sha256": "54ab4df234f0830b9fcf00409dae9af54086a5bc1eedb80b3917a9263b06445e",
     "d_url": "hosted/jasonbunting/patternplus.knl",
     "op1_name": "patternplus",
-    "arena": 116606
+    "arena": 116606,
+    "svg": 227
    },
    "cover": "oplug1/jasonbunting-patternplus.webp",
    "date": "2026-12-17",
@@ -763,7 +789,8 @@
     "d_url": "hosted/kashkovsky/arranger.knl",
     "op1_name": "arranger",
     "arena": 43534,
-    "art_cache": true
+    "art_cache": true,
+    "svg": 208
    },
    "cover": "oplug1/kashkovsky-arranger.webp",
    "date": "2026-12-14",
@@ -790,7 +817,8 @@
     "sha256": "93a9358af3e950cfc840d885ca42de8ed8d0b81a98d910fd52a6452b7b6c7577",
     "d_url": "hosted/jasonbunting/bifrost.knl",
     "op1_name": "bifrost",
-    "arena": 10846
+    "arena": 10846,
+    "svg": 0
    },
    "cover": "oplug1/jasonbunting-bifrost.webp",
    "date": "2026-12-17",
@@ -817,7 +845,8 @@
     "sha256": "26ef5bc07a69e704862ff6071ef4cd9997c51e55955932d672b7dbdf75ec276b",
     "d_url": "hosted/jasonbunting/mirror.knl",
     "op1_name": "mirror",
-    "arena": 11318
+    "arena": 11318,
+    "svg": 0
    },
    "cover": "oplug1/jasonbunting-mirror.webp",
    "date": "2026-12-17",
