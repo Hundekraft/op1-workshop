@@ -1,0 +1,83 @@
+--- a/ext/kennel/synth_sdk/kennel/kn_mx.h
++++ b/ext/kennel/synth_sdk/kennel/kn_mx.h
+@@ -1,5 +1,5 @@
+ /* MIDI parameter CCs on the PARAM channel (kennel/kn_mx.c, from op1r 49-51 midi/mx.h): sound / FX / LFO / mixer
+- * targets, a target id = group base + knob.
++ * targets and the master EQ, a target id = group base + knob.
+  * Copyright (C) 2026 Hundekraft, pcppcp and op1r-src contributors. GPL-3.0-or-later with the OP-1 firmware permission (see LICENSE
+  * and NOTICE). */
+ #ifndef KN_MX_H
+@@ -7,8 +7,8 @@
+ #include <stdint.h>
+ 
+ enum { KN_MX_SE, KN_MX_SV, KN_MX_SL, KN_MX_SF, KN_MX_DE, KN_MX_DP, KN_MX_DF, KN_MX_DL, KN_MX_DV, KN_MX_MF,
+-       KN_MX_VOL, KN_MX_PAN, KN_MX_MUTE, KN_MX_AUX, KN_MX_TAPE, KN_MX_NG };
+-#define KN_MX_N 74                                /* targets */
++       KN_MX_VOL, KN_MX_PAN, KN_MX_MUTE, KN_MX_AUX, KN_MX_TAPE, KN_MX_EQ, KN_MX_NG };
++#define KN_MX_N 77                                /* targets */
+ 
+ int kn_mx_index(int cc);                          /* CC -> target id, -1: not a PARAM CC */
+ int kn_mx_cc_of(int id);                          /* target id -> CC, -1: no such id */
+--- a/ext/kennel/synth_sdk/kennel/kn_mx.c
++++ b/ext/kennel/synth_sdk/kennel/kn_mx.c
+@@ -6,6 +6,7 @@
+  *   33-36 drum engine 1-4 of the target pad   37 target pad 0..23          48-51 / 52-54 drum FX 1-4 / page 2
+  *   56-59 / 60-63 drum LFO 1-4 / words 4-7    78-81 drum envelope          70-73 / 74-76 master FX 1-4 / page 2
+  *   102-105 track volume   106-109 pan   110-113 mute   114-117 FX2 aux send   118 tape input level
++ *   90-92 master EQ low / mid / high (mixer T2; the OP-1 field's numbers. EQ amount has no word of its own: not mapped)
+  * Sound targets: the CC (sequencer thread, du_rx_poll) stores the value and queues the private key event 0x3F / 0xA5
+  * (kennel/kn_midi.c, shared with op1_param_set); the KeyHandler thread (key_event_hook -> kn_param_key -> kn_mx_apply)
+  * writes the word and calls the setter, as the controllers' on_knob do:
+@@ -18,9 +19,11 @@
+  *     (type 0xFF801754, if 0x0196725C); LFO 0xFF801644 (type 0xFF8013A4, if 0x0196724C)
+  *   master FX 0xFF8016C4 (type 0xFF801090, on [0x01AAAC40]), marked for saving through the master controller
+  *     0x01AAD608's saveable (+8) 0x0193EF3C, as its knobs do
++ *   master EQ 0xFF8017CC + k (k = 0..2: low, mid, high; the words the L1 master EQ and the EQ screen read), range
++ *     MIX_RANGE(8 + k) (0xFF8018FC + k * 6), written straight into the live words as the track volumes
+  * Skipped: linked start / end knobs (synth range mode 2 / 3; drum pad knobs 2 / 3 of sample kits), LFO knobs whose
+  * range step is 0 (not used by the type), the quad LFO (packed words), LFO type 5 knob 4 / type 6 knob 1 (coarse
+- * wrap), page 2 of stock engines / FX, targets that are off. Mixer / tape values go straight into the live words.
++ * wrap), page 2 of stock engines / FX, targets that are off. Mixer / EQ / tape values go straight into the live words.
+  * Page-2 words are written linearly (engines 1..32767, 0 = unset; FX 0..32767): a stepped page-2 knob
+  * (OP1_PRESS_PAGE_STEPS) reads its step from the word ((word * n) >> 15), so CC 0..127 covers its steps evenly.
+  * Ported from op1r-src e8cce4f (op1r 49-51) midi/mx.c, GPL, pcppcp and contributors (PROVENANCE.md). Kennel changes:
+@@ -36,7 +39,7 @@
+     { KN_MX_SE, 7, 12, 16 }, { KN_MX_SV, 4, 20, 0 }, { KN_MX_SL, 8, 24, 0 }, { KN_MX_SF, 7, 40, 44 },
+     { KN_MX_DE, 4, 33, 0 }, { KN_MX_DP, 1, 37, 0 }, { KN_MX_DF, 7, 48, 52 }, { KN_MX_DL, 8, 56, 0 },
+     { KN_MX_DV, 4, 78, 0 }, { KN_MX_MF, 7, 70, 74 }, { KN_MX_VOL, 4, 102, 0 }, { KN_MX_PAN, 4, 106, 0 },
+-    { KN_MX_MUTE, 4, 110, 0 }, { KN_MX_AUX, 4, 114, 0 }, { KN_MX_TAPE, 1, 118, 0 } };
++    { KN_MX_MUTE, 4, 110, 0 }, { KN_MX_AUX, 4, 114, 0 }, { KN_MX_TAPE, 1, 118, 0 }, { KN_MX_EQ, 3, 90, 0 } };
+ 
+ int kn_mx_group(int id, int *knob)
+ {
+@@ -90,11 +93,12 @@
+ static uint32_t irq_off(void) { uint32_t m; __asm__ volatile ("cli %0;" : "=d"(m)); return m; }
+ static void irq_on(uint32_t m) { __asm__ volatile ("sti %0;" : : "d"(m)); }
+ 
+-/* ---- mixer / tape: live words, any thread (as the mixer and tape encoders through 0x01A1DE68) ---- */
+-#define MIX_RANGE(i)  ((const volatile int16_t *)0xFF8018CC + (i) * 3)   /* vol 0..3, pan 4..7: {min, max, step} */
++/* ---- mixer / EQ / tape: live words, any thread (as the mixer and tape encoders through 0x01A1DE68) ---- */
++#define MIX_RANGE(i)  ((const volatile int16_t *)0xFF8018CC + (i) * 3)   /* vol 0..3, pan 4..7, EQ 8..10: {min, max, step} */
+ #define TAPE_RANGE    ((const volatile int16_t *)0x01DE56F8 + 3 * 3)
+ #define VOL(t)        ((volatile int16_t *)0xFF801928 + (t))
+ #define PAN(t)        ((volatile int16_t *)0xFF801930 + (t))
++#define EQ(k)         ((volatile int16_t *)0xFF8017CC + (k))             /* master EQ low / mid / high (mixer T2) */
+ #define MUTE(t)       ((volatile uint8_t *)0xFF8010A0 + (t))
+ #define TAPE_IN       (*(volatile int16_t *)0x01B4EF6E)
+ static void mix_set(int g, int t, int v)
+@@ -105,6 +109,7 @@
+         int p = (v - 64) * 0x4000 / 63;                     /* stock pan range -0x4000..0x4000, 64 = centre */
+         if (r[1] > r[0]) *PAN(t) = (int16_t)(p < r[0] ? r[0] : p > r[1] ? r[1] : p);
+     } else if (g == KN_MX_MUTE) { *MUTE(t) = v >= 64; ((void (*)(void))0x01967ED0)(); }   /* Core::update_mutes */
++    else if (g == KN_MX_EQ) { const volatile int16_t *r = MIX_RANGE(8 + t); if (r[1] > r[0]) *EQ(t) = (int16_t)(r[0] + (r[1] - r[0]) * v / 127); }
+     else { const volatile int16_t *r = TAPE_RANGE; if (r[1] > r[0]) TAPE_IN = (int16_t)(r[0] + (r[1] - r[0]) * v / 127); }
+ }
+ static int mix_get(int g, int t)
+@@ -112,6 +117,7 @@
+     if (g == KN_MX_VOL) { const volatile int16_t *r = MIX_RANGE(t); int16_t rg[2] = { r[0], r[1] }; return kn_mx_unscale(rg, *VOL(t)); }
+     if (g == KN_MX_PAN) { int v = *PAN(t) * 63 / 0x4000 + 64; return v < 0 ? 0 : v > 127 ? 127 : v; }
+     if (g == KN_MX_MUTE) return *MUTE(t) ? 127 : 0;
++    if (g == KN_MX_EQ) { const volatile int16_t *r = MIX_RANGE(8 + t); int16_t rg[2] = { r[0], r[1] }; return kn_mx_unscale(rg, *EQ(t)); }
+     const volatile int16_t *r = TAPE_RANGE; int16_t rg[2] = { r[0], r[1] }; return kn_mx_unscale(rg, TAPE_IN);
+ }
+ 
