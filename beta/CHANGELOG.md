@@ -114,6 +114,9 @@ Settings and system:
 
 - [Shortcuts](https://hundekraft.github.io/op1-workshop/manual.html#shortcuts): choose other keys for undo, the clip editor, punch-in, the preset list and more in the workshop. Includes a layout after nfpafk's idea. (Hundekraft)
 - Letting go early when you delete a preset always cancels now. Once in a while a short push could still delete it.
+- [The crash screen](https://hundekraft.github.io/op1-workshop/manual.html#troubleshooting) listens to the power switch too, so you can switch off with the USB cable in. The OP-1 restarts by itself if the keys stop working there.
+- Switched off with a charger or computer plugged in, the OP-1 starts again when you switch it back on. Some units stayed off until you pulled the cable, on stock firmware too.
+- [Metronome](https://hundekraft.github.io/op1-workshop/manual.html#count-in): push orange on the tempo screen to mute it, and push again to bring it back at the same level.
 - ENCODER STEP (was PICKER STEP, on the KEYS page) now covers stepped knobs too: 1, 2 or 4 clicks a step, or STOCK, the OP-1's own feel, which is the default. [Settings](https://hundekraft.github.io/op1-workshop/manual.html#settings).
 - OUTPUT on the AUDIO page: STEREO or MONO folds the line and headphone output to mono. USB stays stereo.
 - USB AUDIO is MASTER ONLY, TRACKS PRE, TRACKS POST, TRACKS MONO or OP-LAB; the TRACKS FROM row is gone. TRACKS MONO sends the four tape tracks on four stereo pairs with no master, so a TP-7 records them as four tracks and a TX-6 mixes them on four faders; it applies at the next start. The idea is nfpafk's. OP-LAB gives the MIDI-only USB layout TE's OP-lab expects and applies at the next start, with no USB audio. [USB output](https://hundekraft.github.io/op1-workshop/manual.html#usb). (op1r)

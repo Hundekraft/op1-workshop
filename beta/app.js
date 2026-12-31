@@ -7,15 +7,15 @@ import {coreRoute, runningRelease} from './core-route.js?v=3.1-core-patch-202611
 import {initStartClean} from './backup.js?v=3.4-ux-20261230';                         // Start clean: steps and the disk-mode backup
 import {showPlan, claimText} from './plugin-plan.js?v=3.4-presetauto-20261228';                       // kennel OP-1, same core: single plugin files
 import {resolveConflicts} from './conflicts.js';
-import {showInventory} from './inventory-debug.js?v=3.4-b31-20261230';           // ?push only: what a kennel OP-1 has installed
-import {CATEGORIES, TYPES, MAKER_PILLS} from './categories.js?v=3.4-b31-20261230';                  // the front page: what's in a build, by category
+import {showInventory} from './inventory-debug.js?v=3.4-b32-20261231';           // ?push only: what a kennel OP-1 has installed
+import {CATEGORIES, TYPES, MAKER_PILLS} from './categories.js?v=3.4-b32-20261231';                  // the front page: what's in a build, by category
 import {SUPPORT} from './creators.js?v=3.4-cups-20261223';                                // creators' own support links: a cup after their name
 import {initPresets, packPresets, removedSynths, goingPresets} from './presets.js?v=3.4-ux-20261230';                 // presets on the OP-1 (list, add, replace, delete; no restart)
-import {initWavFiles} from './hits-files.js?v=3.4-b31-20261230';                // a .wav as an Amp cabinet IR (.cab, user/amp/) or a HITS pad's sample (user/hits/), sent from the presets section (applied at the restart)
-import {initSclFiles} from './scl-files.js?v=3.4-b31-20261230';           // TUNER's Scala scales (.scl) to user/tuner/ (applied at the restart)
-import {initVirus} from './virus-banks.js?v=3.4-b31-20261230';             // Virus patches (.syx, .mid) as INFEKT presets, in the Presets section's files list
-import {initDxBanks} from './dx-banks.js?v=3.4-b31-20261230';               // DX voice banks (.syx) to user/dx/ (applied at the restart)
-import {checkOwnFile, opusRecords, opusArena, cpuPercent, OPUS_STATE, opmodPath} from './opus.js?v=3.4-b31-20261230';   // Opus plugin files (.opmod) in Your plugins, to opus/ (the plugin bridge)
+import {initWavFiles} from './hits-files.js?v=3.4-b32-20261231';                // a .wav as an Amp cabinet IR (.cab, user/amp/) or a HITS pad's sample (user/hits/), sent from the presets section (applied at the restart)
+import {initSclFiles} from './scl-files.js?v=3.4-b32-20261231';           // TUNER's Scala scales (.scl) to user/tuner/ (applied at the restart)
+import {initVirus} from './virus-banks.js?v=3.4-b32-20261231';             // Virus patches (.syx, .mid) as INFEKT presets, in the Presets section's files list
+import {initDxBanks} from './dx-banks.js?v=3.4-b32-20261231';               // DX voice banks (.syx) to user/dx/ (applied at the restart)
+import {checkOwnFile, opusRecords, opusArena, cpuPercent, OPUS_STATE, opmodPath} from './opus.js?v=3.4-b32-20261231';   // Opus plugin files (.opmod) in Your plugins, to opus/ (the plugin bridge)
 import {obtainPlugin, keptPlugin, cardPlugins, plugKey, hostName} from './oplug1.js?v=3.4-tarot-20261204';   // oplug1.dev plugins: cards whose tick fetches the file into Your plugins' files
 // DEFER_35: the one switch for what the owner held for 3.5 on this page (2026-11-29). true: no bundles (bundles.js isn't
 // loaded, Save choices / Load choices are back). The task hub, cable backup and Tape to your DAW are held by not

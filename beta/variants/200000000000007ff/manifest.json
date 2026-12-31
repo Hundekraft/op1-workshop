@@ -21,12 +21,12 @@
     "preset_cap": 1024
   },
   "release": {
-    "id": "eac78436400e4d48",
+    "id": "2752fcb3ff8e22d2",
     "product": {
       "name": "hundekraft",
-      "version": "3.4 beta 31",
-      "label": "hundekraft 3.4 beta 31",
-      "slug": "hundekraft-3.4-beta-31"
+      "version": "3.4 beta 32",
+      "label": "hundekraft 3.4 beta 32",
+      "slug": "hundekraft-3.4-beta-32"
     },
     "op1r_commit": "6b77bf3fe2a0a006dc79750b34c03c9ba8d8fe01",
     "experimental": true,
@@ -35,7 +35,7 @@
   "sizes": {
     "image_bytes": 0,
     "memory_bytes": 70728,
-    "plugin_arena_bytes": 8403588,
+    "plugin_arena_bytes": 8403780,
     "plugin_arena_estimate": 7684096,
     "plugin_arena_room": 6291456,
     "plugin_arena_foreign": 0,
@@ -47,11 +47,11 @@
     "plugin_decl_room": 1048576,
     "plugin_fx_lease_bytes": 1048576,
     "plugin_file_max": 1048576,
-    "plugin_file_bytes": 8639808,
+    "plugin_file_bytes": 8640104,
     "branding_bytes": 68,
     "branding_address": "0x1f37f00"
   },
-  "filename": "hundekraft-3.4-beta-31-200000000000007ff.op1",
+  "filename": "hundekraft-3.4-beta-32-200000000000007ff.op1",
   "presets": {
     "count": 500,
     "by_engine": {
@@ -2103,20 +2103,20 @@
   "patched_files": [
     {
       "path": "OP1_vdk.ldr",
-      "orig_sha256": "1ba659d3bee94239c50a2d8b786a9ab23bcffbce9a6aebd39df84f0971bc98c8",
-      "result_sha256": "90b882cd518b82df6279d591b98bc58b24e4a917550d429deefee01792d62ae5",
+      "orig_sha256": "cd77507db88d399583f9b7b360658e25f69b301fba8b1d86665c42339a63507d",
+      "result_sha256": "9d1f4ee12b49d0398d07f7327471456121f41cc95881eafdec9cd6ccecffc7d2",
       "ops": [
         {
           "op": "replace",
           "offset": 2,
-          "old": "7b",
-          "new": "df"
+          "old": "64",
+          "new": "c0"
         },
         {
           "op": "replace",
           "offset": 12,
-          "old": "68",
-          "new": "cc"
+          "old": "70",
+          "new": "d4"
         },
         {
           "op": "replace",
@@ -2228,9 +2228,9 @@
         },
         {
           "op": "insert",
-          "offset": 3053669,
+          "offset": 3054957,
           "blob": "OP1_vdk.ldr.insert.bin",
-          "sha256": "73f4fb76e311f57e66bf35b2846d210fd5f500716bd4fc6665e9442e3e34a2c9",
+          "sha256": "f0fc69192b861bfd6a611d46e0482614f2a506b178610520cc869804602f8df1",
           "size": 100
         }
       ]
@@ -2324,7 +2324,7 @@
     {
       "path": "content/countin.knl",
       "blob": "content_countin.knl",
-      "sha256": "6f976c22dcf918a7eab873e94c013a7552e4882886ef51399d2ee68758c8e81d",
+      "sha256": "b9c1571c9d000297d2168fbb17059cebea239651202298160c25b1ef32f7bd27",
       "template": "content/display/iter.svg"
     },
     {
@@ -2981,6 +2981,6 @@
     }
   ],
   "result": {
-    "tar_sha256": "bcea93611e23a48aaa6ec5c08ba3766f3ecfc824e6fc3f61017bb4e21b7855c0"
+    "tar_sha256": "3801c073c78b720650c3e0f87dd54a997fd5731fb0042b6c37cf468ab391bf31"
   }
 }

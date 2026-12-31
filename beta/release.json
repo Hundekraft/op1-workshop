@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "release": {
-    "id": "eac78436400e4d48",
+    "id": "2752fcb3ff8e22d2",
     "product": {
       "name": "hundekraft",
-      "version": "3.4 beta 31",
-      "label": "hundekraft 3.4 beta 31",
-      "slug": "hundekraft-3.4-beta-31"
+      "version": "3.4 beta 32",
+      "label": "hundekraft 3.4 beta 32",
+      "slug": "hundekraft-3.4-beta-32"
     },
     "op1r_commit": "6b77bf3fe2a0a006dc79750b34c03c9ba8d8fe01",
     "experimental": true,
@@ -1967,14 +1967,14 @@
   },
   "devupd": true,
   "runtime_sha256": "7039fa7fa1501a5a310c60c3a94faf8e8f40c707416de4ad055e5daf0fab8321",
-  "base_sha256": "e50eab76a81a9e7f7339e6796097935ca49fe77bd5933302dd5edff854e7ca30",
+  "base_sha256": "1f7dcf4ab2638b9c799b358ec4a1a9606c2681758995905cb2c9b78929f1fe87",
   "variants": {
     "200000000000007ff": {
-      "sha256": "6839aab804bfb0855984881fc25cbf8440f4d90173c6b07623ccbb31507bb04f",
+      "sha256": "9cd80bb1e81c47953efdaf225f8a3aabe8487f4072a580024560efc65e7eb74d",
       "sizes": {
         "image_bytes": 0,
         "memory_bytes": 70728,
-        "plugin_arena_bytes": 8403588,
+        "plugin_arena_bytes": 8403780,
         "plugin_arena_estimate": 7684096,
         "plugin_arena_room": 6291456,
         "plugin_arena_foreign": 0,
@@ -1986,7 +1986,7 @@
         "plugin_decl_room": 1048576,
         "plugin_fx_lease_bytes": 1048576,
         "plugin_file_max": 1048576,
-        "plugin_file_bytes": 8639808,
+        "plugin_file_bytes": 8640104,
         "branding_bytes": 68,
         "branding_address": "0x1f37f00"
       },
@@ -4040,8 +4040,8 @@
       },
       "core": {
         "start": 31457280,
-        "len": 778172,
-        "crc": 2111762649
+        "len": 779464,
+        "crc": 1940421738
       }
     }
   },
@@ -4259,12 +4259,13 @@
         "kind": "feature",
         "claims": [
           "tape.metro",
-          "shortcut:countin"
+          "shortcut:countin",
+          "key:tempo:red-push"
         ],
         "claimsKnown": true,
         "priority": 420,
         "source": "knl",
-        "arena": 10922,
+        "arena": 11106,
         "artCache": false,
         "settings": [
           {
@@ -4280,7 +4281,7 @@
           }
         ],
         "path": "content/countin.knl",
-        "packed": 9205
+        "packed": 9315
       },
       {
         "name": "cross",
@@ -6381,9 +6382,9 @@
   },
   "core": {
     "start": 31457280,
-    "len": 778172,
-    "crc": 2111762649
+    "len": 779464,
+    "crc": 1940421738
   },
   "plugin_max": 1048576,
-  "cores_sha256": "1ab1c82c37bf69532077bc54c6bfcd720eb5c57212fd01874c895114733f7752"
+  "cores_sha256": "f122d37e50c2a0fe19fd64a1a60c663d7a2edd4781779c79b81e84d6cf7b7e25"
 }
