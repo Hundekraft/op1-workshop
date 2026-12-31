@@ -91,6 +91,9 @@ Sequencers and tape:
 
 - [MIDI sequencer](https://hundekraft.github.io/op1-workshop/manual.html#midiseq-print): printing a track works when its first note is at the very start of the tape. The OP-1 said PRINT DIDN'T START before. After a print, the next track with notes is selected.
 - Tape markers are kept for each tape.
+- [Chord mode](https://hundekraft.github.io/op1-workshop/manual.html#chord): the colours 9TH, 6TH and DARK, which turns major chords minor, and a group of eight dark progressions.
+- [C64arp](https://hundekraft.github.io/op1-workshop/manual.html#c64arp): with chord mode on and the table OFF or RANDOM, one key plays its chord a note at a time.
+- [ARMED REC](https://hundekraft.github.io/op1-workshop/manual.html#settings-rows) in the TAPE topic of the settings: on KEY, a recording armed with [Shift] + [REC] starts at the first note you play.
 - [Grids](https://hundekraft.github.io/op1-workshop/manual.html#grids) has chaos and accent for each part; [Shift] + the red push links all three.
 - In a list you opened with [Shift] + a key, [Shift] + the same key closes it and puts back what was loaded when you opened it.
 - Muting a track while the tape plays ([Shift] + [T1] to [T4]), holding a track key, and MEMO 1 and 2 no longer click. The OP-1 changed the track volume in steps, on stock firmware too; it now glides. MEMO on the mixer's EQ, master effect and drive pages glides too, so it no longer clicks there.
@@ -109,6 +112,8 @@ Sequencers and tape:
 
 Settings and system:
 
+- [Shortcuts](https://hundekraft.github.io/op1-workshop/manual.html#shortcuts): choose other keys for undo, the clip editor, punch-in, the preset list and more in the workshop. Includes a layout after nfpafk's idea. (Hundekraft)
+- Letting go early when you delete a preset always cancels now. Once in a while a short push could still delete it.
 - ENCODER STEP (was PICKER STEP, on the KEYS page) now covers stepped knobs too: 1, 2 or 4 clicks a step, or STOCK, the OP-1's own feel, which is the default. [Settings](https://hundekraft.github.io/op1-workshop/manual.html#settings).
 - OUTPUT on the AUDIO page: STEREO or MONO folds the line and headphone output to mono. USB stays stereo.
 - USB AUDIO is MASTER ONLY, TRACKS PRE, TRACKS POST, TRACKS MONO or OP-LAB; the TRACKS FROM row is gone. TRACKS MONO sends the four tape tracks on four stereo pairs with no master, so a TP-7 records them as four tracks and a TX-6 mixes them on four faders; it applies at the next start. The idea is nfpafk's. OP-LAB gives the MIDI-only USB layout TE's OP-lab expects and applies at the next start, with no USB audio. [USB output](https://hundekraft.github.io/op1-workshop/manual.html#usb). (op1r)

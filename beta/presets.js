@@ -5,12 +5,13 @@
 // FX presets (.json, HELLO byte 5 bit 32) go the same live way: presets/fx/<fx type>/<name>.json; with bit 4 too the LFO
 // and sequencer presets: presets/lfo/<lfo type>/, presets/seq-synth/<sequencer>/ and presets/seq-drum/<sequencer>/.
 // Copyright (C) 2026 Hundekraft. GPL-3.0-or-later.
-import {push, session, presetPath, fxPresetPath, morePresetPath, PRESET_BATCH, PRESET_FOLDER, PRESET_NAME, PRESET_RESULT, DX_NAME, DX_MAX_BANKS, SCL_NAME, SCL_MAX_FILES, CAB_NAME, CAB_MAX_FILES} from './op1push.js?v=3.4-screens-20261229';
-import {bankName} from './dx-banks.js?v=3.4-songs-20261228';
-import {sclName} from './scl-files.js?v=3.4-songs-20261228';
-import {cabName, curveSvg} from './cab-files.js?v=3.4-songs-20261228';
-import {padSelect, isHitsKey, hitsName} from './hits-files.js?v=3.4-songs-20261228';
-import {virusRows, refusedText} from './virus-banks.js?v=3.4-songs-20261228';
+import {push, session, presetPath, fxPresetPath, morePresetPath, PRESET_BATCH, PRESET_FOLDER, PRESET_NAME, PRESET_RESULT, DX_NAME, DX_MAX_BANKS, SCL_NAME, SCL_MAX_FILES, CAB_NAME, CAB_MAX_FILES} from './op1push.js?v=3.4-shortcuts-20261230';
+import {bankName} from './dx-banks.js?v=3.4-b31-20261230';
+import {sclName} from './scl-files.js?v=3.4-b31-20261230';
+import {cabName, curveSvg} from './cab-files.js?v=3.4-b31-20261230';
+import {padSelect, isHitsKey, hitsName} from './hits-files.js?v=3.4-b31-20261230';
+import {keepFocus, returnFocus} from './focus.js?v=3.4-ux-20261230';
+import {virusRows, refusedText} from './virus-banks.js?v=3.4-b31-20261230';
 
 // a name the OP-1 accepts over USB: lower case, a-z 0-9 space _ -, no space at the ends, at most `max` characters
 export function usbName(s, max = PRESET_NAME) {
@@ -277,8 +278,9 @@ const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 // dx: the DX banks controller (dx-banks.js initDxBanks), or null; scl: the Scala files controller (scl-files.js initSclFiles), or null
 // cab: the .wav lane's controller (hits-files.js initWavFiles), or null: a .wav becomes an Amp cabinet IR (user/amp/*.cab) or a HITS pad's sample (user/hits/NN_*.wav)
 // virus: the Virus patch controller (virus-banks.js initVirus), or null; with the INFEKT synth on the OP-1 the files list also takes Virus patches (.syx, .mid)
+// takeSong: file => true when the MIDI songs panel opened it, or null; a .mid without Virus patches goes there
 // addPlugins: files => {added: [names], errors: [text]} | null, or null: a .knl, .op1p or .opmod dropped here goes to Your plugins (app.js addOwn), never into a push of this file
-export function initPresets({withDevice, openDevice, pack = async () => null, dx = null, scl = null, cab = null, virus = null, addPlugins = null, log = () => {}}) {
+export function initPresets({withDevice, openDevice, pack = async () => null, dx = null, scl = null, cab = null, virus = null, addPlugins = null, takeSong = null, log = () => {}}) {
   const state = {device: [], counts: null, adds: [], plugins: [], installed: [], marked: new Set(), results: [], release: null, releaseNote: '', off: new Set(), loadingRelease: 0, open: new Set(), sending: false};
   const status = (text, error = false) => { $('presets-status').textContent = text; $('presets-status').classList.toggle('error', error); };
   const onDevice = p => state.device.some(d => key(d) === key(p));
@@ -294,9 +296,9 @@ export function initPresets({withDevice, openDevice, pack = async () => null, dx
   const hasFx = () => !!state.fxPresets;                          // this OP-1 takes FX presets (HELLO byte 5 bit 32)
   const hasMore = () => !!state.morePresets;                      // and LFO and sequencer presets (bit 4 too)
   // the select-all box in a group's header: checked when every row is marked, mixed when some are
-  const groupBox = (g, rows, isMarked, off = false) => {
+  const groupBox = (g, rows, isMarked, off = false, title = g) => {
     const st = groupState(rows, isMarked);
-    return `<input type="checkbox" data-group="${esc(g)}" aria-label="Select all in ${esc(g)}"${st === 'all' ? ' checked' : ''}${st === 'some' ? ' data-mixed' : ''}${!rows.length || off ? ' disabled' : ''}>`;
+    return `<input type="checkbox" data-group="${esc(g)}" aria-label="Select all in ${esc(title)}"${st === 'all' ? ' checked' : ''}${st === 'some' ? ' data-mixed' : ''}${!rows.length || off ? ' disabled' : ''}>`;
   };
   const aifOk = p => p.info && (p.kind === 'fx' ? hasFx() && fxPresetPath(devicePath(p)) : isJsonKind(p.kind) ? hasMore() && morePresetPath(devicePath(p)) :
     presetPath(devicePath(p)));
@@ -311,7 +313,12 @@ export function initPresets({withDevice, openDevice, pack = async () => null, dx
     return {picked, ...planPack(picked, state.device, {replace: $('presets-pack-replace').checked})};
   };
 
+  // every list here is drawn again on a change: the keyboard stays where it was
   function render() {
+    const list = ['presets-list', 'presets-adds', 'presets-release-list'].map($).find(l => l.contains?.(globalThis.document?.activeElement));
+    if (list) keepFocus(list, draw, $('presets-files')); else draw();
+  }
+  function draw() {
     const c = state.counts, busy = !!state.busy;
     $('presets-counts').textContent = !c ? '' : countsText(c, state.device);
     const groups = new Map();
@@ -321,20 +328,17 @@ export function initPresets({withDevice, openDevice, pack = async () => null, dx
       groups.get(g).push(p);
     }
     const banks = hasDx() ? dx.sent() : [];
-    const bankGroup = !hasDx() ? '' : `<li><details data-g="dx"${state.open.has('dx') ? ' open' : ''}><summary>DX banks <span>${banks.length}</span>${groupBox('dx', banks, n => dx.marked().has(n), busy)}</summary>` +
-      (banks.length ? `<p class="presets-note">Sent from this browser. The OP–1 can’t list its banks.</p><ul>${banks.map(n =>
-        `<li><label><input type="checkbox" data-dx="${esc(n)}"${dx.marked().has(n) ? ' checked' : ''}${busy ? ' disabled' : ''}> ${esc(n)}</label></li>`).join('')}</ul>` :
-        '<p class="presets-note">None sent from this browser yet.</p>') + '</details></li>';
+    const bankGroup = !banks.length ? '' : `<li><details data-g="dx"${state.open.has('dx') ? ' open' : ''}><summary>DX banks <span>${banks.length}</span>${groupBox('dx', banks, n => dx.marked().has(n), busy, 'DX banks')}</summary>` +
+      `<p class="presets-note">Sent from this browser. The OP–1 can’t list its banks.</p><ul>${banks.map(n =>
+        `<li><label><input type="checkbox" data-dx="${esc(n)}"${dx.marked().has(n) ? ' checked' : ''}${busy ? ' disabled' : ''}> ${esc(n)}</label></li>`).join('')}</ul>` + '</details></li>';
     const scales = hasScl() ? scl.sent() : [];
-    const sclGroup = !hasScl() ? '' : `<li><details data-g="scl"${state.open.has('scl') ? ' open' : ''}><summary>Scales <span>${scales.length}</span>${groupBox('scl', scales, n => scl.marked().has(n), busy)}</summary>` +
-      (scales.length ? `<p class="presets-note">Sent from this browser. The OP–1 can’t list its scales.</p><ul>${scales.map(n =>
-        `<li><label><input type="checkbox" data-scl="${esc(n)}"${scl.marked().has(n) ? ' checked' : ''}${busy ? ' disabled' : ''}> ${esc(n)}</label></li>`).join('')}</ul>` :
-        '<p class="presets-note">None sent from this browser yet.</p>') + '</details></li>';
+    const sclGroup = !scales.length ? '' : `<li><details data-g="scl"${state.open.has('scl') ? ' open' : ''}><summary>Scales <span>${scales.length}</span>${groupBox('scl', scales, n => scl.marked().has(n), busy, 'Scales')}</summary>` +
+      `<p class="presets-note">Sent from this browser. The OP–1 can’t list its scales.</p><ul>${scales.map(n =>
+        `<li><label><input type="checkbox" data-scl="${esc(n)}"${scl.marked().has(n) ? ' checked' : ''}${busy ? ' disabled' : ''}> ${esc(n)}</label></li>`).join('')}</ul>` + '</details></li>';
     const cabs = hasCab() ? cab.sent() : [];
-    const cabGroup = !hasCab() ? '' : `<li><details data-g="cab"${state.open.has('cab') ? ' open' : ''}><summary>${cab.title()} <span>${cabs.length}</span>${groupBox('cab', cabs, n => cab.marked().has(n), busy)}</summary>` +
-      (cabs.length ? `<p class="presets-note">Sent from this browser. The OP–1 can’t list them.</p><ul>${cabs.map(n =>
-        `<li><label><input type="checkbox" data-cab="${esc(n)}"${cab.marked().has(n) ? ' checked' : ''}${busy ? ' disabled' : ''}> ${esc(cab.label(n))}</label></li>`).join('')}</ul>` :
-        '<p class="presets-note">None sent from this browser yet.</p>') + '</details></li>';
+    const cabGroup = !cabs.length ? '' : `<li><details data-g="cab"${state.open.has('cab') ? ' open' : ''}><summary>${cab.title()} <span>${cabs.length}</span>${groupBox('cab', cabs, n => cab.marked().has(n), busy, cab.title())}</summary>` +
+      `<p class="presets-note">Sent from this browser. The OP–1 can’t list them.</p><ul>${cabs.map(n =>
+        `<li><label><input type="checkbox" data-cab="${esc(n)}"${cab.marked().has(n) ? ' checked' : ''}${busy ? ' disabled' : ''}> ${esc(cab.label(n))}</label></li>`).join('')}</ul>` + '</details></li>';
     const pluginGroup = !state.installed.length ? '' : `<li><details data-g="plugins"${state.open.has('plugins') ? ' open' : ''}><summary>Plugins <span>${state.installed.length}</span></summary>` +
       `<p class="presets-note">Add or remove plugins in <a href="#own">Your plugins</a>.</p><ul>${state.installed.map(r => `<li>${esc(r.name || r.path)}${r.kind ? ` <small>${esc(r.kind)}</small>` : ''}</li>`).join('')}</ul></details></li>`;
     $('presets-list').innerHTML = [...groups].sort(([a], [b]) => a.localeCompare(b)).map(([g, ps]) =>
@@ -358,7 +362,7 @@ export function initPresets({withDevice, openDevice, pack = async () => null, dx
     $('presets-pack-send').textContent = state.release && eng.length ? `Send ${plural(plan.send.length, 'preset')}` : 'Send presets';
 
     // the outbox: what this OP–1 takes, then the queue
-    $('presets-files').accept = '.aif,.aiff' + (hasFx() ? ',.json' : '') + (hasDx() || hasVirus() ? ',.syx' : '') + (hasVirus() ? ',.mid,.midi' : '') + (hasScl() ? ',.scl' : '') + (hasCab() ? ',.wav' : '') + (addPlugins ? ',.knl,.op1p,.opmod' : '');
+    $('presets-files').accept = '.aif,.aiff' + (hasFx() ? ',.json' : '') + (hasDx() || hasVirus() ? ',.syx' : '') + (hasVirus() || takeSong ? ',.mid,.midi' : '') + (hasScl() ? ',.scl' : '') + (hasCab() ? ',.wav' : '') + (addPlugins ? ',.knl,.op1p,.opmod' : '');
     const kinds = [['Presets and kits', '.aif'], ...(hasFx() ? [[hasMore() ? 'FX, LFO and sequencer presets' : 'FX presets', '.json']] : []), ...(hasDx() ? [['DX banks', '.syx']] : []), ...(hasVirus() ? [['Virus patches', '.syx .mid']] : []), ...(hasScl() ? [['Scales', '.scl']] : []),
       ...(hasCab() ? [[cab.title(), '.wav']] : []), ...(addPlugins ? [['Plugins', '.knl .op1p .opmod']] : [])];
     $('presets-types').innerHTML = kinds.map(([n, ext]) => `<li class="chip">${n} <small>${ext}</small></li>`).join('');
@@ -408,7 +412,8 @@ export function initPresets({withDevice, openDevice, pack = async () => null, dx
     // the bar: one button for what is queued and what is ticked
     const nDel = state.marked.size + dxMarked().length + sclMarked().length + cabMarked().length, nAdd = sendable.length;
     const restartLane = sendable.some(p => p.kind === 'dx' || p.kind === 'scl' || p.kind === 'cab') || dxMarked().length + sclMarked().length + cabMarked().length > 0;
-    $('presets-bar-text').textContent = !nAdd && !nDel ? (state.plugins.length ? 'Nothing to send here. Plugins go with the next update.' : 'Nothing to send or remove yet.') :
+    $('presets-bar').hidden = !nAdd && !nDel;
+    $('presets-bar-text').textContent = !nAdd && !nDel ? '' :
       `${[nAdd && `${nAdd} to send`, nDel && `${nDel} to remove`].filter(Boolean).join(', ')}.${restartLane ? ' One restart at the end: press T1 when it asks.' : ''}${state.plugins.length ? ' Plugins go with the next update.' : ''}`;
     $('presets-send').disabled = busy || (!nAdd && !nDel) || dxPlan.tooMany || sclPlan.tooMany || cabPlan.tooMany || (room != null && newVirus > room);
     $('presets-send').textContent = nAdd && nDel ? 'Send and remove' : nDel ? `Remove ${nDel}` : nAdd ? `Send ${nAdd}` : 'Send';
@@ -462,6 +467,7 @@ export function initPresets({withDevice, openDevice, pack = async () => null, dx
     await withDevice(async () => {
       let port, liveNote = '', lastResults = [], restartPending = null;
       state.results = []; state.busy = true; state.sending = true;
+      $('presets-progress').hidden = false; $('presets-drop').scrollIntoView?.({block: 'nearest'});   // progress and result stand under the drop box
       try {
         port = await openDevice();
         const hello = await session(port, {log}).hello();
@@ -521,6 +527,8 @@ export function initPresets({withDevice, openDevice, pack = async () => null, dx
   }
 
   async function addFiles(files) {
+    state.results = []; status('');                                 // what an earlier send or drop said
+    const songs = [];
     const refused = [], refusedScl = [], refusedCab = [], refusedVirus = [], refusedFx = [], refusedMore = [], virusMsgs = [], badAif = [], plugs = [];
     for (const f of files) {
       if (/\.(knl|op1p|opmod)$/i.test(f.name)) { plugs.push(f); continue; }              // plugins are not part of this push: Your plugins takes them
@@ -546,9 +554,10 @@ export function initPresets({withDevice, openDevice, pack = async () => null, dx
       if (isSyx || /\.midi?$/i.test(f.name)) {
         const raw = new Uint8Array(await f.arrayBuffer());
         if (isVirusFile(raw)) {                                          // a Virus patch file: INFEKT's, by what's in it (a .syx may be a DX bank)
-          if (!hasVirus()) { refusedVirus.push(f.name); continue; }
           const taken = new Set(state.adds.filter(p => p.kind === 'synth').map(p => `${p.folder}/${p.name}`));
           const v = virusRows(raw, f.name, {usbName, usbFolder}, taken);
+          if (!isSyx && takeSong && !v.rows.length && !v.refused.length) { songs.push(f); continue; }   // a normal song
+          if (!hasVirus()) { refusedVirus.push(f.name); continue; }
           state.adds.push(...v.rows);
           if (v.refused.length) virusMsgs.push(refusedText(f.name, v.refused));
           else if (!v.rows.length) virusMsgs.push(`${f.name}: no Virus patches in it.`);
@@ -584,7 +593,12 @@ export function initPresets({withDevice, openDevice, pack = async () => null, dx
     if (refusedFx.length) msgs.push(`${refusedFx.length === 1 ? refusedFx[0] : `${refusedFx.length} .json files`} not added. This OP–1 can’t take FX presets over USB yet.`);
     if (refusedScl.length) msgs.push(`${refusedScl.length === 1 ? refusedScl[0] : `${refusedScl.length} .scl files`} not added. This OP–1 can’t take scales over USB yet.`);
     if (refusedCab.length) msgs.push(`${refusedCab.length === 1 ? refusedCab[0] : `${refusedCab.length} .wav files`} not added. This OP–1 can’t take Amp cabs or HITS samples over USB yet.`);
+    // the first song opens in the MIDI songs panel; the others, or one that would replace a song open there, are named here
+    const left = [];
+    for (const f of songs) if (!await takeSong(f)) left.push(f.name);
+    if (left.length) msgs.push(left.length === 1 ? `${left[0]} is a song. Drop it under` : `${left.join(', ')} are songs. Drop them one at a time under`);
     if (msgs.length) status(msgs.join(' '), true);
+    if (left.length) { const a = document.createElement('a'); a.href = '#midi-songs'; a.textContent = 'MIDI songs'; $('presets-status').append(' ', a, '.'); }
     render();
   }
   $('presets-files').addEventListener('change', async e => { await addFiles([...e.target.files]); e.target.value = ''; });
@@ -592,7 +606,7 @@ export function initPresets({withDevice, openDevice, pack = async () => null, dx
   $('presets-drop').addEventListener('dragleave', () => $('presets-drop').classList.toggle('dragover', false));
   $('presets-drop').addEventListener('drop', e => { e.preventDefault(); $('presets-drop').classList.toggle('dragover', false); addFiles([...e.dataTransfer.files]); });
   // while the section shows, a file dropped anywhere on the page goes to the outbox (not on another file box)
-  const wanted = e => !$('presets-device').hidden && [...(e.dataTransfer?.types || [])].includes('Files') && !e.target?.closest?.('input[type=file], #own-drop, #presets-drop, .blink');
+  const wanted = e => !$('presets-device').hidden && [...(e.dataTransfer?.types || [])].includes('Files') && !e.target?.closest?.('input[type=file], #own-drop, #presets-drop, #midi-songs, .blink');
   document.addEventListener?.('dragover', e => { if (wanted(e)) { e.preventDefault(); $('presets-drop').classList.toggle('dragover', true); } });
   document.addEventListener?.('dragleave', e => { if (!e.relatedTarget) $('presets-drop').classList.toggle('dragover', false); });
   document.addEventListener?.('drop', e => { if (!wanted(e)) return; e.preventDefault(); $('presets-drop').classList.toggle('dragover', false); addFiles([...e.dataTransfer.files]); });

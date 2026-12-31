@@ -3,7 +3,7 @@
 // restart (op1push.js songPath, kennel docs/inventory.md "MIDI songs"). Also the songs on a connected OP-1.
 // The panel stands outside the build form on purpose: its fields are no part of the build.
 // Copyright (C) 2026 Hundekraft. GPL-3.0-or-later.
-import {push, session, PRESET_RESULT} from './op1push.js?v=3.4-screens-20261229';
+import {push, session, PRESET_RESULT} from './op1push.js?v=3.4-shortcuts-20261230';
 import {parseMidi, mainTempo, bpmText, clock, bars, lastBarThatFits, place, songLength, suggest, encodeSong, songNames, plainText, noteName, timeText,
   MidiError, RATE, TAPE, NAME_MAX, PART_MAX} from './midi-songs.js?v=3.4-songs-20261228';
 
@@ -137,7 +137,7 @@ function drawRoll(canvas, notes, length, lines) {
 export function initSongs({withDevice, openDevice, log = () => {}, doc = document}) {
   const $ = id => doc.getElementById(id), root = $('midi-songs');
   const s = {midi: null, name: '', tracks: [[], [], [], []], steady: true, from: 1, to: 0, tooLong: false, solo: -1, mute: [false, false, false, false],
-             placed: [[], [], [], []], length: 0, songs: null, open: '.', sw: '', capable: null, busy: false, sure: null, sent: ''};
+             placed: [[], [], [], []], length: 0, songs: null, open: '.', sw: '', capable: null, busy: false, sure: null, sent: '', sentFile: ''};
   const status = (text, error = false) => { $('songs-status').textContent = text; $('songs-status').classList.toggle('error', error); };
   const part = id => s.midi.parts.find(p => p.id === id);
   const label = id => part(id).name;
@@ -282,7 +282,7 @@ export function initSongs({withDevice, openDevice, log = () => {}, doc = documen
     if (code !== 1 && code !== 2) { status(`${name} didn’t go in: ${PRESET_RESULT[code] || 'no answer'}.`, true); return; }
     player.stop();
     await load(port);
-    s.midi = null; s.sent = name;
+    s.midi = null; s.sent = name; s.sentFile = file;
     $('songs-done-name').textContent = `${name} is on your OP–1.`;
     $('songs-switch').hidden = s.sw !== 'off';
     status('');
@@ -293,6 +293,7 @@ export function initSongs({withDevice, openDevice, log = () => {}, doc = documen
     status('Deleting…');
     const code = await changeSong(port, {file}, {log});
     await load(port);
+    if ((code === 3 || code === 4) && file === s.sentFile) s.sent = s.sentFile = '';   // no longer “is on your OP–1”
     status(code === 3 || code === 4 ? `${name} is deleted.` : `${name} wasn’t deleted: ${PRESET_RESULT[code] || 'no answer'}.`, code !== 3 && code !== 4);
   });
 
@@ -348,6 +349,13 @@ export function initSongs({withDevice, openDevice, log = () => {}, doc = documen
   render();
   return {
     take, state: s,
+    // a file from the Presets section's drop box: opened here and brought into view; false when a song is open already
+    open: async file => {
+      if (s.midi || s.busy) return false;
+      await take(file);
+      root.scrollIntoView({block: 'start'}); $('songs-title').focus({preventScroll: true});
+      return true;
+    },
     // on connect: the songs on the OP-1, or that it needs an update first
     connected: async port => { try { await load(port); } catch (e) { log(`midi songs: ${e.message}`); } renderList(); },
   };

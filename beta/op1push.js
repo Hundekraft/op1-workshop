@@ -121,6 +121,8 @@ export const hitsPath = p => /^user\/hits\/0[1-6]_[a-z0-9_-]{1,13}\.wav$/.test(p
 // user/songs/<name>.mseq, name 1..13 of a-z 0-9 _ -, 4 KB plus 0..2048 slots of 512 bytes (midi-songs.js encodeSong). Sent
 // and deleted live with PRESET_APPLY, no restart; the song the MIDI sequencer has open is refused. PRESET_LIST what 8 lists them.
 export const CAP3_SONGS = 2, SONG_FILE = 13;
+// The shortcuts (HELLO byte 6 bit value 4; kennel docs/inventory.md "Shortcuts"): one message, read or set (shortcuts.js)
+export const SHORTCUTS = 21, CAP3_SHORTCUTS = 4;
 export const songPath = p => /^user\/songs\/[a-z0-9_-]{1,13}\.mseq$/.test(p || '') && !/te-boot|te_boot|teboot/.test(p);
 // The plugin bridge (kennel synth_sdk/opus, HELLO capability 128): Opus plugin files the user picks go to
 // opus/<name>.opmod (kn_foreign_path_ok: name 1..33 of a-z 0-9 _ -); a DELETE of that path removes one. Both are
@@ -659,7 +661,8 @@ export function session(port, {timeoutMs = 3000, tries = 5, log = () => {}, sign
                  compress: !!(caps2 & CAP2_COMPRESS), fxPresets: !!(caps2 & CAP2_FX_PRESETS),
                  morePresets: !!(caps2 & CAP2_FX_PRESETS) && !!(caps2 & CAP2_MORE_PRESETS),
                  read: !!((r[3].length > 6 ? r[3][6] : 0) & CAP3_READ),
-                 songs: !!((r[3].length > 6 ? r[3][6] : 0) & CAP3_SONGS)};
+                 songs: !!((r[3].length > 6 ? r[3][6] : 0) & CAP3_SONGS),
+                 shortcuts: !!((r[3].length > 6 ? r[3][6] : 0) & CAP3_SHORTCUTS)};
         log(`OP–1 update protocol ${hello.version}${hello.inventory ? ', inventory' : ''}`);
       }
       return hello;
@@ -721,6 +724,13 @@ export function session(port, {timeoutMs = 3000, tries = 5, log = () => {}, sign
         }
       }
       return out;
+    },
+    // the shortcuts' table as bytes, after setting it when there is a payload (shortcuts.js encode / decode); null: an older OP-1
+    async shortcuts(payload = new Uint8Array(0)) {
+      if (!(await s.hello()).shortcuts) return null;
+      const r = await ask(SHORTCUTS, payload);
+      if (r[2] !== OK) throw Error('The OP–1 didn’t take these shortcuts. Nothing was changed.');
+      return r[3];
     },
     // the MIDI songs: {sw: 'on' | 'off' | 'none' (the MIDI SEQ switch; none: no MIDI sequencer), open: a file name or '.',
     // songs: [{file ('.' = Song 1), name, bpm, length (tape samples); 0 = not known}]}, or null (an older OP-1)

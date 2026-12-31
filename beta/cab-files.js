@@ -11,7 +11,7 @@
 //   6 Q15: round half to even (numpy's), a tap at or past full scale refuses the file
 // File (CAB1): "CAB1", u16 taps (512), u16 rate (44100), u32 CRC-32 of the source file, u32 0, then 512 int16 taps (LE).
 // Copyright (C) 2026 Hundekraft. GPL-3.0-or-later.
-import {cabPath, CAB_NAME, CAB_BYTES, CAB_MAX_FILES} from './op1push.js?v=3.4-screens-20261229';
+import {cabPath, CAB_NAME, CAB_BYTES, CAB_MAX_FILES} from './op1push.js?v=3.4-shortcuts-20261230';
 
 export const CAB_TAPS = 512, CAB_RATE = 44100, MAX_SECONDS = 5, RATES = [44100, 48000, 88200, 96000];
 const NFFT_GAIN = 16384;

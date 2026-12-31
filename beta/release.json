@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "release": {
-    "id": "1929c9afac9ecdbd",
+    "id": "eac78436400e4d48",
     "product": {
       "name": "hundekraft",
-      "version": "3.4 beta 30",
-      "label": "hundekraft 3.4 beta 30",
-      "slug": "hundekraft-3.4-beta-30"
+      "version": "3.4 beta 31",
+      "label": "hundekraft 3.4 beta 31",
+      "slug": "hundekraft-3.4-beta-31"
     },
     "op1r_commit": "6b77bf3fe2a0a006dc79750b34c03c9ba8d8fe01",
     "experimental": true,
@@ -1967,26 +1967,26 @@
   },
   "devupd": true,
   "runtime_sha256": "7039fa7fa1501a5a310c60c3a94faf8e8f40c707416de4ad055e5daf0fab8321",
-  "base_sha256": "cbc225f3086c54ab15c5cb469c995d7d0cdc68005e3162d8e7d0db3d351c9770",
+  "base_sha256": "e50eab76a81a9e7f7339e6796097935ca49fe77bd5933302dd5edff854e7ca30",
   "variants": {
     "200000000000007ff": {
-      "sha256": "1c53705844f235f1c430c9afb47aed99418f6187336131b1262d566c2599449d",
+      "sha256": "6839aab804bfb0855984881fc25cbf8440f4d90173c6b07623ccbb31507bb04f",
       "sizes": {
         "image_bytes": 0,
         "memory_bytes": 70728,
-        "plugin_arena_bytes": 8397892,
-        "plugin_arena_estimate": 7667712,
+        "plugin_arena_bytes": 8403588,
+        "plugin_arena_estimate": 7684096,
         "plugin_arena_room": 6291456,
         "plugin_arena_foreign": 0,
-        "plugin_cold_estimate": 1470152,
+        "plugin_cold_estimate": 1473324,
         "plugin_cold_room": 1572864,
-        "plugin_arena_percent": 121.9,
+        "plugin_arena_percent": 122.1,
         "plugin_arena_over_budget": true,
         "plugin_decl_bytes": 1048576,
         "plugin_decl_room": 1048576,
         "plugin_fx_lease_bytes": 1048576,
         "plugin_file_max": 1048576,
-        "plugin_file_bytes": 8631532,
+        "plugin_file_bytes": 8639808,
         "branding_bytes": 68,
         "branding_address": "0x1f37f00"
       },
@@ -4040,8 +4040,8 @@
       },
       "core": {
         "start": 31457280,
-        "len": 774440,
-        "crc": 3395006583
+        "len": 778172,
+        "crc": 2111762649
       }
     }
   },
@@ -4176,11 +4176,11 @@
         "claimsKnown": true,
         "priority": 1000,
         "source": "knl",
-        "arena": 10598,
+        "arena": 12626,
         "artCache": true,
         "cold": true,
         "path": "content/c64arp.knl",
-        "packed": 10624
+        "packed": 11606
       },
       {
         "name": "chimera",
@@ -4221,10 +4221,10 @@
         "claimsKnown": true,
         "priority": 200,
         "source": "knl",
-        "arena": 96770,
+        "arena": 97918,
         "artCache": false,
         "path": "content/chord.knl",
-        "packed": 57525
+        "packed": 58175
       },
       {
         "name": "clouds",
@@ -4258,15 +4258,29 @@
         "savedName": "countin",
         "kind": "feature",
         "claims": [
-          "tape.metro"
+          "tape.metro",
+          "shortcut:countin"
         ],
         "claimsKnown": true,
         "priority": 420,
         "source": "knl",
-        "arena": 10818,
+        "arena": 10922,
         "artCache": false,
+        "settings": [
+          {
+            "label": "ARMED REC",
+            "type": "choice",
+            "choices": [
+              "PLAY",
+              "KEY"
+            ],
+            "default": "PLAY",
+            "restart": false,
+            "push": null
+          }
+        ],
         "path": "content/countin.knl",
-        "packed": 8964
+        "packed": 9205
       },
       {
         "name": "cross",
@@ -4947,15 +4961,16 @@
         "kind": "feature",
         "claims": [
           "key:synth:t2+orange",
-          "key:synth:shift+t2+green"
+          "key:synth:shift+t2+green",
+          "shortcut:latch"
         ],
         "claimsKnown": true,
         "priority": 950,
         "source": "knl",
-        "arena": 4962,
+        "arena": 5282,
         "artCache": false,
         "path": "content/latch.knl",
-        "packed": 2904
+        "packed": 3176
       },
       {
         "name": "lineclock",
@@ -5150,12 +5165,16 @@
           "key:browser:white",
           "key:browser:shift+white",
           "key:browser:red",
-          "key:browser:turn"
+          "key:browser:turn",
+          "shortcut:rename",
+          "shortcut:save",
+          "shortcut:cancel",
+          "shortcut:delete"
         ],
         "claimsKnown": true,
         "priority": 600,
         "source": "knl",
-        "arena": 13258,
+        "arena": 14402,
         "artCache": false,
         "cold": true,
         "settings": [
@@ -5183,7 +5202,7 @@
           }
         ],
         "path": "content/naming.knl",
-        "packed": 9944
+        "packed": 10742
       },
       {
         "name": "nostromo",
@@ -5553,11 +5572,13 @@
         "name": "punch",
         "savedName": "punch",
         "kind": "feature",
-        "claims": [],
+        "claims": [
+          "shortcut:punch"
+        ],
         "claimsKnown": true,
         "priority": 410,
         "source": "knl",
-        "arena": 4466,
+        "arena": 4658,
         "artCache": false,
         "settings": [
           {
@@ -5575,7 +5596,7 @@
           }
         ],
         "path": "content/punch.knl",
-        "packed": 3432
+        "packed": 3529
       },
       {
         "name": "quad",
@@ -5783,10 +5804,10 @@
         "claimsKnown": true,
         "priority": 100,
         "source": "knl",
-        "arena": 25370,
+        "arena": 25518,
         "artCache": false,
         "path": "content/scale.knl",
-        "packed": 11960
+        "packed": 12073
       },
       {
         "name": "scenes",
@@ -6041,15 +6062,16 @@
         "savedName": "tapeedit",
         "kind": "feature",
         "claims": [
-          "key:tape:tape+scissors"
+          "key:tape:tape+scissors",
+          "shortcut:edit"
         ],
         "claimsKnown": true,
         "priority": 450,
         "source": "knl",
-        "arena": 33546,
+        "arena": 33754,
         "artCache": false,
         "path": "content/tapeedit.knl",
-        "packed": 16948
+        "packed": 17099
       },
       {
         "name": "tapes",
@@ -6171,15 +6193,18 @@
           "key:tape:tape+shift+drop",
           "key:tape:shift+drop",
           "key:tape:tape+drop",
-          "key:tape:tape+lift"
+          "key:tape:tape+lift",
+          "shortcut:undo",
+          "shortcut:redo",
+          "shortcut:copy"
         ],
         "claimsKnown": true,
         "priority": 450,
         "source": "knl",
-        "arena": 16534,
+        "arena": 16994,
         "artCache": false,
         "path": "content/undo.knl",
-        "packed": 11082
+        "packed": 11343
       },
       {
         "name": "vapora",
@@ -6279,7 +6304,8 @@
         "kind": "feature",
         "claims": [
           "key:synth:shift+synth",
-          "key:drum:shift+drum"
+          "key:drum:shift+drum",
+          "shortcut:kbarea"
         ],
         "claimsKnown": true,
         "priority": 20,
@@ -6355,9 +6381,9 @@
   },
   "core": {
     "start": 31457280,
-    "len": 774440,
-    "crc": 3395006583
+    "len": 778172,
+    "crc": 2111762649
   },
   "plugin_max": 1048576,
-  "cores_sha256": "84e5e6a87c054a26e8d72af5ec48f9430a40a1b2dc7483c75fd1cd1b1e182913"
+  "cores_sha256": "1ab1c82c37bf69532077bc54c6bfcd720eb5c57212fd01874c895114733f7752"
 }

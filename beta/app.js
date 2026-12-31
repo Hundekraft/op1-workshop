@@ -1,30 +1,32 @@
 import {sameCore, matchesUpdate, updateDifferences, updateNotApplied} from './update-state.js?v=3.4-kitpatch-20261126';
 import {saveSelection, loadSelection, loadPlugins, savePlugins, sameInventory, reviewSignature, newPluginState, stageRemoval, retiredFiles, unticked, migrateRetired, settleNeeds, partsOf, withParts, BUNDLES_KEY, BUNDLES_FOLD} from './plugin-state.js?v=3.4-send-20261229';
-import {push, openWebMidi, readInventory, readCoreFile, planPlugins, planFullUpdate, assertResolvedPlan, pluginInfo, knlHeader, pluginPath, ldrRangeCrc, PLUGIN_MAX, sizeText, session, ABORT, OK, leftovers, opusPath, ownBuildFiles, ownContentPath, patchHeader} from './op1push.js?v=3.4-screens-20261229';
+import {push, openWebMidi, readInventory, readCoreFile, planPlugins, planFullUpdate, assertResolvedPlan, pluginInfo, knlHeader, pluginPath, ldrRangeCrc, PLUGIN_MAX, sizeText, session, ABORT, OK, leftovers, opusPath, ownBuildFiles, ownContentPath, patchHeader} from './op1push.js?v=3.4-shortcuts-20261230';
 import {tapeSpace, tapeMin, spaceMb} from './tape-space.js?v=3.4-space-20261228';
 import {connectionProblem, connectedText, newCoreText, recentlySent, MIDI_ASK, START_CLEAN, leftoverText} from './connect-result.js?v=3.4-answer-20261228';   // one message per connection result
 import {coreRoute, runningRelease} from './core-route.js?v=3.1-core-patch-20261102';      // which release the OP-1 runs; core patches
-import {initStartClean} from './backup.js?v=3.2-clean-20261104';                         // Start clean: steps and the disk-mode backup
+import {initStartClean} from './backup.js?v=3.4-ux-20261230';                         // Start clean: steps and the disk-mode backup
 import {showPlan, claimText} from './plugin-plan.js?v=3.4-presetauto-20261228';                       // kennel OP-1, same core: single plugin files
 import {resolveConflicts} from './conflicts.js';
-import {showInventory} from './inventory-debug.js?v=3.4-songs-20261228';           // ?push only: what a kennel OP-1 has installed
-import {CATEGORIES, TYPES, MAKER_PILLS} from './categories.js?v=3.4-order-20261223';                  // the front page: what's in a build, by category
+import {showInventory} from './inventory-debug.js?v=3.4-b31-20261230';           // ?push only: what a kennel OP-1 has installed
+import {CATEGORIES, TYPES, MAKER_PILLS} from './categories.js?v=3.4-b31-20261230';                  // the front page: what's in a build, by category
 import {SUPPORT} from './creators.js?v=3.4-cups-20261223';                                // creators' own support links: a cup after their name
-import {initPresets, packPresets, removedSynths, goingPresets} from './presets.js?v=3.4-songs-20261228';                 // presets on the OP-1 (list, add, replace, delete; no restart)
-import {initWavFiles} from './hits-files.js?v=3.4-songs-20261228';                // a .wav as an Amp cabinet IR (.cab, user/amp/) or a HITS pad's sample (user/hits/), sent from the presets section (applied at the restart)
-import {initSclFiles} from './scl-files.js?v=3.4-songs-20261228';           // TUNER's Scala scales (.scl) to user/tuner/ (applied at the restart)
-import {initVirus} from './virus-banks.js?v=3.4-songs-20261228';             // Virus patches (.syx, .mid) as INFEKT presets, in the Presets section's files list
-import {initDxBanks} from './dx-banks.js?v=3.4-songs-20261228';               // DX voice banks (.syx) to user/dx/ (applied at the restart)
-import {checkOwnFile, opusRecords, opusArena, cpuPercent, OPUS_STATE, opmodPath} from './opus.js?v=3.4-songs-20261228';   // Opus plugin files (.opmod) in Your plugins, to opus/ (the plugin bridge)
+import {initPresets, packPresets, removedSynths, goingPresets} from './presets.js?v=3.4-ux-20261230';                 // presets on the OP-1 (list, add, replace, delete; no restart)
+import {initWavFiles} from './hits-files.js?v=3.4-b31-20261230';                // a .wav as an Amp cabinet IR (.cab, user/amp/) or a HITS pad's sample (user/hits/), sent from the presets section (applied at the restart)
+import {initSclFiles} from './scl-files.js?v=3.4-b31-20261230';           // TUNER's Scala scales (.scl) to user/tuner/ (applied at the restart)
+import {initVirus} from './virus-banks.js?v=3.4-b31-20261230';             // Virus patches (.syx, .mid) as INFEKT presets, in the Presets section's files list
+import {initDxBanks} from './dx-banks.js?v=3.4-b31-20261230';               // DX voice banks (.syx) to user/dx/ (applied at the restart)
+import {checkOwnFile, opusRecords, opusArena, cpuPercent, OPUS_STATE, opmodPath} from './opus.js?v=3.4-b31-20261230';   // Opus plugin files (.opmod) in Your plugins, to opus/ (the plugin bridge)
 import {obtainPlugin, keptPlugin, cardPlugins, plugKey, hostName} from './oplug1.js?v=3.4-tarot-20261204';   // oplug1.dev plugins: cards whose tick fetches the file into Your plugins' files
 // DEFER_35: the one switch for what the owner held for 3.5 on this page (2026-11-29). true: no bundles (bundles.js isn't
 // loaded, Save choices / Load choices are back). The task hub, cable backup and Tape to your DAW are held by not
 // being loaded at all (hub.js, cable-backup.js, daw-export.js; 3.5 restores them by reverting the defer-35 commit).
 const DEFER_35 = true;
 const B = DEFER_35 ? null : await import('./bundles.js?v=3.4-kitpatch-20261126');   // bundles: themed sets of ticks, and your own (catalog 'bundles', this browser)
-import {initSongs} from './songs-panel.js?v=3.4-songs-20261228';                  // MIDI songs: a .mid file into the MIDI sequencer (no restart)
-import {usbName} from './presets.js?v=3.4-songs-20261228';                     // a bundle file's name: the same safe-name rule
-import {arenaShort, arenaFull} from './op1push.js?v=3.4-screens-20261229';                 // the OP-1's last boot used the small fixed plugin range
+import {initSongs} from './songs-panel.js?v=3.4-ux-20261230';                  // MIDI songs: a .mid file into the MIDI sequencer (no restart)
+import {initShortcuts} from './shortcuts-panel.js?v=3.4-shortcuts-20261230';       // Shortcuts: other keys for some actions (no restart)
+import {usbName} from './presets.js?v=3.4-ux-20261230';                     // a bundle file's name: the same safe-name rule
+import {keepFocus, lostFocus, returnFocus} from './focus.js?v=3.4-ux-20261230';             // the keyboard's place when a button is drawn again or switched off
+import {arenaShort, arenaFull} from './op1push.js?v=3.4-shortcuts-20261230';                 // the OP-1's last boot used the small fixed plugin range
 const $ = id => document.getElementById(id);
 let release, file, worker, busy = false, urls = [], fileCheck = 0, pushFiles = [], pushLegacy = null, pushKits = [], pushBuild = '', pushResume = {}, installingUntil = 0, pushCap = 300;
 let ownState = newPluginState(), selectionsReady = false, pluginStorageReady = false, selectionStorageReady = false, storageBlocked = false, storageError = '';
@@ -51,9 +53,9 @@ function pendingOplug() {
   return out;
 }
 const ownPath = p => !!p && (p.startsWith('plugins/') || opusPath(p));   // a file Your plugins adds and removes
-let stopConnectionWatch = null, deviceInventory = null, firmwareWait = null, stopVerification = false, verificationController = null, retryAction = 'connect';
+let stopConnectionWatch = null, deviceInventory = null, stopVerification = false, verificationController = null, retryAction = 'connect';
 let reviewBlocked = false;                                    // no MIDI / no OP-1 / not hundekraft 3: Review changes hidden
-let devicePending = false; window.betaDeviceLogHost = {load: () => import("./op1push.js?v=3.4-screens-20261229"), idle: () => !busy && !devicePending, hold: v => { devicePending = v; }, isConnected: () => !!deviceInventory, info: () => ({label: release?.release.product?.label || '', core: deviceInventory?.core ? deviceInventory.core.crc.toString(16).padStart(8, '0') : ''})};                                    // includes the asynchronous Web Lock acquisition
+let devicePending = false; window.betaDeviceLogHost = {load: () => import("./op1push.js?v=3.4-shortcuts-20261230"), idle: () => !busy && !devicePending, hold: v => { devicePending = v; }, isConnected: () => !!deviceInventory, info: () => ({label: release?.release.product?.label || '', core: deviceInventory?.core ? deviceInventory.core.crc.toString(16).padStart(8, '0') : ''})};                                    // includes the asynchronous Web Lock acquisition
 const pendingUpdate = () => !!ownState.verification;
 const editingLocked = () => busy || devicePending || storageBlocked || pendingUpdate();
 const inputKey = i => i.dataset.oplug1 ? 'oplug1:' + i.dataset.oplug1 : i.dataset.core ? 'core:' + i.dataset.core : i.dataset.plugin ? 'plugin:' + i.dataset.plugin : i.dataset.group + ':' + i.value;
@@ -292,7 +294,7 @@ function selectionReview() {
     const possible = others.every(x => catalogInput(x));
     return `<label><input type="radio" name="selection-claim${i}" value="${escapeText(n)}" ${possible && !editingLocked() ? '' : 'disabled'}> ${escapeText(n)}${possible ? '' : ' (would remove a plugin that is always included)'}</label>`;
   }).join('')}</fieldset>`).join('') + (plan.conflicts.length ? '<p>The other whole plugin is left out of your firmware and preset pack.</p><button type="button" data-apply disabled>Apply choices</button>' : '')
-    + (own.length ? `<p>Your own files go into the firmware download too, and are added when you send.${sending.conflicts.length ? ` Before sending, choose which whole plugin stays on: ${sending.conflicts.map(x => `${x.names.join(' / ')} (${claimText(x.claim)})`).map(escapeText).join('; ')}.` : ''}${sending.unknown.length ? ` Compatibility could not be checked for ${sending.unknown.map(escapeText).join(', ')}.` : ''} The OP–1’s installed plugins are checked again before sending.</p>` : '');
+    + (sending.conflicts.length || sending.unknown.length ? `<p>${sending.conflicts.length ? ` Before sending, choose which whole plugin stays on: ${sending.conflicts.map(x => `${x.names.join(' / ')} (${claimText(x.claim)})`).map(escapeText).join('; ')}.` : ''}${sending.unknown.length ? ` Compatibility could not be checked for ${sending.unknown.map(escapeText).join(', ')}.` : ''}</p>` : '');
   // the updater takes 15,000,000 bytes at most (runtime.MAX_PACKAGE): estimated here, before the build refuses it
   const pkg = packageEstimate(c, ownFiles.reduce((n, [, d]) => n + d.length, 0));
   // the package limit belongs to the firmware file only (te-boot's upload disk): it never blocks or shows under the USB update
@@ -578,7 +580,6 @@ function update() {
   shareWithManual();
   countTabs(); showParts();
   const selection = selectionReview();
-  updateSummary();
   $('build').disabled = busy || devicePending || storageBlocked || !release || !file || (selection.blocked || selection.packageOver || !!selection.conflicts.length);
   for (const id of ['export', 'import']) $(id).disabled = editingLocked() || !release;   // Save choices / Load choices (back while bundles are held for 3.5)
   if (release) {
@@ -601,10 +602,6 @@ function update() {
       const count = by.reduce((n, [, k]) => n + k, 0), exact = !kennel() || (kept ? kept.length === presets.items.length : (!c.hidden?.length && ['synths', 'effects', 'utilities'].every(g => c[g].length === v[g].length && c[g].every(id => v[g].includes(id)))));
       $('preset-total').textContent = count;
       $('preset-intro-total').textContent = count;
-      $('preset-breakdown').replaceChildren();
-      for (const [engine, n] of by) {
-        const item = document.createElement('span'); item.textContent = `${engine} / ${n}`; $('preset-breakdown').append(item);
-      }
       // Drum/tools choices do not change synth presets. Offer the static pack whenever every preset survives.
       $('preset-pack-download').hidden = !exact;
       $('preset-pack-later').hidden = true; $('preset-pack-make').hidden = exact;
@@ -615,7 +612,7 @@ function update() {
       $('preset-warning').textContent = `This pack has ${count} presets, and your OP–1 holds ${c.preset_cap.toLocaleString('en-US')}. Install a subset. Existing user presets also count toward the limit.`;
     } else {
       $('preset-pack-download').hidden = true; $('preset-pack-download').removeAttribute('href'); $('preset-pack-make').hidden = true;
-      $('preset-pack-later').hidden = false; $('preset-pack-later').textContent = 'This selection is unavailable in this release. Reload the workshop or choose another selection.'; $('preset-breakdown').replaceChildren();
+      $('preset-pack-later').hidden = false; $('preset-pack-later').textContent = 'This selection is unavailable in this release. Reload the workshop or choose another selection.';
       $('preset-total').textContent = '—'; $('preset-intro-total').textContent = '—';
       $('preset-warning').hidden = true; $('build').disabled = true;
     }
@@ -629,7 +626,6 @@ function setControls() {
   if (editingLocked()) document.querySelectorAll('#selection-plan input, #selection-plan button').forEach(el => el.disabled = true);
   $('firmware').disabled = busy || devicePending;
   document.querySelectorAll('#own-list button, #leftovers button, #own-check, #own-send, #push-send').forEach(el => el.disabled = busy || devicePending || storageBlocked);
-  if (firmwareWait) $('firmware').disabled = false;
   renderBundles();                                                // tiles, ⋯, + and Use follow editingLocked()
 }
 function lock(value) {
@@ -638,7 +634,7 @@ function lock(value) {
   update(); setControls();
 }
 async function chooseFile(candidate) {
-  if (((busy || devicePending) && !firmwareWait) || !candidate) return;
+  if (busy || devicePending || !candidate) return;
   const check = ++fileCheck;
   file = null;
   clearDownloads();
@@ -666,10 +662,9 @@ async function chooseFile(candidate) {
     status(error.message || 'Could not verify the firmware. Please choose the original R246 again.', true);
   }
   update();
-  if ((firmwareWait || autoReview) && !$('device-card').hidden)  // chosen from the device card: say it there too
+  if (autoReview && !$('device-card').hidden)  // chosen from the device card: say it there too
     pushStatus(file ? 'Original R246 verified. Preparing the update…' : $('status').textContent, !file);
-  if (firmwareWait && file) { const ready = firmwareWait; firmwareWait = null; ready.resolve(); }
-  else if (autoReview && file && !$('device-card').hidden) { autoReview = false; $('device-card').scrollIntoView({block: 'center'}); $('own-send').click(); }
+  if (autoReview && file && !$('device-card').hidden) { autoReview = false; $('device-card').scrollIntoView({block: 'start'}); $('own-send').focus({preventScroll: true}); $('own-send').click(); }
   else if (!file) autoReview = false;
 }
 function link(id, blob, filename) {
@@ -681,7 +676,7 @@ function fail(error) {
   status(String(error?.message || error || 'The build failed. Please try again.'), true);
 }
 $('firmware').addEventListener('change', e => chooseFile(e.target.files[0]));
-for (const event of ['dragenter', 'dragover']) $('drop-zone').addEventListener(event, e => { e.preventDefault(); if (!busy || firmwareWait) $('drop-zone').classList.add('dragover'); });
+for (const event of ['dragenter', 'dragover']) $('drop-zone').addEventListener(event, e => { e.preventDefault(); if (!busy) $('drop-zone').classList.add('dragover'); });
 $('drop-zone').addEventListener('dragleave', () => $('drop-zone').classList.remove('dragover'));
 $('drop-zone').addEventListener('drop', e => { e.preventDefault(); $('drop-zone').classList.remove('dragover'); chooseFile(e.dataTransfer.files[0]); });
 // Plugins that need another (catalog "needs": FLUX needs HITS) tick and untick with it; changed: the clicked box's id, null after a restore.
@@ -690,7 +685,7 @@ function settlePluginNeeds(changed) {
   const on = settleNeeds(new Set(boxes.filter(i => i.checked).map(i => i.dataset.plugin)), release.catalog, changed);
   for (const i of boxes) i.checked = on.has(i.dataset.plugin);
 }
-$('workshop').addEventListener('change', e => { if (e.target.matches('#catalog input[type=checkbox][data-group], #catalog input[type=checkbox][data-plugin], #catalog input[type=checkbox][data-core]')) { if (e.target.dataset.plugin) settlePluginNeeds(e.target.dataset.plugin); clearDownloads(); updateStage(null); $('push-progress').hidden = true; pushStatus('Selections changed. Press Review changes to see what will be sent.'); update(); status(file ? 'Choices updated. Ready to build.' : 'Choose your original R246 firmware to continue.'); } });
+$('workshop').addEventListener('change', e => { if (e.target.matches('#catalog input[type=checkbox][data-group], #catalog input[type=checkbox][data-plugin], #catalog input[type=checkbox][data-core]')) { if (e.target.dataset.plugin) settlePluginNeeds(e.target.dataset.plugin); clearDownloads(); updateStage(null); $('push-progress').hidden = true; hidePreview(); pushStatus('Selections changed. Press Review changes to see what will be sent.'); update(); status(file ? 'Choices updated. Ready to build.' : ''); } });
 $('cancel').addEventListener('click', () => {
   if (!worker) return;
   worker.cancelBuild?.(); worker.terminate(); worker = null; clearDownloads();
@@ -774,7 +769,7 @@ function deviceContext() {
   $('push-hint').hidden = true; $('push-hint').textContent = '';
   $('push-recovery').hidden = true;
   $('push-progress').hidden = true;
-  $('device-actions').hidden = true; $('device-cancel-pending').hidden = true; $('device-firmware').hidden = true;
+  $('device-actions').hidden = true; $('device-cancel-pending').hidden = true; $('device-firmware').hidden = true; originalHint(false);
   blockReview(false);
   if ($('push-plan')) $('push-plan').hidden = true;
 }
@@ -835,7 +830,7 @@ async function corePatchFiles(inv) {
     });
     if (!data.files.length) {
       $('log').textContent += `core patch not possible (${data.reason}): needs op1_246.op1\n`;
-      coreState = {...coreState, route: {route: 'original', reason: data.reason}};   // the page says why (requestFirmware)
+      coreState = {...coreState, route: {route: 'original', reason: data.reason}};   // the page says why (askFirmware)
       return null;
     }
     return data.files;
@@ -858,7 +853,7 @@ function connectionState(inv) {
   deviceInventory = inv; window.betaDeviceLog?.connected(true);
   showTapeSpace();
   const c = connected(inv);
-  deviceState(c.state, c.newCore ? 'warn' : 'ok');
+  deviceState(c.state, c.needOriginal || c.startClean ? 'warn' : 'ok');   // orange only when the person has to do something first
   startClean(!!c.startClean);
   $('own-check').textContent = 'Check again';
 }
@@ -877,10 +872,10 @@ function deviceButtons({retry = null, file = null, firmware = false, primary = f
 }
 // where to get op1_246.op1, under Choose op1_246.op1
 function originalHint(on) { $('device-r246').hidden = !on; }
-// Review changes and its scope line, hidden while the card says to use a file instead (kept across showOwn)
+// Review changes, hidden while the card says to use a file instead (kept across showOwn)
 function blockReview(on) {
   reviewBlocked = on;
-  $('own-send').hidden = on; document.querySelector('.device-scope').hidden = on;
+  $('own-send').hidden = on;
 }
 function recoveryActions(action, label) {
   retryAction = action;
@@ -909,6 +904,7 @@ function unresolvedUpdate(inv = null) {
   if (Date.now() >= installingUntil && updateNotApplied(inv, ownState.verification)) {
     recoveryActions('update', 'Send again');
     $('device-cancel-pending').hidden = false;
+    if (ownState.verification?.phase === 'sending') { pushStatus('The last update stopped before all of it was sent, so nothing has changed on your OP–1. Press Send again to start over.'); return; }
     pushStatus('The OP–1 did not apply the update. Its plugin files are exactly as they were before you sent it: if one step fails, the OP–1 undoes the whole update. Press Send again to retry. If it happens again, watch the OP–1 screen after pressing T1 and tell us what it says.');
     return;
   }
@@ -929,19 +925,30 @@ async function openDevice() {
   try { return await openWebMidi(navigator, new URLSearchParams(location.search).has('debug'), {signal: controller.signal}); }
   finally { button.remove(); }
 }
-function requestFirmware() {
-  if (file) return Promise.resolve();
-  const text = newCoreText(coreState?.installed, release?.release.product?.label || 'hundekraft 3', coreState?.route?.reason);
-  $('firmware-reason').textContent = text + ' Preparation continues as soon as you choose it.';
-  pushStatus(text);
-  deviceButtons({firmware: true}); originalHint(true);
-  $('firmware').disabled = false;                                 // (the file panel stays closed: this is the USB path)
-  const cancel = document.createElement('button'); cancel.type = 'button'; cancel.textContent = 'Cancel update';
-  $('device-feedback').append(cancel);
-  return new Promise((resolve, reject) => {
-    firmwareWait = {resolve: () => { cancel.remove(); $('device-firmware').hidden = true; $('device-actions').hidden = true; $('firmware').disabled = true; resolve(); }};
-    cancel.onclick = () => { fileCheck++; firmwareWait = null; cancel.remove(); $('device-firmware').hidden = true; $('firmware').disabled = true; reject(Error('Cancelled before transfer. Your selections are saved.')); };
-  });
+// A new core that needs op1_246.op1: what the update adds, removes and changes, then the button for the file. Nothing is
+// waiting meanwhile, so the ticks stay open; the file starts the review (chooseFile), which plans it all again.
+async function askFirmware(inv, own) {
+  try {
+    const plan = await previewPlan(inv, own);
+    await showPlan(planBox(), {...plan, conflicts: [], errors: [], unknown: []}, {ask: false, full: true});
+    planBox().dataset.preview = '';
+  } catch (e) { $('log').textContent += `list before the firmware file: ${e.message}\n`; }   // the review after the file checks everything
+  pushStatus(newCoreText(coreState?.installed, release?.release.product?.label || 'hundekraft 3', coreState?.route?.reason));
+  deviceButtons({firmware: true});
+}
+function hidePreview() { const box = $('push-plan'); if (box && 'preview' in box.dataset) { box.hidden = true; delete box.dataset.preview; } }
+// the plugin part of a full update as settlePlan first draws it, with nothing asked, saved or sent
+async function previewPlan(inv, own) {
+  const has = !!inv?.plugins, at = inv || {records: [], off: []}, wanted = await workshopFiles();
+  const opts = {metadata: targetMetadata(), builtins: targetBuiltins(), includeOwn: has, retired: retiredFiles(release.catalog), stale: unticked(release.catalog, validateChoices(choices())),
+    own: has ? own.filter(([p]) => at.foreign || !opusPath(p)) : [],
+    drop: has ? at.records.filter(r => ownPath(r.path) && ownState.removals.some(x => removalMatches(x, r))).map(r => r.path) : []};
+  const forceOn = [], forceOff = [];
+  for (const e of planFullUpdate(at, wanted, opts).entries) {
+    const tick = catalogTick(e.path);
+    if (tick) (tick.checked && (!tick.dataset.part || pluginTicked(tick.dataset.part)) ? forceOn : forceOff).push(e.name);
+  }
+  return planFullUpdate(at, wanted, {...opts, forceOn, forceOff});
 }
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function verifyRestart(full) {
@@ -969,6 +976,8 @@ async function verifyRestart(full) {
         observeConnection(port); connectionState(inv); await rememberOwn(); showOwn(inv);
         updateStage('verified'); $('push-label').textContent = 'UPDATE VERIFIED'; $('push-eta').textContent = 'installed';
         pushStatus('Update installed and verified. Your OP–1 is ready.' + (ownFiles.some(([path, d]) => !inv.records.some(r => (r.path === path || r.path === ownContentPath(path)) && r.crc === pluginInfo(path, d).crc)) ? ' Your saved uploads still need installing: press Review changes again to check them.' : ''));
+        try { port = await openWebMidi(navigator, false, {signal: controller.signal}); await shortcuts.connected(port); await songs.connected(port); }   // their panels may still say "update first"
+        catch { /* the panels read them themselves when asked */ } finally { port?.close(); }
         $('device-actions').hidden = true;
         const box = $('push-plan');
         if (box && !box.hidden) {
@@ -1000,6 +1009,7 @@ function pushBar(label, sent, total, right, stopped = false) {
 }
 function planBox() {                                           // the plugin list, under the progress bar
   let box = $('push-plan');
+  if (box) delete box.dataset.preview;
   if (!box) { box = document.createElement('div'); box.id = 'push-plan'; $('push-progress').after(box); }
   return box;
 }
@@ -1037,7 +1047,9 @@ async function settlePlan(inv, wanted, opts, full = false) {
       if (gone.length && !onDevice) onDevice = await opts.presetList().catch(e => { $('log').textContent += `presets: ${e.message}\n`; return []; });
       presetDeletes = gone.length && onDevice.length ? goingPresets(gone, onDevice, await releasePack()) : [];
       pushStatus(moved ? 'Something on your OP–1 changed while this list was open. Look it over and press Send again. Nothing has been sent.' : full ? 'This update includes new OP–1 firmware. Review it and the plugin changes. Nothing has been sent.' : 'Review installs, replacements and removals. Nothing has been sent.');
-      const r = await showPlan(box, plan, {ask: true, pending: manageOwn ? ownState.removals : [], saved, full, deferredOwn: opts.deferredOwn || []});
+      const choice = showPlan(box, plan, {ask: true, pending: manageOwn ? ownState.removals : [], saved, full, deferredOwn: opts.deferredOwn || []});
+      if (lostFocus()) { const title = box.querySelector('h3'); title.tabIndex = -1; title.focus({preventScroll: true}); }   // the button pressed is off: the list is next
+      const r = await choice;
       if (r.remove) { const e = plan.entries.find(e => e.path === r.remove); await removeOwn(e.name, e.path); acceptedSignature = null; continue; }
       if (r.undo) { await undoRemoval(r.undo); acceptedSignature = null; continue; }
       winners = r.winners; unknownAccepted = r.unknownAccepted; asked = true; acceptedSignature = signature;
@@ -1113,7 +1125,7 @@ async function sendToOp1() {
           pushCap = validateChoices(choices()).preset_cap; pushResume = {};
         } else {
           pushStatus('A full firmware update is needed. Preparing it locally before review…');
-          await requestFirmware();
+          if (!file) { await askFirmware(inv, own); return; }     // the list first; choosing the file goes on to the real review
           await buildFirmware(true);
           files = pushFiles;
         }
@@ -1221,6 +1233,7 @@ async function sendToOp1() {
 // One updater session per origin: separate tabs otherwise mix SysEx replies/sequence numbers.
 async function withDevice(action, own = false) {
   if (busy || devicePending) return;
+  const from = document.activeElement;
   devicePending = true; setControls();
   deviceContext(own);
   try {
@@ -1230,7 +1243,7 @@ async function withDevice(action, own = false) {
       await action();
     });
   } catch (e) { deviceError(e); }
-  finally { devicePending = false; lock(false); }
+  finally { devicePending = false; lock(false); returnFocus(from, ...(from?.closest?.('#device-card') ? [$('own-check')] : from?.closest?.('#presets-device') ? [$('presets-files')] : [])); }
 }
 $('push-send').addEventListener('click', () => withDevice(() => sendToOp1()));
 $('own-send').addEventListener('click', () => withDevice(() => sendToOp1(), true));
@@ -1255,6 +1268,7 @@ $('own-check').addEventListener('click', () => withDevice(async () => {
     dxBanks.connected(inv);                                        // the DX banks inside the Presets section, when the OP-1 takes them and has DX
     presets.plugins(inv.records.filter(r => r.path?.startsWith('plugins/')));   // the OP-1's installed plugins, listed read-only in the Presets section
     if (inv.presetsLive) await presets.connected(port);           // the Presets section, when the OP-1 takes them live
+    await shortcuts.connected(port);                               // Shortcuts: the ones the OP-1 has
     await songs.connected(port);                                   // MIDI songs: the list, or that this OP-1 needs an update first
     if (confirmed) updateStage('verified');
     if (pendingUpdate()) { unresolvedUpdate(inv); return; }
@@ -1293,7 +1307,7 @@ function openFilePath() {
 $('device-download').onclick = openFilePath;
 $('path-build').onclick = openFilePath;
 $('device-firmware').onclick = () => {
-  if (!firmwareWait) autoReview = true;                          // from Connect: go on to the review once it's verified
+  autoReview = true;                                             // go on to the review once it's verified
   if (!$('firmware').disabled) $('firmware').click();            // the picker only: the file panel is the other path
 };
 // Path A: the same connect as the device card's own button, which it scrolls to
@@ -1318,7 +1332,21 @@ initStartClean(document, window, {withKits: async fn => {
 }});
 // Links from the 3.4 rc's task hub (#install, #update, #presets; hub.js, held for 3.5) land on the same part of this page.
 // #backup and #tape (cable backup, Tape to your DAW) are held for 3.5 too and stay at the top.
-const HUB_LINKS = {install: 'path-file', update: 'path-usb', presets: 'preset-pack', songs: 'midi-songs'};
+const HUB_LINKS = {install: 'path-file', update: 'path-usb', presets: 'preset-pack', songs: 'midi-songs', shortcuts: 'shortcuts'};
+// #changelog and links into it: a fold around the target opens
+function openFolds() {
+  let el = null;
+  try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { return; }
+  let opened = false;
+  for (let d = el?.closest('details'); d; d = d.parentElement.closest('details')) if (!d.open) d.open = opened = true;
+  if (opened) el.scrollIntoView({block: 'start'});
+}
+window.addEventListener('hashchange', openFolds); openFolds();
+// One column: the update card stands before the plugin cards; beside them it is first in the panel. Moved, not
+// reordered in CSS, so the keyboard follows what is on the screen.
+const oneColumn = matchMedia('(max-width: 900px)');
+function placeCard() { if (oneColumn.matches) document.querySelector('.options').before($('device-card')); else document.querySelector('.build-panel').prepend($('device-card')); }
+oneColumn.addEventListener('change', placeCard); placeCard();
 function hubLink() {
   const id = HUB_LINKS[location.hash.slice(1)];
   if (!id) return;
@@ -1375,9 +1403,12 @@ const sclFiles = initSclFiles({log: dxLog, onChange: () => {}});
 const pluginTicked = id => !!document.querySelector(`input[data-plugin="${id}"]`)?.checked;
 const cabFiles = initWavFiles({log: dxLog, onChange: () => {}, hitsTicked: () => pluginTicked('hits'), ampTicked: () => pluginTicked('amp')});
 const virus = initVirus();
-const presets = initPresets({withDevice, openDevice, pack: presetPackBytes, dx: dxBanks, scl: sclFiles, cab: cabFiles, virus, log: dxLog,
-  addPlugins: files => addOwn(files)});   // a .knl, .op1p or .opmod dropped in the outbox goes the same way as one on Your plugins
-const songs = initSongs({withDevice, openDevice, log: dxLog});
+// These panels have a status line of their own: what connecting said in the update card doesn't stay there
+const panelOpen = async () => { try { return await openDevice(); } finally { pushStatus(''); } };
+const presets = initPresets({withDevice, openDevice: panelOpen, pack: presetPackBytes, dx: dxBanks, scl: sclFiles, cab: cabFiles, virus, log: dxLog,
+  addPlugins: files => addOwn(files), takeSong: file => songs.open(file)});   // a .knl, .op1p or .opmod dropped in the outbox goes the same way as one on Your plugins
+const songs = initSongs({withDevice, openDevice: panelOpen, log: dxLog});
+const shortcuts = initShortcuts({withDevice, openDevice: panelOpen, log: dxLog});
 let releaseTimer = 0;
 $('workshop').addEventListener('change', () => { clearTimeout(releaseTimer); releaseTimer = setTimeout(() => presets.releaseChanged(), 600); });   // the plugin list changed: the release card follows
 const stopButton = document.createElement('button'); stopButton.id = 'verification-stop'; stopButton.type = 'button'; stopButton.textContent = 'Check later'; stopButton.hidden = true;
@@ -1414,7 +1445,7 @@ function showOwn(inv) {
   if (deviceInventory) for (const r of ownState.removals) rows.set(removalId(r), {...r, pending: true, label: 'Your plugin · Will be removed on update'});
   const found = showLeftovers();
   for (const o of found.old) { const row = rows.get(o.name); if (row) row.label = row.pending ? 'Old copy · Will be removed on update' : 'Old copy from op1r or an earlier build · Installed'; }
-  $('own-list').replaceChildren(...[...rows.values()].map(r => {
+  keepFocus($('own-list'), () => $('own-list').replaceChildren(...[...rows.values()].map(r => {
     const li = document.createElement('li'), name = document.createElement('span'), btn = document.createElement('button');
     li.dataset.pendingRemoval = String(!!r.pending); if (r.card) li.dataset.card = '';
     name.textContent = `${r.title ? `${r.title} (${r.path})` : r.name || r.path} · ${r.label}`;
@@ -1425,12 +1456,12 @@ function showOwn(inv) {
       catch (e) { ownStatus(e.message, true); }
     };
     li.append(name, btn); return li;
-  }));
+  })), $('own-files'));
   syncOplug();
   $('own-send').hidden = reviewBlocked;
   $('own-send').textContent = 'Review changes →';
   $('own-empty').hidden = rows.size > 0;
-  if (release) { selectionReview(); countTabs(); updateSummary(); }
+  if (release) { selectionReview(); countTabs(); }
   if (storageError) ownStatus(storageError, true);
   else if (ownState.verification) ownStatus('Update awaiting verification. Once the tape screen is back, press Connect my OP–1 or Check again.');
 }
@@ -1454,7 +1485,7 @@ function showLeftovers() {
   $('leftovers-hint').textContent = t.hint; $('leftovers-hint').hidden = !t.hint;
   if (t.clean) startClean(true);
   const pending = o => ownState.removals.some(r => removalMatches(r, o));
-  $('leftovers-list').replaceChildren(...found.old.map(o => {
+  keepFocus($('leftovers-list'), () => $('leftovers-list').replaceChildren(...found.old.map(o => {
     const li = document.createElement('li'), label = document.createElement('span'), btn = document.createElement('button');
     label.textContent = `${o.label} · ${o.path}${o.version ? ' · ' + o.version : ''}${pending(o) ? ' · will be removed on update' : ''}`;
     btn.type = 'button'; btn.textContent = pendingUpdate() ? 'Verify first' : pending(o) ? 'Undo' : 'Remove'; btn.disabled = busy || devicePending;
@@ -1464,7 +1495,7 @@ function showLeftovers() {
       catch (e) { ownStatus(e.message, true); }
     };
     li.append(label, btn); return li;
-  }));
+  })));
   const left = found.old.filter(o => !pending(o));
   $('leftovers-remove').hidden = left.length < 2 || pendingUpdate();
   $('leftovers-remove').textContent = `Remove all ${left.length} old copies`;
@@ -1747,7 +1778,7 @@ function useBundles() {
   const ids = bundle.preview;
   setTicks(wantFor(ids));
   bundle.applied = [...ids]; bundle.preview = []; bundle.notes = null;
-  ticksChanged(file ? 'Choices updated. Ready to build.' : 'Choose your original R246 firmware to continue.');
+  ticksChanged(file ? 'Choices updated. Ready to build.' : '');
 }
 function undoBundles() {
   if (editingLocked() || !bundle.undo) return;
@@ -2130,6 +2161,7 @@ function renderCatalog() {
     }
     for (const p of oplug.values()) if (p.category === cat.id && !p.replaces && !isNewHere(p)) panel.append(oplugCard(p));   // (a former bundled file has its catalog card)
     tab.addEventListener('click', () => {
+      filters.home = '';
       tabs.querySelectorAll('[role=tab]').forEach(t => { t.setAttribute('aria-selected', String(t === tab)); t.tabIndex = t === tab ? 0 : -1; });
       panels.querySelectorAll('[role=tabpanel]').forEach(p => { p.hidden = p !== panel; });
       showFilters(cat.id);
@@ -2165,7 +2197,7 @@ function renderCatalog() {
   $('catalog-base').textContent = kennel() ? '' : `BUILT ON ${baseLabel().toUpperCase()}`;
 }
 // Filters: UI state for this visit only (never saved). Search and maker cover every tab; the type is kept per tab.
-const filters = {q: '', maker: '', source: '', types: {}};
+const filters = {q: '', maker: '', source: '', types: {}, home: ''};   // home: the tab the person was on when a search opened another
 const activeCategory = () => document.querySelector('#cat-tabs [role=tab][aria-selected=true]')?.id.replace(/^tab-/, '') || '';
 function buildFilters() {
   const bar = $('cat-filter');
@@ -2193,15 +2225,15 @@ function buildFilters() {
   document.addEventListener('click', e => { if (!wrap.contains(e.target)) closeMenu(); });
   wrap.addEventListener('keydown', e => { if (e.key === 'Escape') { closeMenu(); toggle.focus(); } });
   list.addEventListener('click', closeMenu);
-  $('cf-q').addEventListener('input', e => { filters.q = e.target.value.trim().toLowerCase(); applyFilters(); });
-  $('cf-q').addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); if (e.key === 'Escape' && e.target.value) { e.target.value = ''; filters.q = ''; applyFilters(); } });
+  $('cf-q').addEventListener('input', e => { search(e.target.value.trim().toLowerCase()); });
+  $('cf-q').addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); if (e.key === 'Escape' && e.target.value) { e.target.value = ''; search(''); } });
   bar.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.id === 'cf-clear') { filters.q = ''; filters.maker = ''; filters.source = ''; filters.types = {}; $('cf-q').value = ''; }
+    if (b.id === 'cf-clear') { filters.maker = ''; filters.source = ''; filters.types = {}; $('cf-q').value = ''; search(''); returnFocus($('cf-q')); return; }
     else if (b.dataset.source !== undefined) filters.source = filters.source === b.dataset.source ? '' : b.dataset.source;
     else if (b.dataset.maker !== undefined) filters.maker = b.dataset.maker;
-    else if (b.dataset.type !== undefined) filters.types[activeCategory()] = b.dataset.type;
-    applyFilters();
+    else if (b.dataset.type !== undefined) { filters.types[activeCategory()] = b.dataset.type; applyFilters(); return; }
+    search(filters.q);
   });
   showFilters(activeCategory());
 }
@@ -2213,6 +2245,14 @@ function showFilters(id) {                                        // the band be
   $('cf-types').replaceChildren(...(types.length ? [pill('All', ''), ...types.map(t => pill(t, t))] : []));
   applyFilters();
 }
+// The open tab shows its matches; without any, the first tab that has some opens. An empty search goes back to where it began.
+function search(q) {
+  const from = filters.home || activeCategory(), hits = id => +($(`panel-${id}`)?.dataset.shown || 0);
+  filters.q = q; applyFilters();
+  const to = !q || hits(from) ? from : CATEGORIES.map(c => c.id).find(hits) || from;
+  if (to !== activeCategory()) $(`tab-${to}`)?.click();              // (its click forgets home; set again below)
+  filters.home = to === from ? '' : from;
+}
 function applyFilters() {
   const id = activeCategory(), {q, maker, source} = filters;
   for (const panel of document.querySelectorAll('#cat-panels .cat-grid')) {
@@ -2222,7 +2262,7 @@ function applyFilters() {
       const ok = (!q || card.dataset.search.includes(q)) && (!maker || card.dataset.maker === maker) && (!source || card.dataset.source === source) && (!type || card.dataset.type === type);
       card.hidden = !ok; if (ok) shown++;
     }
-    const empty = panel.querySelector('.cat-empty'); empty.hidden = shown > 0; empty.textContent = q ? 'No matches in this tab. The other tabs show their match counts.' : 'Nothing here matches.';
+    const empty = panel.querySelector('.cat-empty'); empty.hidden = shown > 0; empty.textContent = q ? 'No matches in this tab.' : 'Nothing here matches.';
     panel.dataset.shown = shown;
   }
   const panel = $(`panel-${id}`), type = filters.types[id] || '';
@@ -2231,35 +2271,14 @@ function applyFilters() {
   const picked = document.querySelector(`#cf-menu button[data-maker="${CSS.escape(maker)}"]`), mb = $('cf-more-btn');
   mb.textContent = picked ? `${picked.dataset.name} ▾` : 'More ▾'; mb.setAttribute('aria-pressed', String(!!picked));
   for (const b of document.querySelectorAll('#cf-menu button')) b.setAttribute('aria-pressed', String(b === picked));
-  if (panel) $('cf-count').textContent = `${panel.dataset.shown} of ${panel.querySelectorAll('.cat-card').length} shown`;
-  $('cf-clear').style.visibility = q || maker || source || Object.values(filters.types).some(Boolean) ? 'visible' : 'hidden';
+  const total = panel?.querySelectorAll('.cat-card').length;
+  if (panel) $('cf-count').textContent = +panel.dataset.shown < total ? `${panel.dataset.shown} of ${total} shown` : '';
+  $('cf-clear').closest('.cf-foot').hidden = !(q || maker || source || Object.values(filters.types).some(Boolean));
   countTabs();
 }
 function categoryCounts(panel) {
   const boxes = [...panel.querySelectorAll('.cat-card input[type=checkbox]:not([data-part])')];   // always-in cards have no box: not counted
   return {total: boxes.length, selected: boxes.filter(box => box.checked).length};
-}
-function updateSummary() {
-  const rows = [];
-  const row = (label, value, id) => {
-    const wrap = document.createElement('div'), term = document.createElement('dt'), count = document.createElement('dd');
-    term.textContent = label; count.textContent = value;
-    if (id) count.id = id;
-    wrap.append(term, count); rows.push(wrap);
-  };
-  for (const cat of CATEGORIES) {
-    const panel = $(`panel-${cat.id}`);
-    if (!panel) continue;
-    const count = categoryCounts(panel);
-    row(cat.label, `${count.selected} / ${count.total}`);
-  }
-  if ($('panel-your-plugins')) {
-    const pending = $('own-list').querySelectorAll('[data-pending-removal=true]').length;
-    const kept = $('own-list').querySelectorAll('li:not([data-card])').length - pending;
-    row('Your plugins', `${kept} kept${pending ? ` · ${pending} to remove` : ''}`);
-  }
-  row('User preset limit', choices().preset_cap.toLocaleString('en-US'), 'cap-count');
-  $('selection-summary').replaceChildren(...rows);
 }
 function countTabs() {                                            // ticked / all on each tab
   for (const tab of document.querySelectorAll('#cat-tabs [role=tab]')) {
@@ -2360,7 +2379,7 @@ try {
   update(); setControls();
   if (storageError) ownStatus(storageError, true);
   $('path-connect').disabled = $('device-card').hidden;
-  status((restored ? 'Saved selections restored. ' : '') + retiredNotice + ($('device-card').hidden ? 'Choose your original R246 firmware to build.' : 'Choose your original R246 firmware to build, or connect your OP–1 to update over USB.'));
+  status(retiredNotice.trim());
   // ticked oplug1 files are fetched at start (a saved tick, or a default one such as dimension): when that fails the tick
   // goes off, the build leaves the file out, and this says so
   Promise.all(fetched).then(done => {

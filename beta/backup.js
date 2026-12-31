@@ -96,18 +96,28 @@ export async function verifyCopy(src, dst, path = '') {
 
 const mb = n => n >= 1e6 ? `${(n / 1e6).toFixed(n >= 1e8 ? 0 : 1)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`;
 
-// The dialog: opened by every link to #start-clean; Build firmware file hands over to the page's own button
+// The dialog: opened by every link to #start-clean, and as a backup alone by #back-up; Build firmware file hands over to the page's own button
 // withKits(fn): connects to the OP-1 over USB and runs fn(readKit) (app.js); without it the kits stay without sound
 export function initStartClean(doc = document, win = window, {withKits = null} = {}) {
   const $ = id => doc.getElementById(id), dialog = $('start-clean');
   if (!dialog) return;
   const open = e => { e?.preventDefault(); if (!dialog.open) dialog.showModal(); };
-  doc.querySelectorAll('a[href="#start-clean"]').forEach(a => a.addEventListener('click', open));
-  if (win.location?.hash === '#start-clean') open();
+  // #back-up: the same dialog with only the backup in it (disk mode, copy); #start-clean: all the steps
+  const show = backup => e => {
+    if (!dialog.open) {
+      for (const el of dialog.querySelectorAll('[data-clean]')) el.hidden = backup;
+      $('start-clean-title').textContent = backup ? 'Back up your tapes and sounds' : 'Back up, format, install';
+    }
+    open(e);
+  };
+  for (const [hash, backup] of [['#start-clean', false], ['#back-up', true]]) {
+    doc.querySelectorAll(`a[href="${hash}"]`).forEach(a => a.addEventListener('click', show(backup)));
+    if (win.location?.hash === hash) show(backup)();
+  }
   $('start-clean-close').onclick = () => dialog.close();
   $('start-clean-build').onclick = () => { dialog.close(); $('path-build')?.click(); };
   const copy = $('start-clean-copy'), kitsButton = $('start-clean-kits'), status = $('start-clean-status');
-  if (typeof win.showDirectoryPicker !== 'function') { $('start-clean-assist').hidden = true; return; }
+  if (typeof win.showDirectoryPicker !== 'function') { $('start-clean-assist').hidden = true; $('start-clean-hand').hidden = false; return; }
   const say = (text, error = false) => { status.textContent = text; status.classList.toggle('error', error); status.hidden = false; };
   const plural = n => `${n} drum kit${n === 1 ? '' : 's'}`;
   let pending = null;                                              // {target, paths}: copied kits still without their sound
