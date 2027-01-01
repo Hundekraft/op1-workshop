@@ -95,7 +95,7 @@ Sequencers and tape:
 - Tape markers are kept for each tape.
 - [Chord mode](https://hundekraft.github.io/op1-workshop/manual.html#chord): the colours 9TH, 6TH and DARK, which turns major chords minor, and a group of eight dark progressions.
 - [C64arp](https://hundekraft.github.io/op1-workshop/manual.html#c64arp): with chord mode on and the table OFF or RANDOM, one key plays its chord a note at a time.
-- [ARMED REC](https://hundekraft.github.io/op1-workshop/manual.html#settings-rows) in the TAPE topic of the settings: on KEY, a recording armed with [Shift] + [REC] starts at the first note you play.
+- [ARMED REC](https://hundekraft.github.io/op1-workshop/manual.html#settings-rows) in the TAPE topic of the settings: on KEY, a recording armed with [Shift] + [REC] starts at the first note you play. You can arm it from any screen.
 - [Grids](https://hundekraft.github.io/op1-workshop/manual.html#grids) has chaos and accent for each part; [Shift] + the red push links all three.
 - In a list you opened with [Shift] + a key, [Shift] + the same key closes it and puts back what was loaded when you opened it.
 - Muting a track while the tape plays ([Shift] + [T1] to [T4]), holding a track key, and MEMO 1 and 2 no longer click. The OP-1 changed the track volume in steps, on stock firmware too; it now glides. MEMO on the mixer's EQ, master effect and drive pages glides too, so it no longer clicks there.
@@ -133,6 +133,7 @@ Settings and system:
 - [TRACK KEYS](https://hundekraft.github.io/op1-workshop/manual.html#settings-rows), under TAPE: with SELECT, [T1] to [T4] picks a track without muting the others. (Idea by rvller)
 - [CLICK LEVEL](https://hundekraft.github.io/op1-workshop/manual.html#settings-rows), under AUDIO, makes the metronome 6 or 12 dB louder. (Idea by LaFrance)
 - [FX2 on AUX](https://hundekraft.github.io/op1-workshop/manual.html#fx-routing) no longer whines after the tape stops, and loud tracks don't crackle in it. Holding [T1] to [T4] now takes the other tracks out of the effect too. (tencur, reported by Robert-K)
+- Workshop: you can remove one of your own plugins when the plugin memory is full. The plugin still counted after you'd marked it for removal, and that could block the update. (tencur)
 - [Metronome](https://hundekraft.github.io/op1-workshop/manual.html#count-in): push orange on the tempo screen to mute it, and push again to bring it back at the same level.
 - ENCODER STEP (was PICKER STEP, on the KEYS page) now covers stepped knobs too: 1, 2 or 4 clicks a step, or STOCK, the OP-1's own feel, which is the default. [Settings](https://hundekraft.github.io/op1-workshop/manual.html#settings).
 - OUTPUT on the AUDIO page: STEREO or MONO folds the line and headphone output to mono. USB stays stereo.

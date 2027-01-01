@@ -12,7 +12,7 @@
 // and 1..6 for a HITS pad.
 // Copyright (C) 2026 Hundekraft. GPL-3.0-or-later.
 import {hitsPath, HITS_NAME, HITS_MAX_BYTES, HITS_PADS} from './op1push.js?v=3.4-shortcuts-20261230';
-import {readWav, resample, cabName, cabInfo, initCabFiles, Refused} from './cab-files.js?v=3.4-b33-20261231';
+import {readWav, resample, cabName, cabInfo, initCabFiles, Refused} from './cab-files.js?v=3.4-b34-20270101';
 
 export const HITS_RATE = 44100, HITS_SECONDS = 2, FADE_MS = 5, SRC_MIN_RATE = 8000, SRC_MAX_RATE = 192000;
 const CUT = HITS_RATE * HITS_SECONDS;
