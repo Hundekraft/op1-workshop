@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "release": {
-    "id": "2752fcb3ff8e22d2",
+    "id": "4a6363346b248411",
     "product": {
       "name": "hundekraft",
-      "version": "3.4 beta 32",
-      "label": "hundekraft 3.4 beta 32",
-      "slug": "hundekraft-3.4-beta-32"
+      "version": "3.4 beta 33",
+      "label": "hundekraft 3.4 beta 33",
+      "slug": "hundekraft-3.4-beta-33"
     },
     "op1r_commit": "6b77bf3fe2a0a006dc79750b34c03c9ba8d8fe01",
     "experimental": true,
@@ -1967,18 +1967,18 @@
   },
   "devupd": true,
   "runtime_sha256": "7039fa7fa1501a5a310c60c3a94faf8e8f40c707416de4ad055e5daf0fab8321",
-  "base_sha256": "1f7dcf4ab2638b9c799b358ec4a1a9606c2681758995905cb2c9b78929f1fe87",
+  "base_sha256": "0023ac8956be46327abcd6b5d087f6ea8a30e9243de4f93964a275e3ea9f9c2c",
   "variants": {
     "200000000000007ff": {
-      "sha256": "9cd80bb1e81c47953efdaf225f8a3aabe8487f4072a580024560efc65e7eb74d",
+      "sha256": "2d411f4f1f80efbcd22308dae560853bda995c163d35d6710378671ed3f86dcf",
       "sizes": {
         "image_bytes": 0,
         "memory_bytes": 70728,
-        "plugin_arena_bytes": 8403780,
+        "plugin_arena_bytes": 8405732,
         "plugin_arena_estimate": 7684096,
         "plugin_arena_room": 6291456,
         "plugin_arena_foreign": 0,
-        "plugin_cold_estimate": 1473324,
+        "plugin_cold_estimate": 1473816,
         "plugin_cold_room": 1572864,
         "plugin_arena_percent": 122.1,
         "plugin_arena_over_budget": true,
@@ -1986,7 +1986,7 @@
         "plugin_decl_room": 1048576,
         "plugin_fx_lease_bytes": 1048576,
         "plugin_file_max": 1048576,
-        "plugin_file_bytes": 8640104,
+        "plugin_file_bytes": 8642984,
         "branding_bytes": 68,
         "branding_address": "0x1f37f00"
       },
@@ -4040,8 +4040,8 @@
       },
       "core": {
         "start": 31457280,
-        "len": 779464,
-        "crc": 1940421738
+        "len": 783832,
+        "crc": 1498019915
       }
     }
   },
@@ -4221,10 +4221,10 @@
         "claimsKnown": true,
         "priority": 200,
         "source": "knl",
-        "arena": 97918,
+        "arena": 98926,
         "artCache": false,
         "path": "content/chord.knl",
-        "packed": 58175
+        "packed": 58794
       },
       {
         "name": "clouds",
@@ -5098,10 +5098,10 @@
         "claimsKnown": true,
         "priority": 1000,
         "source": "knl",
-        "arena": 46366,
+        "arena": 46930,
         "artCache": false,
         "path": "content/midiseq.knl",
-        "packed": 23353
+        "packed": 23579
       },
       {
         "name": "mixtur",
@@ -5579,7 +5579,7 @@
         "claimsKnown": true,
         "priority": 410,
         "source": "knl",
-        "arena": 4658,
+        "arena": 4686,
         "artCache": false,
         "settings": [
           {
@@ -5597,7 +5597,7 @@
           }
         ],
         "path": "content/punch.knl",
-        "packed": 3529
+        "packed": 3513
       },
       {
         "name": "quad",
@@ -5805,10 +5805,10 @@
         "claimsKnown": true,
         "priority": 100,
         "source": "knl",
-        "arena": 25518,
+        "arena": 25446,
         "artCache": false,
         "path": "content/scale.knl",
-        "packed": 12073
+        "packed": 12062
       },
       {
         "name": "scenes",
@@ -6143,7 +6143,7 @@
         "claimsKnown": true,
         "priority": 1000,
         "source": "knl",
-        "arena": 2434,
+        "arena": 2926,
         "artCache": false,
         "cold": true,
         "settings": [
@@ -6179,10 +6179,32 @@
             "default": "ON",
             "restart": false,
             "push": null
+          },
+          {
+            "label": "KNOB GUARD",
+            "type": "onoff",
+            "choices": [
+              "OFF",
+              "ON"
+            ],
+            "default": "ON",
+            "restart": false,
+            "push": null
+          },
+          {
+            "label": "KNOB MS",
+            "type": "number",
+            "choices": [
+              "1",
+              "60"
+            ],
+            "default": "15",
+            "restart": false,
+            "push": null
           }
         ],
         "path": "content/trigguard.knl",
-        "packed": 2123
+        "packed": 2565
       },
       {
         "name": "undo",
@@ -6382,9 +6404,9 @@
   },
   "core": {
     "start": 31457280,
-    "len": 779464,
-    "crc": 1940421738
+    "len": 783832,
+    "crc": 1498019915
   },
   "plugin_max": 1048576,
-  "cores_sha256": "f122d37e50c2a0fe19fd64a1a60c663d7a2edd4781779c79b81e84d6cf7b7e25"
+  "cores_sha256": "318186e452671a5cca68d12e5d70112a352d859bf3c80ba5df8cf7793511766b"
 }

@@ -6,12 +6,12 @@
 // and sequencer presets: presets/lfo/<lfo type>/, presets/seq-synth/<sequencer>/ and presets/seq-drum/<sequencer>/.
 // Copyright (C) 2026 Hundekraft. GPL-3.0-or-later.
 import {push, session, presetPath, fxPresetPath, morePresetPath, PRESET_BATCH, PRESET_FOLDER, PRESET_NAME, PRESET_RESULT, DX_NAME, DX_MAX_BANKS, SCL_NAME, SCL_MAX_FILES, CAB_NAME, CAB_MAX_FILES} from './op1push.js?v=3.4-shortcuts-20261230';
-import {bankName} from './dx-banks.js?v=3.4-b32-20261231';
-import {sclName} from './scl-files.js?v=3.4-b32-20261231';
-import {cabName, curveSvg} from './cab-files.js?v=3.4-b32-20261231';
-import {padSelect, isHitsKey, hitsName} from './hits-files.js?v=3.4-b32-20261231';
+import {bankName} from './dx-banks.js?v=3.4-b33-20261231';
+import {sclName} from './scl-files.js?v=3.4-b33-20261231';
+import {cabName, curveSvg} from './cab-files.js?v=3.4-b33-20261231';
+import {padSelect, isHitsKey, hitsName} from './hits-files.js?v=3.4-b33-20261231';
 import {keepFocus, returnFocus} from './focus.js?v=3.4-ux-20261230';
-import {virusRows, refusedText} from './virus-banks.js?v=3.4-b32-20261231';
+import {virusRows, refusedText} from './virus-banks.js?v=3.4-b33-20261231';
 
 // a name the OP-1 accepts over USB: lower case, a-z 0-9 space _ -, no space at the ends, at most `max` characters
 export function usbName(s, max = PRESET_NAME) {

@@ -21,12 +21,12 @@
     "preset_cap": 1024
   },
   "release": {
-    "id": "2752fcb3ff8e22d2",
+    "id": "4a6363346b248411",
     "product": {
       "name": "hundekraft",
-      "version": "3.4 beta 32",
-      "label": "hundekraft 3.4 beta 32",
-      "slug": "hundekraft-3.4-beta-32"
+      "version": "3.4 beta 33",
+      "label": "hundekraft 3.4 beta 33",
+      "slug": "hundekraft-3.4-beta-33"
     },
     "op1r_commit": "6b77bf3fe2a0a006dc79750b34c03c9ba8d8fe01",
     "experimental": true,
@@ -35,11 +35,11 @@
   "sizes": {
     "image_bytes": 0,
     "memory_bytes": 70728,
-    "plugin_arena_bytes": 8403780,
+    "plugin_arena_bytes": 8405732,
     "plugin_arena_estimate": 7684096,
     "plugin_arena_room": 6291456,
     "plugin_arena_foreign": 0,
-    "plugin_cold_estimate": 1473324,
+    "plugin_cold_estimate": 1473816,
     "plugin_cold_room": 1572864,
     "plugin_arena_percent": 122.1,
     "plugin_arena_over_budget": true,
@@ -47,11 +47,11 @@
     "plugin_decl_room": 1048576,
     "plugin_fx_lease_bytes": 1048576,
     "plugin_file_max": 1048576,
-    "plugin_file_bytes": 8640104,
+    "plugin_file_bytes": 8642984,
     "branding_bytes": 68,
     "branding_address": "0x1f37f00"
   },
-  "filename": "hundekraft-3.4-beta-32-200000000000007ff.op1",
+  "filename": "hundekraft-3.4-beta-33-200000000000007ff.op1",
   "presets": {
     "count": 500,
     "by_engine": {
@@ -2103,20 +2103,20 @@
   "patched_files": [
     {
       "path": "OP1_vdk.ldr",
-      "orig_sha256": "cd77507db88d399583f9b7b360658e25f69b301fba8b1d86665c42339a63507d",
-      "result_sha256": "9d1f4ee12b49d0398d07f7327471456121f41cc95881eafdec9cd6ccecffc7d2",
+      "orig_sha256": "16bfe501d675996987bc6df4252d19440acf7e590e86d6dce9eaf0e6436474b5",
+      "result_sha256": "88699140a6759865eb5b3ea6f1b5d9a9b5902a99ba50afadcbe2631d23c32300",
       "ops": [
         {
           "op": "replace",
           "offset": 2,
-          "old": "64",
-          "new": "c0"
+          "old": "50",
+          "new": "f4"
         },
         {
           "op": "replace",
           "offset": 12,
-          "old": "70",
-          "new": "d4"
+          "old": "60",
+          "new": "c4"
         },
         {
           "op": "replace",
@@ -2228,9 +2228,9 @@
         },
         {
           "op": "insert",
-          "offset": 3054957,
+          "offset": 3062109,
           "blob": "OP1_vdk.ldr.insert.bin",
-          "sha256": "f0fc69192b861bfd6a611d46e0482614f2a506b178610520cc869804602f8df1",
+          "sha256": "1fe8365a73e55f1a01363913dc8037b510ea87d1a8a99a629e219f558d925a51",
           "size": 100
         }
       ]
@@ -2306,7 +2306,7 @@
     {
       "path": "content/chord.knl",
       "blob": "content_chord.knl",
-      "sha256": "2a99feb88652a0e9d0444738df7757a2355460f5e59f415c481854ffe2e04f5c",
+      "sha256": "74984b84a3993227e8805a26e18268840129b35f7f33d5965284b9779f02768c",
       "template": "content/display/iter.svg"
     },
     {
@@ -2594,7 +2594,7 @@
     {
       "path": "content/midiseq.knl",
       "blob": "content_midiseq.knl",
-      "sha256": "35927e878f26228b1663356e8c5d430b2b6978bc88762ca0e8afc60cce48da22",
+      "sha256": "dfe85780594e42e2355b235893f9a38f99862b68168f76acf2c266056ddd3e66",
       "template": "content/display/iter.svg"
     },
     {
@@ -2738,7 +2738,7 @@
     {
       "path": "content/punch.knl",
       "blob": "content_punch.knl",
-      "sha256": "4eaca3aca43402a2a2702a8c51c88f36e56fff8b479c09f535535ae4eb0c65be",
+      "sha256": "2fbf605e93aa3873558bcc5c26e98a9ee1bb1582ace72ddc0e43ee7f5297091b",
       "template": "content/display/iter.svg"
     },
     {
@@ -2798,7 +2798,7 @@
     {
       "path": "content/scale.knl",
       "blob": "content_scale.knl",
-      "sha256": "7f59461764053bebd722029842691681c39c87b87a2479a74881b7e71ea27a46",
+      "sha256": "046df8f442b8bb677149af554461cf6deb9026363f23c4d3351a949fa123eb4f",
       "template": "content/display/iter.svg"
     },
     {
@@ -2918,7 +2918,7 @@
     {
       "path": "content/trigguard.knl",
       "blob": "content_trigguard.knl",
-      "sha256": "429ba239d60bfd50c43b3247ad404c1e5820a41fcb948462ce3f6717f701bf31",
+      "sha256": "a3395f11589e9966e5c91e9d529515558bed4d376140fcb1b21f396d625d68b0",
       "template": "content/display/iter.svg"
     },
     {
@@ -2981,6 +2981,6 @@
     }
   ],
   "result": {
-    "tar_sha256": "3801c073c78b720650c3e0f87dd54a997fd5731fb0042b6c37cf468ab391bf31"
+    "tar_sha256": "0a639577c327e06d47a47d692ba390b1dea149f49e4248b096b7422a5b898861"
   }
 }
