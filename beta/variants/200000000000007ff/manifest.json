@@ -21,12 +21,12 @@
     "preset_cap": 1024
   },
   "release": {
-    "id": "5b0c5a5b05ff22e9",
+    "id": "c61aa1713a5398c0",
     "product": {
       "name": "hundekraft",
-      "version": "3.4 beta 34",
-      "label": "hundekraft 3.4 beta 34",
-      "slug": "hundekraft-3.4-beta-34"
+      "version": "3.4 beta 35",
+      "label": "hundekraft 3.4 beta 35",
+      "slug": "hundekraft-3.4-beta-35"
     },
     "op1r_commit": "6b77bf3fe2a0a006dc79750b34c03c9ba8d8fe01",
     "experimental": true,
@@ -35,23 +35,23 @@
   "sizes": {
     "image_bytes": 0,
     "memory_bytes": 70728,
-    "plugin_arena_bytes": 8405732,
-    "plugin_arena_estimate": 7684096,
+    "plugin_arena_bytes": 8396164,
+    "plugin_arena_estimate": 7667712,
     "plugin_arena_room": 6291456,
     "plugin_arena_foreign": 0,
     "plugin_cold_estimate": 1473816,
     "plugin_cold_room": 1572864,
-    "plugin_arena_percent": 122.1,
+    "plugin_arena_percent": 121.9,
     "plugin_arena_over_budget": true,
     "plugin_decl_bytes": 1048576,
     "plugin_decl_room": 1048576,
     "plugin_fx_lease_bytes": 1048576,
     "plugin_file_max": 1048576,
-    "plugin_file_bytes": 8642984,
+    "plugin_file_bytes": 8633692,
     "branding_bytes": 68,
     "branding_address": "0x1f37f00"
   },
-  "filename": "hundekraft-3.4-beta-34-200000000000007ff.op1",
+  "filename": "hundekraft-3.4-beta-35-200000000000007ff.op1",
   "presets": {
     "count": 500,
     "by_engine": {
@@ -2103,20 +2103,20 @@
   "patched_files": [
     {
       "path": "OP1_vdk.ldr",
-      "orig_sha256": "d07bcffd167a5632a7cb2260d09f19af4b988036d8c5ecdb824bb6cbbeea15de",
-      "result_sha256": "6ee66bd1bfb802ebdbd6ad4639693e6b2a0379b8f17eeaccf440f20e4d204912",
+      "orig_sha256": "80a0501c709f0fac53305d5f9c4c7246991a3a255e27da368cb23602c0aff15c",
+      "result_sha256": "552e4e5936bcdf2de5c2fa49bbc869b1d2a4ed00ac40598f545614da73dff70d",
       "ops": [
         {
           "op": "replace",
           "offset": 2,
-          "old": "80",
-          "new": "25"
+          "old": "1f",
+          "new": "fb"
         },
         {
           "op": "replace",
           "offset": 12,
-          "old": "b0ba",
-          "new": "14bb"
+          "old": "40",
+          "new": "a4"
         },
         {
           "op": "replace",
@@ -2228,9 +2228,9 @@
         },
         {
           "op": "insert",
-          "offset": 3062189,
+          "offset": 3068989,
           "blob": "OP1_vdk.ldr.insert.bin",
-          "sha256": "cb16d51416dd5539899e3277e1c2f7583e7866c00a22a3994e65a0c12f3cb561",
+          "sha256": "0379c8fc95537c4c38bbaa9029c5252396db73a32b7e3e4d7f36e534569ded13",
           "size": 100
         }
       ]
@@ -2306,7 +2306,7 @@
     {
       "path": "content/chord.knl",
       "blob": "content_chord.knl",
-      "sha256": "74984b84a3993227e8805a26e18268840129b35f7f33d5965284b9779f02768c",
+      "sha256": "b378e48a81caa75c26f8192fad08e31e3e51fb1d9910e96c5f63ee33b491e504",
       "template": "content/display/iter.svg"
     },
     {
@@ -2510,7 +2510,7 @@
     {
       "path": "content/infekt.knl",
       "blob": "content_infekt.knl",
-      "sha256": "c4a156b8048757546f3dbd2f548ed8fa0383c78eda4a0f3073e9b048b3f5deeb",
+      "sha256": "4e54d270f750e8f5c5cd5722068007c43c03bc3ae90672f1472f511aa93dc1c8",
       "template": "content/display/iter.svg"
     },
     {
@@ -2594,7 +2594,7 @@
     {
       "path": "content/midiseq.knl",
       "blob": "content_midiseq.knl",
-      "sha256": "dfe85780594e42e2355b235893f9a38f99862b68168f76acf2c266056ddd3e66",
+      "sha256": "768193f0f9825b96078ecc0a4caf7174d7157d5dfa01d327a993fbcc7cbf3237",
       "template": "content/display/iter.svg"
     },
     {
@@ -2981,6 +2981,6 @@
     }
   ],
   "result": {
-    "tar_sha256": "ca28297749fcc49eed9bbe36b82feb031b102cf7630b686db86de676b2c95cf8"
+    "tar_sha256": "fee34d2549027333747a1da40a8659cf022d62919005be7041f12b9ff65979a4"
   }
 }

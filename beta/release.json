@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "release": {
-    "id": "5b0c5a5b05ff22e9",
+    "id": "c61aa1713a5398c0",
     "product": {
       "name": "hundekraft",
-      "version": "3.4 beta 34",
-      "label": "hundekraft 3.4 beta 34",
-      "slug": "hundekraft-3.4-beta-34"
+      "version": "3.4 beta 35",
+      "label": "hundekraft 3.4 beta 35",
+      "slug": "hundekraft-3.4-beta-35"
     },
     "op1r_commit": "6b77bf3fe2a0a006dc79750b34c03c9ba8d8fe01",
     "experimental": true,
@@ -1967,26 +1967,26 @@
   },
   "devupd": true,
   "runtime_sha256": "7039fa7fa1501a5a310c60c3a94faf8e8f40c707416de4ad055e5daf0fab8321",
-  "base_sha256": "f65021fcff97fcfc41a561d7b45e76697c010f3f1d0e9ef610646d29eab5cfb1",
+  "base_sha256": "a8a3dc9087dc8615e83ef64f1b38354523d7dbb52a46d1e8e2cd65e4336334cf",
   "variants": {
     "200000000000007ff": {
-      "sha256": "fa1125902423759ea5082736b98d133e93df2bdfdc4d7f7624b41289256d156d",
+      "sha256": "ae622746e628963e5c614cc63b32d1a266ebecb99f86d40109723f888eaf6ee6",
       "sizes": {
         "image_bytes": 0,
         "memory_bytes": 70728,
-        "plugin_arena_bytes": 8405732,
-        "plugin_arena_estimate": 7684096,
+        "plugin_arena_bytes": 8396164,
+        "plugin_arena_estimate": 7667712,
         "plugin_arena_room": 6291456,
         "plugin_arena_foreign": 0,
         "plugin_cold_estimate": 1473816,
         "plugin_cold_room": 1572864,
-        "plugin_arena_percent": 122.1,
+        "plugin_arena_percent": 121.9,
         "plugin_arena_over_budget": true,
         "plugin_decl_bytes": 1048576,
         "plugin_decl_room": 1048576,
         "plugin_fx_lease_bytes": 1048576,
         "plugin_file_max": 1048576,
-        "plugin_file_bytes": 8642984,
+        "plugin_file_bytes": 8633692,
         "branding_bytes": 68,
         "branding_address": "0x1f37f00"
       },
@@ -4040,8 +4040,8 @@
       },
       "core": {
         "start": 31457280,
-        "len": 783912,
-        "crc": 740055788
+        "len": 790780,
+        "crc": 2225322229
       }
     }
   },
@@ -4221,10 +4221,10 @@
         "claimsKnown": true,
         "priority": 200,
         "source": "knl",
-        "arena": 98926,
+        "arena": 102478,
         "artCache": false,
         "path": "content/chord.knl",
-        "packed": 58794
+        "packed": 60885
       },
       {
         "name": "clouds",
@@ -4850,10 +4850,10 @@
         "claimsKnown": true,
         "priority": null,
         "source": "knl",
-        "arena": 399402,
-        "artCache": true,
+        "arena": 376442,
+        "artCache": false,
         "path": "content/infekt.knl",
-        "packed": 281110
+        "packed": 266675
       },
       {
         "name": "infekt_fx",
@@ -5098,10 +5098,10 @@
         "claimsKnown": true,
         "priority": 1000,
         "source": "knl",
-        "arena": 46930,
+        "arena": 56742,
         "artCache": false,
         "path": "content/midiseq.knl",
-        "packed": 23579
+        "packed": 28177
       },
       {
         "name": "mixtur",
@@ -6404,9 +6404,9 @@
   },
   "core": {
     "start": 31457280,
-    "len": 783912,
-    "crc": 740055788
+    "len": 790780,
+    "crc": 2225322229
   },
   "plugin_max": 1048576,
-  "cores_sha256": "cfc2b6806ee20e2105d7994d50184c5680eaa2964cc3f92acdc33e0503f4fa6e"
+  "cores_sha256": "18464b3e49bed15f4fee0fc20278d127d1fa5022faccfcc294f72b329d776c2a"
 }
